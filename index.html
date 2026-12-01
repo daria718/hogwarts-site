@@ -11,12 +11,10 @@
     <div id="magic-dust"></div>
 
     <!-- Кнопка музыки -->
-    <button id="music-btn" class="music-btn" onclick="toggleMusic()">🎵 Включить музыку</button>
+    <button id="music-btn" class="music-btn">🎵 Включить музыку</button>
 
-    <!-- Аудиоплеер (если файла нет, автоматически сработает встроенная мелодия из script.js) -->
-    <audio id="bg-music" loop preload="auto">
-        <source src="music/theme.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Аудиоплеер без внешнего файла (играет синтезатор из script.js) -->
+    <audio id="bg-music" loop preload="none"></audio>
 
     <div class="main-container">
         <img src="images/title.png" alt="Гарри Поттер" class="site-title">
