@@ -3,95 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hogwarts - Выбери свой факультет</title>
+    <title>Мир Гарри Поттера</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Слой для магических огоньков -->
-    <div id="magic-dust"></div>
-        <!-- Кнопка перехода в мини-игру -->
-    <img src="images/quidditch-btn.png" alt="Играть в Квиддич" class="quidditch-entry-btn" onclick="startQuidditchGame()">
-
-    <!-- Фон с замком -->
     <div class="background"></div>
+    <div id="magic-dust"></div>
 
-    <!-- Главный контейнер -->
+    <!-- Кнопка музыки -->
+    <button id="music-btn" class="music-btn" onclick="toggleMusic()">🎵 Включить музыку</button>
+
+    <!-- Аудиоплеер (если файла нет, автоматически сработает встроенная мелодия из script.js) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music/theme.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="main-container">
-        
-        <!-- Заголовок -->
-        <header>
-            <img src="images/title.png" alt="Back to Hogwarts" class="site-title">
-        </header>
-            <!-- Аудиоплеер и кнопка включения музыки (ВОТ СЮДА) -->
-        <audio id="bg-music" loop preload="auto">
-            <source src="images/music.mp3" type="audio/mpeg">
-            Ваш браузер не поддерживает аудио.
-        </audio>
-        
-        <button id="music-btn" class="music-btn" onclick="toggleMusic()">
-            🎵 Включить музыку
-        </button>
+        <img src="images/title.png" alt="Гарри Поттер" class="site-title">
 
-        <!-- Меню с факультетами -->
         <div class="houses-menu" id="houses-menu">
             <img src="images/gryffindor.png" alt="Гриффиндор" class="house-btn" onclick="openGallery('gryffindor')">
             <img src="images/slytherin.png" alt="Слизерин" class="house-btn" onclick="openGallery('slytherin')">
             <img src="images/ravenclaw.png" alt="Когтевран" class="house-btn" onclick="openGallery('ravenclaw')">
             <img src="images/hufflepuff.png" alt="Пуффендуй" class="house-btn" onclick="openGallery('hufflepuff')">
         </div>
-
-        <!-- Галерея Гриффиндора -->
-        <div class="gallery-overlay" id="gryffindor-gallery">
-            <div class="gallery-content">
-                <div class="gallery-images">
-                    <!-- Добавлен onclick только для Гарри -->
-                    <img src="images/gryf1.jpg" alt="Гарри Поттер" style="cursor: pointer;" onclick="showHarryInfo()">
-                    <img src="images/gryf2.jpg" alt="Рон Уизли">
-                    <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
-                </div>
-                <button class="close-btn" onclick="closeGallery()">Назад</button>
-            </div>
-        </div>
-
-        <!-- Галерея Слизерина -->
-        <div class="gallery-overlay" id="slytherin-gallery">
-            <div class="gallery-content">
-                <div class="gallery-images">
-                    <img src="images/slyth1.jpg" alt="Северус Снейп">
-                    <img src="images/slyth2.jpg" alt="Драко Малфой">
-                    <img src="images/slyth3.jpg" alt="Том Реддл">
-                </div>
-                <button class="close-btn" onclick="closeGallery()">Назад</button>
-            </div>
-        </div>
-
-        <!-- Галерея Когтеврана -->
-        <div class="gallery-overlay" id="ravenclaw-gallery">
-            <div class="gallery-content">
-                <div class="gallery-images">
-                    <img src="images/raven1.jpg" alt="Полумна Лавгуд">
-                    <img src="images/raven2.jpg" alt="Филиус Флитвик">
-                    <img src="images/raven3.jpg" alt="Чжоу Чанг">
-                </div>
-                <button class="close-btn" onclick="closeGallery()">Назад</button>
-            </div>
-        </div>
-
-        <!-- Галерея Пуффендуя -->
-        <div class="gallery-overlay" id="hufflepuff-gallery">
-            <div class="gallery-content">
-                <div class="gallery-images">
-                    <img src="images/huff1.jpg" alt="Седрик Диггори">
-                    <img src="images/huff2.jpg" alt="Помона Стебль">
-                    <img src="images/huff3.jpg" alt="Ньют Саламандер">
-                </div>
-                <button class="close-btn" onclick="closeGallery()">Назад</button>
-            </div>
-        </div>
-
     </div>
 
-    <!-- ОКНО С ОПИСАНИЕМ ГАРРИ (ВЫНЕСЕНО ИЗ ГАЛЕРЕИ) -->
+    <!-- Галерея Гриффиндора -->
+    <div class="gallery-overlay" id="gryffindor-gallery">
+        <div class="gallery-content">
+            <div class="gallery-images">
+                <img src="images/gryf1.jpg" alt="Гарри Поттер" onclick="showHarryInfo()" style="cursor: pointer;">
+                <img src="images/gryf2.jpg" alt="Гермиона Грейнджер">
+                <img src="images/gryf3.jpg" alt="Рон Уизли">
+            </div>
+            <button class="close-btn" onclick="closeGallery()">Назад</button>
+        </div>
+    </div>
+
+    <!-- Галерея Слизерина -->
+    <div class="gallery-overlay" id="slytherin-gallery">
+        <div class="gallery-content">
+            <div class="gallery-images">
+                <img src="images/slyth1.jpg" alt="Драко Малфой">
+                <img src="images/slyth2.jpg" alt="Северус Снейп">
+                <img src="images/slyth3.jpg" alt="Том Реддл">
+            </div>
+            <button class="close-btn" onclick="closeGallery()">Назад</button>
+        </div>
+    </div>
+
+    <!-- Галерея Когтеврана -->
+    <div class="gallery-overlay" id="ravenclaw-gallery">
+        <div class="gallery-content">
+            <div class="gallery-images">
+                <img src="images/rav1.jpg" alt="Полумна Лавгуд">
+                <img src="images/rav2.jpg" alt="Чжоу Чанг">
+                <img src="images/rav3.jpg" alt="Филиус Флитвик">
+            </div>
+            <button class="close-btn" onclick="closeGallery()">Назад</button>
+        </div>
+    </div>
+
+    <!-- Галерея Пуффендуя -->
+    <div class="gallery-overlay" id="hufflepuff-gallery">
+        <div class="gallery-content">
+            <div class="gallery-images">
+                <img src="images/huf1.jpg" alt="Седрик Диггори">
+                <img src="images/huf2.jpg" alt="Ньют Саламандер">
+                <img src="images/huf3.jpg" alt="Нимфадора Тонкс">
+            </div>
+            <button class="close-btn" onclick="closeGallery()">Назад</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно Гарри Поттера -->
     <div class="character-modal" id="character-modal">
         <div class="character-card harry-card">
             <img id="char-image" src="images/gryf1.jpg" alt="Гарри Поттер">
@@ -104,24 +90,23 @@
             <button class="close-btn" onclick="closeHarryInfo()">Закрыть карту</button>
         </div>
     </div>
+
+    <!-- Кнопка входа в Квиддич -->
+    <img src="images/quidditch-btn.png" alt="Играть в Квиддич" class="quidditch-entry-btn" onclick="startQuidditchGame()">
+
     <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" -->
     <div class="quidditch-game" id="quidditch-game">
-        <!-- Счетчик пойманных снитчей -->
         <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
-        
-        <!-- Сам снитч -->
         <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
-        
-        <!-- Кнопка выхода из игры -->
         <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
 
-        <!-- Экран победы (скрыт по умолчанию) -->
         <div class="victory-screen" id="victory-screen">
             <img src="images/victory.png" alt="Победа!" class="victory-img">
             <h2>Ты поймал снитч! 150 очков Гриффиндору!</h2>
             <button class="close-btn" onclick="exitQuidditchGame()">Вернуться в замок</button>
         </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>
