@@ -27,17 +27,19 @@
             <img src="images/hufflepuff.png" alt="Пуффендуй" class="house-btn" onclick="openGallery('hufflepuff')">
         </div>
 
-        <!-- Галерея Гриффиндора -->
+            <!-- Галерея Гриффиндора -->
         <div class="gallery-overlay" id="gryffindor-gallery">
             <div class="gallery-content">
                 <div class="gallery-images">
-<img src="images/gryf1.jpg" alt="Гарри Поттер" style="cursor: pointer;" onclick="showHarryInfo()">
+                    <img src="images/gryf1.jpg" alt="Гарри Поттер" style="cursor: pointer;" onclick="showHarryInfo()">
                     <img src="images/gryf2.jpg" alt="Рон Уизли">
                     <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
                 </div>
                 <button class="close-btn" onclick="closeGallery()">Назад</button>
             </div>
-                    <!-- Окно с описанием персонажа -->
+        </div>
+
+        <!-- Окно с описанием персонажа (ВЫНЕСЕНО ИЗ ГАЛЕРЕИ) -->
         <div class="character-modal" id="character-modal">
             <div class="character-card harry-card">
                 <img id="char-image" src="images/gryf1.jpg" alt="Гарри Поттер">
@@ -50,8 +52,6 @@
                 <button class="close-btn" onclick="closeHarryInfo()">Закрыть карту</button>
             </div>
         </div>
-        </div>
-
         <!-- Галерея Слизерина -->
         <div class="gallery-overlay" id="slytherin-gallery">
             <div class="gallery-content">
