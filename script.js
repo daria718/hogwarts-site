@@ -145,3 +145,77 @@ function toggleMusic() {
         btn.style.borderColor = "#d4af37";
     }
 }
+// --- ЛОГИКА МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" ---
+let snitchClicks = 0;
+let snitchTimer = null;
+let isGameRunning = false;
+
+// Запуск игры
+function startQuidditchGame() {
+    document.getElementById('quidditch-game').classList.add('active');
+    document.getElementById('snitch-score').innerText = '0';
+    document.getElementById('victory-screen').classList.remove('active');
+    document.getElementById('snitch').style.display = 'block';
+    
+    snitchClicks = 0;
+    isGameRunning = true;
+    
+    // Запускаем движение снитча каждые 800 миллисекунд
+    moveSnitch();
+    snitchTimer = setInterval(moveSnitch, 800); 
+}
+
+// Движение снитча (появление в случайном месте)
+function moveSnitch() {
+    if (!isGameRunning) return;
+    
+    const snitch = document.getElementById('snitch');
+    
+    // Вычисляем случайные координаты (не выходя за пределы экрана)
+    // Отнимаем размеры снитча и отступы, чтобы он не улетал за край
+    const maxX = window.innerWidth - 150; 
+    const maxY = window.innerHeight - 150;
+    
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    
+    snitch.style.left = randomX + 'px';
+    snitch.style.top = randomY + 'px';
+    
+    // Немного случайного поворота для реалистичности
+    const randomRotate = (Math.random() - 0.5) * 45;
+    snitch.style.transform = `rotate(${randomRotate}deg)`;
+}
+
+// Клик по снитчу
+function catchSnitch() {
+    if (!isGameRunning) return;
+    
+    snitchClicks++;
+    document.getElementById('snitch-score').innerText = snitchClicks;
+    
+    // Сразу перемещаем снитч после клика, чтобы было сложнее
+    moveSnitch();
+    
+    // Проверка победы
+    if (snitchClicks >= 10) {
+        winGame();
+    }
+}
+
+// Победа
+function winGame() {
+    isGameRunning = false;
+    clearInterval(snitchTimer); // Останавливаем таймер
+    document.getElementById('snitch').style.display = 'none'; // Прячем снитч
+    document.getElementById('victory-screen').classList.add('active'); // Показываем экран победы
+}
+
+// Выход из игры
+function exitQuidditchGame() {
+    isGameRunning = false;
+    clearInterval(snitchTimer);
+    document.getElementById('quidditch-game').classList.remove('active');
+    document.getElementById('victory-screen').classList.remove('active');
+    document.getElementById('snitch').style.display = 'block'; // Возвращаем снитч для след. игры
+}
