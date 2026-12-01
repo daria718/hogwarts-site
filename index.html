@@ -31,12 +31,25 @@
         <div class="gallery-overlay" id="gryffindor-gallery">
             <div class="gallery-content">
                 <div class="gallery-images">
-                    <img src="images/gryf1.jpg" alt="Гарри Поттер">
+<img src="images/gryf1.jpg" alt="Гарри Поттер" style="cursor: pointer;" onclick="showHarryInfo()">
                     <img src="images/gryf2.jpg" alt="Рон Уизли">
                     <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
                 </div>
                 <button class="close-btn" onclick="closeGallery()">Назад</button>
             </div>
+                    <!-- Окно с описанием персонажа -->
+        <div class="character-modal" id="character-modal">
+            <div class="character-card harry-card">
+                <img id="char-image" src="images/gryf1.jpg" alt="Гарри Поттер">
+                <div class="char-info">
+                    <h2 id="char-name">Гарри Джеймс Поттер</h2>
+                    <p id="char-desc">
+                        Протагонист саги, одноклассник и лучший друг Рональда Уизли и Гермионы Грейнджер, член Золотого Трио. Самый знаменитый студент Хогвартса за последние 100 лет. Первый волшебник, которому удалось противостоять смертельному проклятью «Авада Кедавра», благодаря чему он стал знаменитым и получил прозвище «Мальчик, Который Выжил». Героически сражался с лордом Волан-де-Мортом и его последователями Пожирателями смерти. Единственный, кому удалось остаться живым после шести поединков с Тёмным Лордом и кто, в конце концов, победил его. Обладатель специальной награды Хогвартса «За заслуги перед школой», полученной в 1993 году за спасение школы от чудовища Тайной комнаты — василиска.
+                    </p>
+                </div>
+                <button class="close-btn" onclick="closeHarryInfo()">Закрыть карту</button>
+            </div>
+        </div>
         </div>
 
         <!-- Галерея Слизерина -->
