@@ -94,7 +94,12 @@ function createSparks(x, y) {
 }
 
 document.addEventListener('click', function(e) {
-    if (e.target.id === 'char-image' || e.target.innerText === 'Закрыть карту' || e.target.alt === 'Гарри Поттер') {
+    if (
+        e.target &&
+        (e.target.id === 'char-image' ||
+            e.target.innerText === 'Закрыть карту' ||
+            e.target.alt === 'Гарри Поттер')
+    ) {
         createSparks(e.clientX, e.clientY);
     }
 });
@@ -103,6 +108,8 @@ document.addEventListener('click', function(e) {
 function createMagicDust() {
     const dustContainer = document.getElementById('magic-dust');
     if (!dustContainer) return;
+
+    dustContainer.innerHTML = '';
 
     for (let i = 0; i < 40; i++) {
         const particle = document.createElement('div');
@@ -215,7 +222,11 @@ async function toggleMusic(e) {
     if (!isMusicPlaying) {
         isMusicPlaying = true;
         updateMusicButton(true);
-        await startSynthMusic();
+        try {
+            await startSynthMusic();
+        } catch (err) {
+            console.warn('Ошибка запуска синтезатора:', err);
+        }
     } else {
         isMusicPlaying = false;
         updateMusicButton(false);
@@ -223,13 +234,18 @@ async function toggleMusic(e) {
     }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-    createMagicDust();
-
+function bindMusicButton() {
     const musicBtn = document.getElementById('music-btn');
-    if (musicBtn) {
+    if (musicBtn && !musicBtn.dataset.bound) {
+        musicBtn.dataset.bound = 'true';
         musicBtn.addEventListener('click', toggleMusic);
     }
+}
+
+bindMusicButton();
+window.addEventListener('DOMContentLoaded', () => {
+    createMagicDust();
+    bindMusicButton();
 });
 
 // --- ЛОГИКА МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" ---
