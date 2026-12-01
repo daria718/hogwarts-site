@@ -127,11 +127,23 @@ function createMagicDust() {
     }
 }
 
-// --- МУЗЫКА БЕЗ ВНЕШНЕГО ФАЙЛА (WEB AUDIO API) ---
+// --- МУЗЫКА И ЗВУКОВЫЕ ЭФФЕКТЫ (WEB AUDIO API) ---
 let isMusicPlaying = false;
 let audioCtx = null;
 let melodyTimer = null;
 let noteIndex = 0;
+
+function ensureAudioContext() {
+    if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+}
 
 // Мелодия в стиле темы Хедвиг: [частота в Гц, длительность в мс]
 const hedwigMelody = [
@@ -146,11 +158,12 @@ const hedwigMelody = [
 ];
 
 function playCelestaNote(freq, duration) {
-    if (!audioCtx || audioCtx.state !== 'running' || freq === 0) return;
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state !== 'running' || freq === 0) return;
 
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
@@ -160,7 +173,7 @@ function playCelestaNote(freq, duration) {
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration / 1000 + 0.35);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctx.destination);
 
     osc.start(now);
     osc.stop(now + duration / 1000 + 0.4);
@@ -168,15 +181,11 @@ function playCelestaNote(freq, duration) {
 
 async function startSynthMusic() {
     if (melodyTimer) return;
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
 
-    if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        audioCtx = new AudioContextClass();
-    }
-
-    if (audioCtx.state === 'suspended') {
-        await audioCtx.resume();
+    if (ctx.state === 'suspended') {
+        await ctx.resume();
     }
 
     function step() {
@@ -234,6 +243,101 @@ async function toggleMusic(e) {
     }
 }
 
+// Звук выхода на поле для Квиддича
+function playQuidditchStartSound() {
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state !== 'running') return;
+
+    const now = ctx.currentTime;
+    const notes = [392.00, 523.25, 659.25];
+    notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = now + idx * 0.08;
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.24);
+    });
+}
+
+// Звук поимки снитча (тон растёт с каждым попаданием)
+function playSnitchCatchSound(comboCount) {
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state !== 'running') return;
+
+    const now = ctx.currentTime;
+    const baseFreq = 587.33 * Math.pow(1.05, Math.max(0, comboCount - 1));
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc1.type = 'sine';
+    osc2.type = 'triangle';
+
+    osc1.frequency.setValueAtTime(baseFreq, now);
+    osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.14);
+
+    osc2.frequency.setValueAtTime(baseFreq * 1.5, now);
+    osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2, now + 0.14);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 0.27);
+    osc2.stop(now + 0.27);
+}
+
+// Звук победы при поимке 10 снитчей
+function playQuidditchWinSound() {
+    const ctx = ensureAudioContext();
+    if (!ctx || ctx.state !== 'running') return;
+
+    const now = ctx.currentTime;
+    const fanfare = [
+        { freq: 523.25, delay: 0.00, dur: 0.18 },
+        { freq: 659.25, delay: 0.14, dur: 0.18 },
+        { freq: 783.99, delay: 0.28, dur: 0.22 },
+        { freq: 1046.50, delay: 0.45, dur: 0.55 }
+    ];
+
+    fanfare.forEach(item => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startAt = now + item.delay;
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(item.freq, startAt);
+
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.linearRampToValueAtTime(0.24, startAt + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + item.dur + 0.25);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startAt);
+        osc.stop(startAt + item.dur + 0.3);
+    });
+}
+
 function bindMusicButton() {
     const musicBtn = document.getElementById('music-btn');
     if (musicBtn && !musicBtn.dataset.bound) {
@@ -267,6 +371,7 @@ function startQuidditchGame() {
     snitchClicks = 0;
     isGameRunning = true;
 
+    playQuidditchStartSound();
     moveSnitch();
     clearInterval(snitchTimer);
     snitchTimer = setInterval(moveSnitch, 800);
@@ -300,10 +405,12 @@ function catchSnitch() {
         scoreEl.innerText = snitchClicks;
     }
 
-    moveSnitch();
-
     if (snitchClicks >= 10) {
+        playQuidditchWinSound();
         winGame();
+    } else {
+        playSnitchCatchSound(snitchClicks);
+        moveSnitch();
     }
 }
 
