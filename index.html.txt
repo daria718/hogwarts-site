@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts - Выбери свой факультет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Фон с замком -->
+    <div class="background"></div>
+
+    <!-- Главный контейнер -->
+    <div class="main-container">
+        
+        <!-- Заголовок -->
+        <header>
+            <img src="images/title.png" alt="Back to Hogwarts" class="site-title">
+        </header>
+
+        <!-- Меню с факультетами -->
+        <div class="houses-menu" id="houses-menu">
+            <img src="images/gryffindor.png" alt="Гриффиндор" class="house-btn" onclick="openGallery('gryffindor')">
+            <img src="images/slytherin.png" alt="Слизерин" class="house-btn" onclick="openGallery('slytherin')">
+            <img src="images/ravenclaw.png" alt="Когтевран" class="house-btn" onclick="openGallery('ravenclaw')">
+            <img src="images/hufflepuff.png" alt="Пуффендуй" class="house-btn" onclick="openGallery('hufflepuff')">
+        </div>
+
+        <!-- Галерея Гриффиндора -->
+        <div class="gallery-overlay" id="gryffindor-gallery">
+            <div class="gallery-content">
+                <div class="gallery-images">
+                    <img src="images/gryf1.jpg" alt="Гарри Поттер">
+                    <img src="images/gryf2.jpg" alt="Рон Уизли">
+                    <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
+                </div>
+                <button class="close-btn" onclick="closeGallery()">Назад</button>
+            </div>
+        </div>
+
+        <!-- Галерея Слизерина -->
+        <div class="gallery-overlay" id="slytherin-gallery">
+            <div class="gallery-content">
+                <div class="gallery-images">
+                    <img src="images/slyth1.jpg" alt="Северус Снейп">
+                    <img src="images/slyth2.jpg" alt="Драко Малфой">
+                    <img src="images/slyth3.jpg" alt="Том Реддл">
+                </div>
+                <button class="close-btn" onclick="closeGallery()">Назад</button>
+            </div>
+        </div>
+
+        <!-- Галерея Когтеврана -->
+        <div class="gallery-overlay" id="ravenclaw-gallery">
+            <div class="gallery-content">
+                <div class="gallery-images">
+                    <img src="images/raven1.jpg" alt="Полумна Лавгуд">
+                    <img src="images/raven2.jpg" alt="Филиус Флитвик">
+                    <img src="images/raven3.jpg" alt="Чжоу Чанг">
+                </div>
+                <button class="close-btn" onclick="closeGallery()">Назад</button>
+            </div>
+        </div>
+
+        <!-- Галерея Пуффендуя -->
+        <div class="gallery-overlay" id="hufflepuff-gallery">
+            <div class="gallery-content">
+                <div class="gallery-images">
+                    <img src="images/huff1.jpg" alt="Седрик Диггори">
+                    <img src="images/huff2.jpg" alt="Помона Стебль">
+                    <img src="images/huff3.jpg" alt="Ньют Саламандер">
+                </div>
+                <button class="close-btn" onclick="closeGallery()">Назад</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

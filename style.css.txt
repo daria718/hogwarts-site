@@ -1,0 +1,163 @@
+/* Сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+/* Фон */
+body {
+    overflow: hidden; /* Убирает полосы прокрутки */
+    background-color: #0d1321;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('images/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* Главный контейнер */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    padding-top: 30px;
+}
+
+/* Заголовок */
+.site-title {
+    max-width: 80%;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+    margin-bottom: 50px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+}
+
+/* Меню факультетов */
+.houses-menu {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+/* Кнопки факультетов */
+.house-btn {
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    border: 2px solid transparent;
+}
+
+.house-btn:hover {
+    transform: scale(1.1) translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+    border: 2px solid #d4af37; /* Золотая рамка при наведении */
+}
+
+/* Оверлей для галерей */
+.gallery-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6); /* Затемнение фона */
+    backdrop-filter: blur(5px); /* Размытие замка на фоне */
+    display: none; /* По умолчанию скрыто */
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Контент внутри галереи */
+.gallery-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Картинки персонажей */
+.gallery-images {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gallery-images img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    border: 3px solid #d4af37;
+    transition: transform 0.3s ease;
+}
+
+.gallery-images img:hover {
+    transform: scale(1.05);
+}
+
+/* Кнопка "Назад" */
+.close-btn {
+    padding: 12px 40px;
+    font-size: 20px;
+    background-color: #740001; /* Цвет Гриффиндора для контраста */
+    color: #eeba30;
+    border: 2px solid #d4af37;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.close-btn:hover {
+    background-color: #ae0001;
+    transform: scale(1.05);
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .house-btn {
+        width: 130px;
+        height: 130px;
+    }
+    .gallery-images img {
+        width: 200px;
+        height: 280px;
+    }
+    .site-title {
+        max-height: 80px;
+    }
+}
