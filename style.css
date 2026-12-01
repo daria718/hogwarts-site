@@ -8,7 +8,7 @@
 
 /* Фон */
 body {
-    overflow: hidden; /* Убирает полосы прокрутки на главной */
+    overflow: hidden;
     background-color: #0d1321;
 }
 
@@ -147,7 +147,7 @@ body {
     to { transform: translateY(0); opacity: 1; }
 }
 
-/* --- БАЗОВЫЕ СТИЛИ ДЛЯ ОКНА ПЕРСОНАЖА (КОТОРЫХ НЕ ХВАТАЛО) --- */
+/* --- ОКНО ПЕРСОНАЖА --- */
 .character-modal {
     position: fixed;
     top: 0;
@@ -155,14 +155,14 @@ body {
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.85);
-    display: none; /* Скрыто по умолчанию */
+    display: none;
     justify-content: center;
     align-items: center;
     z-index: 20;
 }
 
 .character-modal.active {
-    display: flex; /* Появляется при клике */
+    display: flex;
     animation: fadeInModal 0.4s ease-out forwards;
 }
 
@@ -189,7 +189,7 @@ body {
     justify-content: center;
 }
 
-/* --- ЭФФЕКТЫ И СТИЛЬ ДЛЯ КАРТОЧКИ ГАРРИ (КАРТА МАРОДЕРОВ) --- */
+/* --- КАРТОЧКА ГАРРИ (КАРТА МАРОДЕРОВ) --- */
 .harry-card {
     background-color: #e8d5b5;
     background-image: url('images/map.jpg');
@@ -199,7 +199,8 @@ body {
     box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3);
     position: relative;
     overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
+    animation: magicFloat 3s ease-in-out infinite alternate, 
+               goldenGlow 2s ease-in-out infinite alternate;
 }
 
 .harry-card img {
@@ -214,33 +215,31 @@ body {
 
 .harry-card .char-info {
     color: #1a0f08;
-    /* Убираем старую легкую тень, так как мы добавили мощную тень конкретно к буквам выше */
     text-shadow: none; 
 }
 
 .harry-card .char-info h2 {
-    color: #3b1f0b; /* Темно-коричневый */
-    border-bottom: 3px dashed #5c3a21; /* Сделали линию чуть толще */
+    color: #3b1f0b;
+    border-bottom: 3px dashed #5c3a21;
     font-size: 34px;
-    font-weight: 900; /* Максимально жирный шрифт */
+    font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 15px;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9); /* Белая тень для имени */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9);
 }
 
 .harry-card .char-info p {
     font-size: 16px;
-    line-height: 1.7; /* Чуть больше расстояния между строками */
-    font-weight: 700; /* Делаем текст жирным */
-    color: #1a0f08; /* Максимально темный цвет для контраста */
-    /* Добавляем плотную белую обводку/тень, чтобы текст "выпрыгивал" с карты */
+    line-height: 1.7;
+    font-weight: 700;
+    color: #1a0f08;
     text-shadow: 
         1px 1px 0px rgba(255, 255, 255, 0.8), 
        -1px -1px 0px rgba(255, 255, 255, 0.8),  
         1px -1px 0px rgba(255, 255, 255, 0.8),
        -1px 1px 0px rgba(255, 255, 255, 0.8),
-        2px 2px 5px rgba(0,0,0,0.5); /* Легкая тень для объема */
+        2px 2px 5px rgba(0,0,0,0.5);
 }
 
 .harry-card .close-btn {
@@ -269,6 +268,15 @@ body {
     to { transform: translateY(-10px) rotate(-1deg); }
 }
 
+@keyframes goldenGlow {
+    from { 
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.3); 
+    }
+    to { 
+        box-shadow: 0 0 80px rgba(212, 175, 55, 0.9), inset 0 0 50px rgba(212, 175, 55, 0.5); 
+    }
+}
+
 /* Адаптив для телефонов */
 @media (max-width: 768px) {
     .house-btn {
@@ -282,13 +290,12 @@ body {
     .site-title {
         max-height: 80px;
     }
-    /* Адаптация карточки персонажа для мобильных */
     .character-card {
         flex-direction: column;
         align-items: center;
         text-align: center;
         padding: 20px;
-        overflow-y: auto; /* Позволяет прокручивать текст */
+        overflow-y: auto;
         max-height: 90vh;
     }
     .character-card img {
@@ -296,20 +303,21 @@ body {
         height: 200px;
     }
     .harry-card .close-btn {
-        position: static; /* Кнопка встает внизу на телефоне */
+        position: static;
         margin-top: 15px;
         width: 100%;
     }
 }
+
 /* --- ЭФФЕКТ МАГИЧЕСКИХ ИСКР (ФЕЙЕРВЕРК) --- */
 .spark {
     position: fixed;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    pointer-events: none; /* Чтобы искры не мешали кликать */
-    z-index: 9999; /* Поверх всего */
-    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Золотое свечение */
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00;
     animation: sparkFade 0.8s ease-out forwards;
 }
 
@@ -319,11 +327,11 @@ body {
         opacity: 1; 
     }
     100% { 
-        /* Искра улетает на случайное расстояние и исчезает */
         transform: translate(var(--tx), var(--ty)) scale(0); 
         opacity: 0; 
     }
 }
+
 /* --- ПОСТОЯННЫЕ МАГИЧЕСКИЕ ОГОНЬКИ НА ФОНЕ --- */
 #magic-dust {
     position: fixed;
@@ -331,21 +339,20 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    pointer-events: none; /* Не мешает кликам */
-    z-index: 0; /* Находится за галереями, но над фоном */
+    pointer-events: none;
+    z-index: 0;
     overflow: hidden;
 }
 
 .dust-particle {
     position: absolute;
-    background-color: #d4af37; /* Золотой цвет */
+    background-color: #d4af37;
     border-radius: 50%;
-    box-shadow: 0 0 8px #d4af37, 0 0 15px #eeba30; /* Свечение */
+    box-shadow: 0 0 8px #d4af37, 0 0 15px #eeba30;
     opacity: 0.6;
     animation: floatUp linear infinite;
 }
 
-/* Анимация полета огонька вверх и мерцания */
 @keyframes floatUp {
     0% { 
         transform: translateY(105vh) scale(0.5); 
@@ -354,7 +361,7 @@ body {
     20% { 
         opacity: 0.8; 
     }
-    80% { 
+    80% {
         opacity: 0.8; 
     }
     100% { 
@@ -363,27 +370,12 @@ body {
     }
 }
 
-/* --- ПУЛЬСАЦИЯ ЗОЛОТОГО СВЕЧЕНИЯ ВОКРУГ КАРТОЧКИ ГАРРИ --- */
-/* (Добавляем к уже существующей анимации парения) */
-.harry-card {
-    animation: magicFloat 3s ease-in-out infinite alternate, 
-               goldenGlow 2s ease-in-out infinite alternate;
-}
-
-@keyframes goldenGlow {
-    from { 
-        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.3); 
-    }
-    to { 
-        box-shadow: 0 0 80px rgba(212, 175, 55, 0.9), inset 0 0 50px rgba(212, 175, 55, 0.5); 
-    }
-}
 /* --- КНОПКА ВКЛЮЧЕНИЯ МУЗЫКИ --- */
 .music-btn {
     position: fixed;
     top: 20px;
-    right: 20px; /* В правом верхнем углу */
-    z-index: 100; /* Поверх всего */
+    right: 20px;
+    z-index: 100;
     padding: 12px 25px;
     background-color: rgba(0, 0, 0, 0.6);
     color: #d4af37;
@@ -393,7 +385,7 @@ body {
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s ease;
-    backdrop-filter: blur(5px); /* Размытие фона за кнопкой */
+    backdrop-filter: blur(5px);
     font-family: 'Georgia', serif;
 }
 
@@ -402,14 +394,13 @@ body {
     box-shadow: 0 0 15px #d4af37;
     transform: scale(1.05);
 }
-/* --- СТИЛИ ДЛЯ МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" --- */
 
-/* Кнопка входа в игру (в левом нижнем углу) */
+/* --- СТИЛИ ДЛЯ МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" --- */
 .quidditch-entry-btn {
     position: fixed;
     bottom: 20px;
     left: 20px;
-    width: 150px; /* Размер кнопки, можете подстроить */
+    width: 150px;
     height: auto;
     cursor: pointer;
     z-index: 100;
@@ -420,10 +411,9 @@ body {
 
 .quidditch-entry-btn:hover {
     transform: scale(1.1) translateY(-5px);
-    filter: drop-shadow(0 0 15px #d4af37); /* Золотое свечение */
+    filter: drop-shadow(0 0 15px #d4af37);
 }
 
-/* Экран игры */
 .quidditch-game {
     position: fixed;
     top: 0;
@@ -433,15 +423,14 @@ body {
     background-image: url('images/stadium.jpg');
     background-size: cover;
     background-position: center;
-    z-index: 200; /* Поверх всего */
-    display: none; /* Скрыто, пока не нажмем кнопку */
+    z-index: 200;
+    display: none;
 }
 
 .quidditch-game.active {
     display: block;
 }
 
-/* Счетчик очков */
 .score-board {
     position: absolute;
     top: 20px;
@@ -458,18 +447,16 @@ body {
     text-shadow: 0 0 10px #000;
 }
 
-/* Сам снитч */
 #snitch {
     position: absolute;
-    width: 100px; /* Размер снитча */
+    width: 100px;
     height: auto;
     cursor: crosshair;
-    transition: top 0.1s linear, left 0.1s linear; /* Плавное движение */
-    filter: drop-shadow(0 0 15px #ffdf00); /* Свечение */
+    transition: top 0.1s linear, left 0.1s linear;
+    filter: drop-shadow(0 0 15px #ffdf00);
     z-index: 202;
 }
 
-/* Кнопка выхода */
 .game-exit-btn {
     position: absolute;
     bottom: 20px;
@@ -477,7 +464,6 @@ body {
     z-index: 203;
 }
 
-/* Экран победы */
 .victory-screen {
     position: absolute;
     top: 50%;
@@ -488,10 +474,9 @@ body {
     padding: 40px;
     border-radius: 20px;
     text-align: center;
-    display: none; /* Скрыт по умолчанию */
+    display: none;
     z-index: 210;
     box-shadow: 0 0 50px #d4af37;
-    animation: zoomIn 0.5s ease;
 }
 
 .victory-screen.active {
