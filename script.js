@@ -37,3 +37,19 @@ document.querySelectorAll('.gallery-overlay').forEach(overlay => {
         }
     });
 });
+// Открыть карточку Гарри
+function showHarryInfo() {
+    document.getElementById('character-modal').classList.add('active');
+}
+
+// Закрыть карточку
+function closeHarryInfo() {
+    document.getElementById('character-modal').classList.remove('active');
+}
+
+// Закрытие по клику на пустое место (фон)
+document.getElementById('character-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeHarryInfo();
+    }
+});
