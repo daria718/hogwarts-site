@@ -133,14 +133,18 @@ let audioCtx = null;
 let melodyTimer = null;
 let noteIndex = 0;
 
-function ensureAudioContext() {
+async function ensureAudioContext() {
     if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return null;
         audioCtx = new AudioContextClass();
     }
     if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+        try {
+            await audioCtx.resume();
+        } catch (err) {
+            console.warn('Не удалось разблокировать AudioContext:', err);
+        }
     }
     return audioCtx;
 }
@@ -157,36 +161,31 @@ const hedwigMelody = [
     [932.33, 350], [466.16, 700], [783.99, 350], [659.25, 1050], [0, 500]
 ];
 
-function playCelestaNote(freq, duration) {
-    const ctx = ensureAudioContext();
-    if (!ctx || ctx.state !== 'running' || freq === 0) return;
+function playTone(freq, durationSec, type = 'triangle', volume = 0.25, delaySec = 0) {
+    if (!audioCtx || freq === 0) return;
 
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const startAt = audioCtx.currentTime + delaySec;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
 
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startAt);
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.25, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration / 1000 + 0.35);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.linearRampToValueAtTime(volume, startAt + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(audioCtx.destination);
 
-    osc.start(now);
-    osc.stop(now + duration / 1000 + 0.4);
+    osc.start(startAt);
+    osc.stop(startAt + durationSec + 0.02);
 }
 
 async function startSynthMusic() {
     if (melodyTimer) return;
-    const ctx = ensureAudioContext();
+    const ctx = await ensureAudioContext();
     if (!ctx) return;
-
-    if (ctx.state === 'suspended') {
-        await ctx.resume();
-    }
 
     function step() {
         if (!isMusicPlaying) {
@@ -194,7 +193,9 @@ async function startSynthMusic() {
             return;
         }
         const [freq, dur] = hedwigMelody[noteIndex];
-        playCelestaNote(freq, dur);
+        if (freq > 0) {
+            playTone(freq, dur / 1000 + 0.2, 'sine', 0.3, 0);
+        }
         noteIndex = (noteIndex + 1) % hedwigMelody.length;
         melodyTimer = setTimeout(step, dur);
     }
@@ -231,11 +232,7 @@ async function toggleMusic(e) {
     if (!isMusicPlaying) {
         isMusicPlaying = true;
         updateMusicButton(true);
-        try {
-            await startSynthMusic();
-        } catch (err) {
-            console.warn('Ошибка запуска синтезатора:', err);
-        }
+        await startSynthMusic();
     } else {
         isMusicPlaying = false;
         updateMusicButton(false);
@@ -243,99 +240,33 @@ async function toggleMusic(e) {
     }
 }
 
-// Звук выхода на поле для Квиддича
-function playQuidditchStartSound() {
-    const ctx = ensureAudioContext();
-    if (!ctx || ctx.state !== 'running') return;
+// Звуки для мини-игры Квиддич
+async function playQuidditchStartSound() {
+    const ctx = await ensureAudioContext();
+    if (!ctx) return;
 
-    const now = ctx.currentTime;
-    const notes = [392.00, 523.25, 659.25];
-    notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const t = now + idx * 0.08;
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, t);
-
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(t);
-        osc.stop(t + 0.24);
-    });
+    playTone(392.00, 0.16, 'triangle', 0.25, 0);
+    playTone(523.25, 0.16, 'triangle', 0.25, 0.09);
+    playTone(659.25, 0.26, 'triangle', 0.28, 0.18);
 }
 
-// Звук поимки снитча (тон растёт с каждым попаданием)
-function playSnitchCatchSound(comboCount) {
-    const ctx = ensureAudioContext();
-    if (!ctx || ctx.state !== 'running') return;
+async function playSnitchCatchSound(comboCount) {
+    const ctx = await ensureAudioContext();
+    if (!ctx) return;
 
-    const now = ctx.currentTime;
-    const baseFreq = 587.33 * Math.pow(1.05, Math.max(0, comboCount - 1));
-
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc1.type = 'sine';
-    osc2.type = 'triangle';
-
-    osc1.frequency.setValueAtTime(baseFreq, now);
-    osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.14);
-
-    osc2.frequency.setValueAtTime(baseFreq * 1.5, now);
-    osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2, now + 0.14);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-
-    osc1.connect(gain);
-    osc2.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc1.start(now);
-    osc2.start(now);
-    osc1.stop(now + 0.27);
-    osc2.stop(now + 0.27);
+    const baseFreq = 587.33 * Math.pow(1.06, Math.max(0, comboCount - 1));
+    playTone(baseFreq, 0.14, 'sine', 0.32, 0);
+    playTone(baseFreq * 1.5, 0.18, 'triangle', 0.24, 0.05);
 }
 
-// Звук победы при поимке 10 снитчей
-function playQuidditchWinSound() {
-    const ctx = ensureAudioContext();
-    if (!ctx || ctx.state !== 'running') return;
+async function playQuidditchWinSound() {
+    const ctx = await ensureAudioContext();
+    if (!ctx) return;
 
-    const now = ctx.currentTime;
-    const fanfare = [
-        { freq: 523.25, delay: 0.00, dur: 0.18 },
-        { freq: 659.25, delay: 0.14, dur: 0.18 },
-        { freq: 783.99, delay: 0.28, dur: 0.22 },
-        { freq: 1046.50, delay: 0.45, dur: 0.55 }
-    ];
-
-    fanfare.forEach(item => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const startAt = now + item.delay;
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(item.freq, startAt);
-
-        gain.gain.setValueAtTime(0.001, startAt);
-        gain.gain.linearRampToValueAtTime(0.24, startAt + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + item.dur + 0.25);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(startAt);
-        osc.stop(startAt + item.dur + 0.3);
-    });
+    playTone(523.25, 0.18, 'triangle', 0.28, 0);
+    playTone(659.25, 0.18, 'triangle', 0.28, 0.14);
+    playTone(783.99, 0.22, 'triangle', 0.3, 0.28);
+    playTone(1046.50, 0.55, 'triangle', 0.34, 0.45);
 }
 
 function bindMusicButton() {
@@ -357,7 +288,7 @@ let snitchClicks = 0;
 let snitchTimer = null;
 let isGameRunning = false;
 
-function startQuidditchGame() {
+async function startQuidditchGame() {
     const gameScreen = document.getElementById('quidditch-game');
     const scoreEl = document.getElementById('snitch-score');
     const victoryScreen = document.getElementById('victory-screen');
@@ -371,7 +302,7 @@ function startQuidditchGame() {
     snitchClicks = 0;
     isGameRunning = true;
 
-    playQuidditchStartSound();
+    await playQuidditchStartSound();
     moveSnitch();
     clearInterval(snitchTimer);
     snitchTimer = setInterval(moveSnitch, 800);
@@ -396,7 +327,7 @@ function moveSnitch() {
     snitch.style.transform = `rotate(${randomRotate}deg)`;
 }
 
-function catchSnitch() {
+async function catchSnitch() {
     if (!isGameRunning) return;
 
     snitchClicks++;
@@ -406,10 +337,10 @@ function catchSnitch() {
     }
 
     if (snitchClicks >= 10) {
-        playQuidditchWinSound();
+        await playQuidditchWinSound();
         winGame();
     } else {
-        playSnitchCatchSound(snitchClicks);
+        await playSnitchCatchSound(snitchClicks);
         moveSnitch();
     }
 }
