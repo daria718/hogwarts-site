@@ -301,3 +301,26 @@ body {
         width: 100%;
     }
 }
+/* --- ЭФФЕКТ МАГИЧЕСКИХ ИСКР (ФЕЙЕРВЕРК) --- */
+.spark {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none; /* Чтобы искры не мешали кликать */
+    z-index: 9999; /* Поверх всего */
+    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Золотое свечение */
+    animation: sparkFade 0.8s ease-out forwards;
+}
+
+@keyframes sparkFade {
+    0% { 
+        transform: translate(0, 0) scale(1); 
+        opacity: 1; 
+    }
+    100% { 
+        /* Искра улетает на случайное расстояние и исчезает */
+        transform: translate(var(--tx), var(--ty)) scale(0); 
+        opacity: 0; 
+    }
+}
