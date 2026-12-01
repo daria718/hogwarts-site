@@ -96,3 +96,33 @@ document.addEventListener('click', function(e) {
         createSparks(e.clientX, e.clientY);
     }
 });
+// --- ГЕНЕРАТОР МАГИЧЕСКИХ ОГОНЬКОВ ---
+function createMagicDust() {
+    const dustContainer = document.getElementById('magic-dust');
+    
+    // Создаем 40 огоньков
+    for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('dust-particle');
+        
+        // Случайный размер от 3 до 8 пикселей
+        const size = Math.random() * 5 + 3;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        
+        // Случайная позиция по горизонтали
+        particle.style.left = Math.random() * 100 + 'vw';
+        
+        // Случайная задержка старта, чтобы они не летели все сразу одной кучей
+        particle.style.animationDelay = Math.random() * 10 + 's';
+        
+        // Случайная скорость полета (от 8 до 20 секунд на один пролет)
+        particle.style.animationDuration = (Math.random() * 12 + 8) + 's';
+        
+        // Добавляем огонек на страницу
+        dustContainer.appendChild(particle);
+    }
+}
+
+// Запускаем генератор, как только страница загрузится
+window.addEventListener('DOMContentLoaded', createMagicDust);
