@@ -8,7 +8,7 @@
 
 /* Фон */
 body {
-    overflow: hidden; /* Убирает полосы прокрутки */
+    overflow: hidden; /* Убирает полосы прокрутки на главной */
     background-color: #0d1321;
 }
 
@@ -66,7 +66,7 @@ body {
 .house-btn:hover {
     transform: scale(1.1) translateY(-10px);
     box-shadow: 0 15px 30px rgba(0,0,0,0.8);
-    border: 2px solid #d4af37; /* Золотая рамка при наведении */
+    border: 2px solid #d4af37;
 }
 
 /* Оверлей для галерей */
@@ -76,9 +76,9 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.6); /* Затемнение фона */
-    backdrop-filter: blur(5px); /* Размытие замка на фоне */
-    display: none; /* По умолчанию скрыто */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: none; 
     justify-content: center;
     align-items: center;
     z-index: 10;
@@ -122,11 +122,11 @@ body {
     transform: scale(1.05);
 }
 
-/* Кнопка "Назад" */
+/* Кнопка "Назад" / "Закрыть" */
 .close-btn {
     padding: 12px 40px;
     font-size: 20px;
-    background-color: #740001; /* Цвет Гриффиндора для контраста */
+    background-color: #740001;
     color: #eeba30;
     border: 2px solid #d4af37;
     border-radius: 30px;
@@ -141,10 +141,121 @@ body {
     transform: scale(1.05);
 }
 
-/* Анимация появления */
+/* Анимации */
 @keyframes fadeIn {
     from { transform: translateY(20px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- БАЗОВЫЕ СТИЛИ ДЛЯ ОКНА ПЕРСОНАЖА (КОТОРЫХ НЕ ХВАТАЛО) --- */
+.character-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: none; /* Скрыто по умолчанию */
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.character-modal.active {
+    display: flex; /* Появляется при клике */
+    animation: fadeInModal 0.4s ease-out forwards;
+}
+
+.character-card {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    max-width: 850px;
+    width: 90%;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.character-card img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.char-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- ЭФФЕКТЫ И СТИЛЬ ДЛЯ КАРТОЧКИ ГАРРИ (КАРТА МАРОДЕРОВ) --- */
+.harry-card {
+    background-color: #e8d5b5;
+    background-image: url('images/map.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #8b5a2b;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+
+.harry-card img {
+    border: 3px solid #5c3a21;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.harry-card img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.harry-card .char-info {
+    color: #2b1a10;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.harry-card .char-info h2 {
+    color: #5c3a21;
+    border-bottom: 2px dashed #8b5a2b;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.harry-card .char-info p {
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.harry-card .close-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #5c3a21;
+    color: #e8d5b5;
+    border: 2px solid #8b5a2b;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.harry-card .close-btn:hover {
+    background-color: #2b1a10;
+    box-shadow: 0 0 15px #d4af37;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; background: rgba(0,0,0,0); }
+    to { opacity: 1; background: rgba(0, 0, 0, 0.85); }
+}
+
+@keyframes magicFloat {
+    from { transform: translateY(0px) rotate(0deg); }
+    to { transform: translateY(-10px) rotate(-1deg); }
 }
 
 /* Адаптив для телефонов */
@@ -160,91 +271,22 @@ body {
     .site-title {
         max-height: 80px;
     }
-}
-/* --- ЭФФЕКТЫ И СТИЛЬ ДЛЯ КАРТОЧКИ ГАРРИ --- */
-
-/* Анимация появления окна */
-.character-modal.active {
-    display: flex;
-    animation: fadeInModal 0.4s ease-out forwards;
-}
-
-/* Сама карточка персонажа */
-.harry-card {
-    background-color: #e8d5b5; /* Цвет старой бумаги, если карта не загрузится */
-    background-image: url('images/map.jpg'); /* Наша карта */
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #8b5a2b; /* Темно-коричневая рамка */
-    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3); /* Магическое золотое свечение */
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate; /* Легкое парение */
-}
-
-/* Делаем фотографию Гарри более контрастной */
-.harry-card img {
-    border: 3px solid #5c3a21;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
-}
-
-.harry-card img:hover {
-    transform: scale(1.05) rotate(2deg); /* Фото оживает при наведении */
-}
-
-/* Стилизация текста под карту */
-.harry-card .char-info {
-    color: #2b1a10; /* Темно-коричневый цвет чернил */
-    font-family: 'Georgia', serif;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4); /* Чтобы текст читался на фоне карты */
-}
-
-.harry-card .char-info h2 {
-    color: #5c3a21;
-    border-bottom: 2px dashed #8b5a2b; /* Пунктирная линия как на старых картах */
-    font-size: 34px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-.harry-card .char-info p {
-    font-size: 17px;
-    line-height: 1.6;
-    font-weight: 500;
-}
-
-/* Кнопка закрытия в стиле карты */
-.harry-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #5c3a21;
-    color: #e8d5b5;
-    border: 2px solid #8b5a2b;
-}
-
-.harry-card .close-btn:hover {
-    background-color: #2b1a10;
-    box-shadow: 0 0 15px #d4af37;
-}
-
-/* --- АНИМАЦИИ --- */
-@keyframes fadeInModal {
-    from { opacity: 0; background: rgba(0,0,0,0); }
-    to { opacity: 1; background: rgba(0, 0, 0, 0.85); }
-}
-
-@keyframes magicFloat {
-    from { transform: translateY(0px) rotate(0deg); }
-    to { transform: translateY(-10px) rotate(-1deg); }
-}
-
-/* Эффект пульсации для картинки Гарри в галерее (подсказка, что на нее можно нажать) */
-.house-btn + .gallery-content img:first-child {
-    transition: all 0.3s ease;
-}
-.house-btn + .gallery-content img:first-child:hover {
-    box-shadow: 0 0 25px #d4af37; /* Золотое свечение */
-    cursor: pointer;
+    /* Адаптация карточки персонажа для мобильных */
+    .character-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        overflow-y: auto; /* Позволяет прокручивать текст */
+        max-height: 90vh;
+    }
+    .character-card img {
+        width: 150px;
+        height: 200px;
+    }
+    .harry-card .close-btn {
+        position: static; /* Кнопка встает внизу на телефоне */
+        margin-top: 15px;
+        width: 100%;
+    }
 }
