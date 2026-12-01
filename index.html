@@ -9,10 +9,8 @@
 <body>
     <!-- Слой для магических огоньков -->
     <div id="magic-dust"></div>
-
-    <!-- Фон с замком -->
-    <div class="background"></div>
-    ...
+        <!-- Кнопка перехода в мини-игру -->
+    <img src="images/quidditch-btn.png" alt="Играть в Квиддич" class="quidditch-entry-btn" onclick="startQuidditchGame()">
 
     <!-- Фон с замком -->
     <div class="background"></div>
@@ -106,7 +104,24 @@
             <button class="close-btn" onclick="closeHarryInfo()">Закрыть карту</button>
         </div>
     </div>
+    <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" -->
+    <div class="quidditch-game" id="quidditch-game">
+        <!-- Счетчик пойманных снитчей -->
+        <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
+        
+        <!-- Сам снитч -->
+        <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
+        
+        <!-- Кнопка выхода из игры -->
+        <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
 
+        <!-- Экран победы (скрыт по умолчанию) -->
+        <div class="victory-screen" id="victory-screen">
+            <img src="images/victory.png" alt="Победа!" class="victory-img">
+            <h2>Ты поймал снитч! 150 очков Гриффиндору!</h2>
+            <button class="close-btn" onclick="exitQuidditchGame()">Вернуться в замок</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
