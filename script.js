@@ -126,3 +126,22 @@ function createMagicDust() {
 
 // Запускаем генератор, как только страница загрузится
 window.addEventListener('DOMContentLoaded', createMagicDust);
+// --- УПРАВЛЕНИЕ МУЗЫКОЙ ---
+function toggleMusic() {
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('music-btn');
+    
+    if (audio.paused) {
+        audio.play();
+        btn.innerHTML = "🔇 Выключить музыку";
+        // Делаем кнопку чуть более яркой, когда играет
+        btn.style.color = "#fff"; 
+        btn.style.borderColor = "#fff";
+    } else {
+        audio.pause();
+        btn.innerHTML = "🎵 Включить музыку";
+        // Возвращаем золотой цвет
+        btn.style.color = "#d4af37"; 
+        btn.style.borderColor = "#d4af37";
+    }
+}
