@@ -24,6 +24,15 @@
         <header>
             <img src="images/title.png" alt="Back to Hogwarts" class="site-title">
         </header>
+                <!-- Аудиоплеер и кнопка включения музыки -->
+        <audio id="bg-music" loop>
+            <source src="images/music.mp3" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио.
+        </audio>
+        
+        <button id="music-btn" class="music-btn" onclick="toggleMusic()">
+            🎵 Включить музыку
+        </button>
 
         <!-- Меню с факультетами -->
         <div class="houses-menu" id="houses-menu">
