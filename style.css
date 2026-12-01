@@ -324,3 +324,57 @@ body {
         opacity: 0; 
     }
 }
+/* --- ПОСТОЯННЫЕ МАГИЧЕСКИЕ ОГОНЬКИ НА ФОНЕ --- */
+#magic-dust {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* Не мешает кликам */
+    z-index: 0; /* Находится за галереями, но над фоном */
+    overflow: hidden;
+}
+
+.dust-particle {
+    position: absolute;
+    background-color: #d4af37; /* Золотой цвет */
+    border-radius: 50%;
+    box-shadow: 0 0 8px #d4af37, 0 0 15px #eeba30; /* Свечение */
+    opacity: 0.6;
+    animation: floatUp linear infinite;
+}
+
+/* Анимация полета огонька вверх и мерцания */
+@keyframes floatUp {
+    0% { 
+        transform: translateY(105vh) scale(0.5); 
+        opacity: 0; 
+    }
+    20% { 
+        opacity: 0.8; 
+    }
+    80% { 
+        opacity: 0.8; 
+    }
+    100% { 
+        transform: translateY(-10vh) scale(1.2); 
+        opacity: 0; 
+    }
+}
+
+/* --- ПУЛЬСАЦИЯ ЗОЛОТОГО СВЕЧЕНИЯ ВОКРУГ КАРТОЧКИ ГАРРИ --- */
+/* (Добавляем к уже существующей анимации парения) */
+.harry-card {
+    animation: magicFloat 3s ease-in-out infinite alternate, 
+               goldenGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes goldenGlow {
+    from { 
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.3); 
+    }
+    to { 
+        box-shadow: 0 0 80px rgba(212, 175, 55, 0.9), inset 0 0 50px rgba(212, 175, 55, 0.5); 
+    }
+}
