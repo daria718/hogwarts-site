@@ -213,23 +213,37 @@ body {
 }
 
 .harry-card .char-info {
-    color: #2b1a10;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
+    color: #1a0f08;
+    /* Убираем старую легкую тень, так как мы добавили мощную тень конкретно к буквам выше */
+    text-shadow: none; 
 }
 
 .harry-card .char-info h2 {
-    color: #5c3a21;
-    border-bottom: 2px dashed #8b5a2b;
-    font-size: 32px;
+    color: #3b1f0b; /* Темно-коричневый */
+    border-bottom: 3px dashed #5c3a21; /* Сделали линию чуть толще */
+    font-size: 34px;
+    font-weight: 900; /* Максимально жирный шрифт */
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9); /* Белая тень для имени */
 }
 
 .harry-card .char-info p {
     font-size: 16px;
-    line-height: 1.6;
-    font-weight: 500;
+    line-height: 1.7; /* Чуть больше расстояния между строками */
+    font-weight: 700; /* Делаем текст жирным */
+    color: #1a0f08; /* Максимально темный цвет для контраста */
+    /* Добавляем плотную белую обводку/тень, чтобы текст "выпрыгивал" с карты */
+    text-shadow: 
+        1px 1px 0px rgba(255, 255, 255, 0.8), 
+       -1px -1px 0px rgba(255, 255, 255, 0.8),  
+        1px -1px 0px rgba(255, 255, 255, 0.8),
+       -1px 1px 0px rgba(255, 255, 255, 0.8),
+        2px 2px 5px rgba(0,0,0,0.5); /* Легкая тень для объема */
+    background-color: rgba(232, 213, 181, 0.7); /* Полупрозрачный цвет старой бумаги */
+    padding: 15px;
+    border-radius: 8px;
 }
 
 .harry-card .close-btn {
