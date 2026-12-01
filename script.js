@@ -1,18 +1,15 @@
 // Функция открытия галереи факультета
 function openGallery(house) {
-    // Скрываем меню с кнопками
     const menu = document.getElementById('houses-menu');
     if (menu) {
         menu.style.display = 'none';
     }
 
-    // Убираем класс 'active' у всех галерей
     const galleries = document.querySelectorAll('.gallery-overlay');
     galleries.forEach(gallery => {
         gallery.classList.remove('active');
     });
 
-    // Показываем нужную галерею
     const targetGallery = document.getElementById(house + '-gallery');
     if (targetGallery) {
         targetGallery.classList.add('active');
@@ -21,13 +18,11 @@ function openGallery(house) {
 
 // Функция закрытия галереи
 function closeGallery() {
-    // Скрываем все галереи
     const galleries = document.querySelectorAll('.gallery-overlay');
     galleries.forEach(gallery => {
         gallery.classList.remove('active');
     });
 
-    // Возвращаем меню с кнопками
     const menu = document.getElementById('houses-menu');
     if (menu) {
         menu.style.display = 'flex';
@@ -73,21 +68,17 @@ if (characterModal) {
 function createSparks(x, y) {
     const colors = ['#ffdf00', '#ff0000', '#00ff00', '#0000ff', '#ff00ff'];
 
-    // Создаем 30 искр
     for (let i = 0; i < 30; i++) {
         const spark = document.createElement('div');
         spark.classList.add('spark');
 
-        // Позиция появления (там, где кликнули)
         spark.style.left = x + 'px';
         spark.style.top = y + 'px';
 
-        // Случайный цвет
         const color = colors[Math.floor(Math.random() * colors.length)];
         spark.style.backgroundColor = color;
         spark.style.boxShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
 
-        // Случайное направление разлета (от -150px до +150px по X и Y)
         const tx = (Math.random() - 0.5) * 300;
         const ty = (Math.random() - 0.5) * 300;
 
@@ -96,14 +87,12 @@ function createSparks(x, y) {
 
         document.body.appendChild(spark);
 
-        // Удаляем искру через 0.8 секунды (когда анимация закончится)
         setTimeout(() => {
             spark.remove();
         }, 800);
     }
 }
 
-// Отслеживаем клики по карточке Гарри и кнопке закрытия
 document.addEventListener('click', function(e) {
     if (e.target.id === 'char-image' || e.target.innerText === 'Закрыть карту' || e.target.alt === 'Гарри Поттер') {
         createSparks(e.clientX, e.clientY);
@@ -115,34 +104,24 @@ function createMagicDust() {
     const dustContainer = document.getElementById('magic-dust');
     if (!dustContainer) return;
 
-    // Создаем 40 огоньков
     for (let i = 0; i < 40; i++) {
         const particle = document.createElement('div');
         particle.classList.add('dust-particle');
 
-        // Случайный размер от 3 до 8 пикселей
         const size = Math.random() * 5 + 3;
         particle.style.width = size + 'px';
         particle.style.height = size + 'px';
 
-        // Случайная позиция по горизонтали
         particle.style.left = Math.random() * 100 + 'vw';
-
-        // Случайная задержка старта
         particle.style.animationDelay = Math.random() * 10 + 's';
-
-        // Случайная скорость полета (от 8 до 20 секунд на один пролет)
         particle.style.animationDuration = (Math.random() * 12 + 8) + 's';
 
         dustContainer.appendChild(particle);
     }
 }
 
-window.addEventListener('DOMContentLoaded', createMagicDust);
-
-// --- УПРАВЛЕНИЕ МУЗЫКОЙ (БЕЗ AbortError + ЗАПАСНОЙ СИНТЕЗАТОР) ---
+// --- МУЗЫКА БЕЗ ВНЕШНЕГО ФАЙЛА (WEB AUDIO API) ---
 let isMusicPlaying = false;
-let playPromise = null;
 let audioCtx = null;
 let melodyTimer = null;
 let noteIndex = 0;
@@ -160,37 +139,27 @@ const hedwigMelody = [
 ];
 
 function playCelestaNote(freq, duration) {
-    if (!audioCtx || freq === 0) return;
+    if (!audioCtx || audioCtx.state !== 'running' || freq === 0) return;
 
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
-    const overtone = audioCtx.createOscillator();
-    const overtoneGain = audioCtx.createGain();
     const gain = audioCtx.createGain();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
 
-    overtone.type = 'triangle';
-    overtone.frequency.setValueAtTime(freq * 2, now);
-    overtoneGain.gain.setValueAtTime(0.04, now);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration / 1000 + 0.35);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.25, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration / 1000 + 0.35);
 
     osc.connect(gain);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(gain);
     gain.connect(audioCtx.destination);
 
     osc.start(now);
-    overtone.start(now);
     osc.stop(now + duration / 1000 + 0.4);
-    overtone.stop(now + duration / 1000 + 0.4);
 }
 
-function startSynthMusic() {
+async function startSynthMusic() {
     if (melodyTimer) return;
 
     if (!audioCtx) {
@@ -200,7 +169,7 @@ function startSynthMusic() {
     }
 
     if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        await audioCtx.resume();
     }
 
     function step() {
@@ -237,62 +206,37 @@ function updateMusicButton(playing) {
     }
 }
 
-function toggleMusic() {
-    const audio = document.getElementById('bg-music');
+async function toggleMusic(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
 
     if (!isMusicPlaying) {
         isMusicPlaying = true;
         updateMusicButton(true);
-
-        const hasAudioSource = audio && (audio.getAttribute('src') || audio.querySelector('source'));
-        if (hasAudioSource) {
-            playPromise = audio.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-                playPromise
-                    .then(() => {
-                        playPromise = null;
-                    })
-                    .catch((err) => {
-                        playPromise = null;
-                        // Если файл не загрузился (например, 404), включаем встроенную мелодию
-                        if (err.name !== 'AbortError' && isMusicPlaying) {
-                            startSynthMusic();
-                        }
-                    });
-            }
-        } else {
-            startSynthMusic();
-        }
+        await startSynthMusic();
     } else {
         isMusicPlaying = false;
         updateMusicButton(false);
         stopSynthMusic();
-
-        if (audio) {
-            if (playPromise && typeof playPromise.then === 'function') {
-                playPromise
-                    .then(() => {
-                        playPromise = null;
-                        if (!isMusicPlaying) {
-                            audio.pause();
-                        }
-                    })
-                    .catch(() => {
-                        playPromise = null;
-                    });
-            } else if (!audio.paused) {
-                audio.pause();
-            }
-        }
     }
 }
+
+window.addEventListener('DOMContentLoaded', () => {
+    createMagicDust();
+
+    const musicBtn = document.getElementById('music-btn');
+    if (musicBtn) {
+        musicBtn.addEventListener('click', toggleMusic);
+    }
+});
 
 // --- ЛОГИКА МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" ---
 let snitchClicks = 0;
 let snitchTimer = null;
 let isGameRunning = false;
 
-// Запуск игры
 function startQuidditchGame() {
     const gameScreen = document.getElementById('quidditch-game');
     const scoreEl = document.getElementById('snitch-score');
@@ -312,7 +256,6 @@ function startQuidditchGame() {
     snitchTimer = setInterval(moveSnitch, 800);
 }
 
-// Движение снитча (появление в случайном месте)
 function moveSnitch() {
     if (!isGameRunning) return;
 
@@ -332,7 +275,6 @@ function moveSnitch() {
     snitch.style.transform = `rotate(${randomRotate}deg)`;
 }
 
-// Клик по снитчу
 function catchSnitch() {
     if (!isGameRunning) return;
 
@@ -349,7 +291,6 @@ function catchSnitch() {
     }
 }
 
-// Победа
 function winGame() {
     isGameRunning = false;
     clearInterval(snitchTimer);
@@ -362,7 +303,6 @@ function winGame() {
     if (victoryScreen) victoryScreen.classList.add('active');
 }
 
-// Выход из игры
 function exitQuidditchGame() {
     isGameRunning = false;
     clearInterval(snitchTimer);
