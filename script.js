@@ -426,3 +426,24 @@ openGamesMenu = function() {
     originalOpenGamesMenu(); // Вызываем старую функцию (показывает меню)
     createMenuCandles();     // И добавляем свечи
 };
+// --- ФУНКЦИИ ДЛЯ КАРТОЧКИ РОНА ---
+function showRonInfo() {
+    const modal = document.getElementById('ron-modal');
+    if (modal) {
+        modal.classList.add('active');
+    }
+}
+
+function closeRonInfo() {
+    const modal = document.getElementById('ron-modal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон (добавьте это внутрь существующего обработчика или в конец файла)
+document.getElementById('ron-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeRonInfo();
+    }
+});
