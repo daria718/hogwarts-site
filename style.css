@@ -647,3 +647,69 @@ body {
     0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
     100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
 }
+/* --- КАРТОЧКА РОНА (НОРА) --- */
+.ron-card {
+    background-image: url('images/ron-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #8b5a2b; /* Коричневая рамка, как у дерева */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.6); 
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+
+.ron-card img {
+    border: 3px solid #8b5a2b;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
+}
+
+.ron-card img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+/* Настраиваем текст для Рона */
+.ron-card .char-info {
+    color: #f5f5dc; /* Светло-бежевый цвет, как старый пергамент */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); /* Темная тень для читаемости */
+}
+
+.ron-card .char-info h2 {
+    color: #d4af37; /* Золотой цвет имени */
+    border-bottom: 3px dashed #8b5a2b;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+/* Подложка под текстом */
+.ron-card .char-info p {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.6); /* Темная полупрозрачная подложка */
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3); /* Легкая золотая рамка */
+    backdrop-filter: blur(2px); /* Легкое размытие фона под текстом */
+}
+
+.ron-card .close-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #5c3a21;
+    color: #e8d5b5;
+    border: 2px solid #8b5a2b;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.ron-card .close-btn:hover {
+    background-color: #2b1a10;
+    box-shadow: 0 0 15px #d4af37;
+}
