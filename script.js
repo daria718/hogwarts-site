@@ -450,3 +450,27 @@ if (ronModal) {
         }
     });
 }
+// --- ФУНКЦИИ ДЛЯ КАРТОЧКИ ГЕРМИОНЫ ---
+function showHermioneInfo() {
+    const modal = document.getElementById('hermione-modal');
+    if (modal) {
+        modal.classList.add('active');
+    }
+}
+
+function closeHermioneInfo() {
+    const modal = document.getElementById('hermione-modal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон
+const hermioneModal = document.getElementById('hermione-modal');
+if (hermioneModal) {
+    hermioneModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeHermioneInfo();
+        }
+    });
+}
