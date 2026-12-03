@@ -387,7 +387,7 @@ function createMenuCandles() {
     // Очищаем старые свечи, чтобы они не дублировались
     container.innerHTML = '';
 
-    const numberOfCandles = 30; // Количество свечей в углу
+    const numberOfCandles = 40; // Количество свечей в углу
 
     for (let i = 0; i < numberOfCandles; i++) {
         const candle = document.createElement('div');
