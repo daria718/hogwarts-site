@@ -528,3 +528,87 @@ body {
     margin-bottom: 20px;
     text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
+/* --- СТИЛИ ДЛЯ МЕНЮ ИГР --- */
+
+/* Кнопка входа в меню игр (герб в правом нижнем углу) */
+.games-menu-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 120px; /* Размер герба */
+    height: auto;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.6));
+}
+
+.games-menu-btn:hover {
+    transform: scale(1.1) rotate(5deg); /* Легкий поворот при наведении */
+    filter: drop-shadow(0 0 20px #d4af37); /* Золотое свечение */
+}
+
+/* Экран меню игр */
+.games-menu-screen {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    background-image: url('images/games-bg.jpg'); /* Фон библиотеки */
+    background-size: cover;
+    background-position: center;
+    z-index: 250; /* Поверх всего, чтобы перекрыть другие элементы */
+    display: none; /* Скрыто по умолчанию */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    backdrop-filter: blur(3px); /* Легкое размытие фона */
+}
+
+.games-menu-screen.active {
+    display: flex; /* Показывается при клике на герб */
+}
+
+/* Контейнер для кнопок (с подложкой) */
+.games-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Расстояние между кнопками */
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5); /* Темная полупрозрачная подложка */
+    padding: 50px;
+    border-radius: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.5); /* Золотая рамка */
+    max-height: 90vh; /* Чтобы не вылезало за экран на телефоне */
+    overflow-y: auto; /* Прокрутка, если кнопок станет слишком много */
+}
+
+/* Сами кнопки игр (надписи "Карта замка" и т.д.) */
+.game-menu-btn {
+    width: 400px; /* Ширина кнопки */
+    max-width: 80vw; /* Адаптация под мобильные */
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+}
+
+.game-menu-btn:hover {
+    transform: scale(1.05) translateY(-5px); /* Кнопка "подпрыгивает" */
+    filter: drop-shadow(0 0 15px #ffdf00); /* Свечение при наведении */
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .games-menu-btn {
+        width: 80px; /* Уменьшаем герб на телефоне */
+    }
+    .game-menu-btn {
+        width: 300px; /* Уменьшаем кнопки в меню */
+    }
+    .games-buttons-container {
+        padding: 20px;
+        gap: 15px;
+    }
+}
