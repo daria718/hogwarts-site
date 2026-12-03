@@ -441,9 +441,12 @@ function closeRonInfo() {
     }
 }
 
-// Закрытие при клике на темный фон (добавьте это внутрь существующего обработчика или в конец файла)
-document.getElementById('ron-modal').addEventListener('click', function(e) {
-    if (e.target === this) {
-        closeRonInfo();
-    }
-});
+// Закрытие при клике на темный фон
+const ronModal = document.getElementById('ron-modal');
+if (ronModal) {
+    ronModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeRonInfo();
+        }
+    });
+}
