@@ -713,3 +713,70 @@ body {
     background-color: #2b1a10;
     box-shadow: 0 0 15px #d4af37;
 }
+/* --- КАРТОЧКА ГЕРМИОНЫ (БИБЛИОТЕКА) --- */
+.hermione-card {
+    background-image: url('images/hermione-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #4a3b2a; /* Темно-коричневая кожаная рамка */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(0,0,0,0.7);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+
+.hermione-card img {
+    border: 3px solid #4a3b2a;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+    transition: transform 0.3s ease;
+}
+
+.hermione-card img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Текст в стиле старых чернил на пергаменте */
+.hermione-card .char-info {
+    color: #2b1a10; /* Темно-коричневые чернила */
+}
+
+.hermione-card .char-info h2 {
+    color: #3b1f0b;
+    border-bottom: 3px solid #3b1f0b;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+}
+
+/* Сама подложка-пергамент под текстом */
+.hermione-card .char-info p {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+    background: #f4e4c1; /* Цвет старой бумаги */
+    padding: 20px;
+    border-radius: 5px;
+    border: 2px solid #8b5a2b;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5); /* Тень от листа бумаги */
+    /* Легкий эффект неровных краев пергамента */
+    transform: rotate(-1deg); 
+}
+
+.hermione-card .close-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4a3b2a;
+    color: #f4e4c1;
+    border: 2px solid #8b5a2b;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.hermione-card .close-btn:hover {
+    background-color: #2b1a10;
+    box-shadow: 0 0 15px #d4af37;
+}
