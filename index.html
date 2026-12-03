@@ -51,7 +51,7 @@
             <div class="gallery-images">
                 <img src="images/gryf1.jpg" alt="Гарри Поттер" onclick="showHarryInfo()" style="cursor: pointer;">
                 <img src="images/gryf2.jpg" alt="Рон Уизли" onclick="showRonInfo()" style="cursor: pointer;">
-                <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
+                <img src="images/gryf3.jpg" alt="Гермиона Грейнджер" onclick="showHermioneInfo()" style="cursor: pointer;">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -144,6 +144,19 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeRonInfo()">Закрыть карту</button>
+        </div>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ ГЕРМИОНЫ -->
+    <div class="character-modal" id="hermione-modal">
+        <div class="character-card hermione-card">
+            <img id="hermione-image" src="images/gryf3.jpg" alt="Гермиона Грейнджер">
+            <div class="char-info">
+                <h2 id="hermione-name">Гермиона Джин Грейнджер</h2>
+                <p id="hermione-desc">
+                    Одна из главных героинь серии, лучшая подруга Гарри Поттера и Рона Уизли, член Золотого Трио. Самая умная и талантливая ведьма своего поколения. Обладает феноменальной памятью и трудолюбием. В 1993 году получила специальную награду Хогвартса «За заслуги перед школой» за спасение школы от василиска. Несмотря на свою строгость и любовь к правилам, она всегда готова прийти на помощь друзьям и не раз спасала их от смертельной опасности.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeHermioneInfo()">Закрыть книгу</button>
         </div>
     </div>
     <script src="script.js"></script>
