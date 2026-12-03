@@ -597,3 +597,52 @@ body {
     transform: scale(1.1) translateY(-5px);
     filter: drop-shadow(0 0 15px #d4af37);
 }
+/* --- ПАРЯЩИЕ СВЕЧИ В МЕНЮ ИГР (правый нижний угол) --- */
+
+.menu-candles-container {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 300px; /* Ширина зоны, где будут появляться свечи */
+    height: 400px; /* Высота зоны */
+    pointer-events: none; /* Чтобы свечи не мешали кликать по кнопкам */
+    z-index: 1; /* За кнопками, но над фоном */
+}
+
+/* Сама свеча */
+.menu-candle {
+    position: absolute;
+    width: 8px;
+    height: 30px;
+    background: linear-gradient(to bottom, #f5f5dc, #d2b48c);
+    border-radius: 2px;
+    box-shadow: 0 0 10px 3px rgba(255, 223, 0, 0.6);
+    animation: floatMenuCandle 4s ease-in-out infinite alternate;
+}
+
+/* Пламя свечи */
+.menu-candle::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 12px;
+    background-color: #ffdf00;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 8px #ffdf00, 0 0 15px #ff8c00;
+    animation: flickerMenuCandle 0.5s ease-in-out infinite alternate;
+}
+
+/* Анимация парения */
+@keyframes floatMenuCandle {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-20px) rotate(3deg); }
+}
+
+/* Анимация мерцания пламени */
+@keyframes flickerMenuCandle {
+    0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
