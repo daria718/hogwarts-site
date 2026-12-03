@@ -379,3 +379,42 @@ function openGamesMenu() {
 function closeGamesMenu() {
     document.getElementById('games-menu-screen').classList.remove('active');
 }
+// --- ГЕНЕРАТОР ПАРЯЩИХ СВЕЧЕЙ В МЕНЮ ИГР ---
+function createMenuCandles() {
+    const container = document.getElementById('menu-candles-container');
+    if (!container) return;
+
+    // Очищаем старые свечи, чтобы они не дублировались
+    container.innerHTML = '';
+
+    const numberOfCandles = 12; // Количество свечей в углу
+
+    for (let i = 0; i < numberOfCandles; i++) {
+        const candle = document.createElement('div');
+        candle.classList.add('menu-candle');
+
+        // Случайная позиция внутри контейнера (от 0 до 100% его ширины/высоты)
+        const leftPos = Math.random() * 90; 
+        const topPos = Math.random() * 80; 
+
+        // Случайный размер (эффект глубины)
+        const scale = Math.random() * 0.6 + 0.6; // от 0.6 до 1.2
+
+        candle.style.left = leftPos + '%';
+        candle.style.top = topPos + '%';
+        candle.style.transform = `scale(${scale})`;
+
+        // Случайная задержка, чтобы свечи парили не синхронно
+        candle.style.animationDelay = Math.random() * 4 + 's';
+        candle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+
+        container.appendChild(candle);
+    }
+}
+
+// Переопределяем функцию открытия меню, чтобы она вызывала генератор свечей
+const originalOpenGamesMenu = openGamesMenu;
+openGamesMenu = function() {
+    originalOpenGamesMenu(); // Вызываем старую функцию (показывает меню)
+    createMenuCandles();     // И добавляем свечи
+};
