@@ -50,7 +50,7 @@
         <div class="gallery-content">
             <div class="gallery-images">
                 <img src="images/gryf1.jpg" alt="Гарри Поттер" onclick="showHarryInfo()" style="cursor: pointer;">
-                <img src="images/gryf2.jpg" alt="Рон Уизли">
+                <img src="images/gryf2.jpg" alt="Рон Уизли" onclick="showRonInfo()" style="cursor: pointer;">
                 <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
@@ -133,6 +133,19 @@
     </div>
 
     <!-- СКРИПТ ПОДКЛЮЧАЕТСЯ САМЫМ ПОСЛЕДНИМ -->
+        <!-- ОКНО С ОПИСАНИЕМ РОНА (ВЫНЕСЕНО ИЗ ГАЛЕРЕИ) -->
+    <div class="character-modal" id="ron-modal">
+        <div class="character-card ron-card">
+            <img id="ron-image" src="images/gryf2.jpg" alt="Рон Уизли">
+            <div class="char-info">
+                <h2 id="ron-name">Рональд Уизли</h2>
+                <p id="ron-desc">
+                    Рональд Билиус «Рон» Уизли — один из главных персонажей Поттерианы, друг и одноклассник Гарри Поттера и Гермионы Грейнджер, член Золотого Трио. Младший сын в семье Уизли. Обладатель специальной награды Хогвартса «За заслуги перед школой», полученной в 1993 году за спасение школы от чудовища Тайной комнаты — василиска.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeRonInfo()">Закрыть карту</button>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
