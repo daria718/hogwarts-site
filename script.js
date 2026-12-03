@@ -370,3 +370,12 @@ function exitQuidditchGame() {
     if (victoryScreen) victoryScreen.classList.remove('active');
     if (snitchEl) snitchEl.style.display = 'block';
 }
+// --- ЛОГИКА МЕНЮ ИГР ---
+
+function openGamesMenu() {
+    document.getElementById('games-menu-screen').classList.add('active');
+}
+
+function closeGamesMenu() {
+    document.getElementById('games-menu-screen').classList.remove('active');
+}
