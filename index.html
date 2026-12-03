@@ -3,18 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мир Гарри Поттера</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hogwarts - Выбери свой факультет</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -22,14 +10,20 @@
     <!-- Слой для магических огоньков -->
     <div id="magic-dust"></div>
 
-    <!-- Кнопка перехода в меню игр (герб) -->
+    <!-- Фон с замком (ТОЛЬКО ОДИН РАЗ) -->
+    <div class="background"></div>
+
+    <!-- Кнопка перехода в меню игр (герб) - ЕДИНСТВЕННАЯ кнопка в правом углу -->
     <img src="images/games-btn.png" alt="Игры" class="games-menu-btn" onclick="openGamesMenu()">
 
-    <!-- Кнопка перехода в игру "Зельеварение" -->
-    <img src="images/potions-btn.png" alt="Зельеварение" class="potions-entry-btn" onclick="startPotionsGame()">
+    <!-- Кнопка музыки -->
+    <button id="music-btn" class="music-btn" onclick="toggleMusic()">🎵 Включить музыку</button>
 
-    <!-- Фон с замком -->
-    <div class="background"></div>
+    <!-- Аудиоплеер -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="images/music.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+    </audio>
 
     <!-- Главный контейнер -->
     <div class="main-container">
@@ -38,20 +32,8 @@
         <header>
             <img src="images/title.png" alt="Back to Hogwarts" class="site-title">
         </header>
-        
-        <!-- ... дальше идет ваш остальной код (музыка, меню факультетов, галереи) ... -->
-    <div class="background"></div>
-    <div id="magic-dust"></div>
 
-    <!-- Кнопка музыки -->
-    <button id="music-btn" class="music-btn">🎵 Включить музыку</button>
-
-    <!-- Аудиоплеер без внешнего файла (играет синтезатор из script.js) -->
-    <audio id="bg-music" loop preload="none"></audio>
-
-    <div class="main-container">
-        <img src="images/title.png" alt="Гарри Поттер" class="site-title">
-
+        <!-- Меню с факультетами -->
         <div class="houses-menu" id="houses-menu">
             <img src="images/gryffindor.png" alt="Гриффиндор" class="house-btn" onclick="openGallery('gryffindor')">
             <img src="images/slytherin.png" alt="Слизерин" class="house-btn" onclick="openGallery('slytherin')">
@@ -65,8 +47,8 @@
         <div class="gallery-content">
             <div class="gallery-images">
                 <img src="images/gryf1.jpg" alt="Гарри Поттер" onclick="showHarryInfo()" style="cursor: pointer;">
-                <img src="images/gryf2.jpg" alt="Гермиона Грейнджер">
-                <img src="images/gryf3.jpg" alt="Рон Уизли">
+                <img src="images/gryf2.jpg" alt="Рон Уизли">
+                <img src="images/gryf3.jpg" alt="Гермиона Грейнджер">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -76,8 +58,8 @@
     <div class="gallery-overlay" id="slytherin-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/slyth1.jpg" alt="Драко Малфой">
-                <img src="images/slyth2.jpg" alt="Северус Снейп">
+                <img src="images/slyth1.jpg" alt="Северус Снейп">
+                <img src="images/slyth2.jpg" alt="Драко Малфой">
                 <img src="images/slyth3.jpg" alt="Том Реддл">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
@@ -88,9 +70,9 @@
     <div class="gallery-overlay" id="ravenclaw-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/rav1.jpg" alt="Полумна Лавгуд">
-                <img src="images/rav2.jpg" alt="Чжоу Чанг">
-                <img src="images/rav3.jpg" alt="Филиус Флитвик">
+                <img src="images/raven1.jpg" alt="Полумна Лавгуд">
+                <img src="images/raven2.jpg" alt="Филиус Флитвик">
+                <img src="images/raven3.jpg" alt="Чжоу Чанг">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -100,9 +82,9 @@
     <div class="gallery-overlay" id="hufflepuff-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/huf1.jpg" alt="Седрик Диггори">
-                <img src="images/huf2.jpg" alt="Ньют Саламандер">
-                <img src="images/huf3.jpg" alt="Нимфадора Тонкс">
+                <img src="images/huff1.jpg" alt="Седрик Диггори">
+                <img src="images/huff2.jpg" alt="Помона Стебль">
+                <img src="images/huff3.jpg" alt="Ньют Саламандер">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -122,23 +104,6 @@
         </div>
     </div>
 
-    <!-- Кнопка входа в Квиддич -->
-    <img src="images/quidditch-btn.png" alt="Играть в Квиддич" class="quidditch-entry-btn" onclick="startQuidditchGame()">
-
-    <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" -->
-    <div class="quidditch-game" id="quidditch-game">
-        <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
-        <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
-        <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
-
-        <div class="victory-screen" id="victory-screen">
-            <img src="images/victory.png" alt="Победа!" class="victory-img">
-            <h2>Ты поймал снитч! 150 очков Гриффиндору!</h2>
-            <button class="close-btn" onclick="exitQuidditchGame()">Вернуться в замок</button>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
     <!-- ЭКРАН МЕНЮ ИГР -->
     <div class="games-menu-screen" id="games-menu-screen">
         <div class="games-buttons-container">
@@ -155,5 +120,8 @@
         <!-- Кнопка закрытия меню -->
         <button class="close-btn" onclick="closeGamesMenu()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">Вернуться в замок</button>
     </div>
+
+    <!-- СКРИПТ ПОДКЛЮЧАЕТСЯ САМЫМ ПОСЛЕДНИМ -->
+    <script src="script.js"></script>
 </body>
 </html>
