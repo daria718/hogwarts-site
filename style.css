@@ -1162,7 +1162,7 @@ body {
     max-height: 90vh; /* 90% высоты экрана */
     object-fit: contain; /* Карта вписывается целиком */
     border: 5px solid #8b5a2b; /* Рамка как у старинной карты */
-    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
 }
 
 /* --- ДРАКОН --- */
@@ -1212,4 +1212,35 @@ body {
 
 .hogsmeade-screen.active {
     display: flex;
+}
+/* --- ЭФФЕКТ ПАДАЮЩЕГО СНЕГА --- */
+.snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Чтобы снег не мешал кликать по карте */
+    z-index: 2; /* Снег поверх фона, но под картой и драконом */
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px; /* Начинаем чуть выше экрана */
+    background-color: #ffffff; /* Белый цвет */
+    border-radius: 50%; /* Круглая форма */
+    opacity: 0.8;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* Легкое свечение */
+    animation: fall linear infinite; /* Анимация падения */
+}
+
+/* Анимация падения снега */
+@keyframes fall {
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    100% {
+        transform: translateY(105vh) translateX(20px); /* Падает вниз и чуть вбок */
+    }
 }
