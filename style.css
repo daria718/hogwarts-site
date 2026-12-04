@@ -1027,7 +1027,7 @@ body {
 }
 .luna-card img:hover { transform: scale(1.05) rotate(2deg); }
 .luna-card .char-info h2 {
-    color: #87ceeb; 
+    color: #00008b; 
     border-bottom: 3px dashed #1a3a5c;
     font-size: 34px;
     font-weight: 900;
@@ -1095,7 +1095,7 @@ body {
 }
 .cho-card img:hover { transform: scale(1.05) rotate(2deg); }
 .cho-card .char-info h2 {
-    color: #ffb6c1; /* Светло-розовый */
+    color: #d87093; /* Светло-розовый */
     border-bottom: 3px dashed #8b4513;
     font-size: 34px;
     font-weight: 900;
