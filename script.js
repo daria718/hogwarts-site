@@ -585,3 +585,28 @@ function closeChoInfo() {
         });
     }
 });
+// --- ЛОГИКА КАРТЫ ЗАМКА ---
+
+function openCastleMap() {
+    const mapScreen = document.getElementById('castle-map-screen');
+    if (mapScreen) {
+        mapScreen.classList.add('active');
+    }
+}
+
+function closeCastleMap() {
+    const mapScreen = document.getElementById('castle-map-screen');
+    if (mapScreen) {
+        mapScreen.classList.remove('active');
+    }
+}
+
+// Закрытие карты при клике на темный фон
+const mapScreen = document.getElementById('castle-map-screen');
+if (mapScreen) {
+    mapScreen.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeCastleMap();
+        }
+    });
+}
