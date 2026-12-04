@@ -498,3 +498,27 @@ if (snapeModal) {
         }
     });
 }
+// --- ФУНКЦИИ ДЛЯ КАРТОЧКИ ДРАКО ---
+function showDracoInfo() {
+    const modal = document.getElementById('draco-modal');
+    if (modal) {
+        modal.classList.add('active');
+    }
+}
+
+function closeDracoInfo() {
+    const modal = document.getElementById('draco-modal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон
+const dracoModal = document.getElementById('draco-modal');
+if (dracoModal) {
+    dracoModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDracoInfo();
+        }
+    });
+}
