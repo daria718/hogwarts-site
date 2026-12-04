@@ -1118,15 +1118,22 @@ body {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: rgba(0, 0, 0, 0.95); /* Темный фон */
-    z-index: 300; /* Поверх всего (даже поверх меню игр) */
-    display: none; /* Скрыто по умолчанию */
+    
+    /* НОВЫЙ ФОН: Темный лес */
+    background-image: url('images/dark-forest.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    z-index: 300; 
+    display: none; 
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 .castle-map-screen.active {
-    display: flex; /* Показывается при клике */
+    display: flex; 
 }
 
 /* Стили для самой карты */
