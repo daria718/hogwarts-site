@@ -985,3 +985,128 @@ body {
     background-color: #05180e;
     box-shadow: 0 0 15px #00ff7f;
 }
+/* --- ОБЩИЙ СТИЛЬ ДЛЯ ПОДЛОЖКИ (для всех трех) --- */
+.luna-card .char-info p,
+.flitwick-card .char-info p,
+.cho-card .char-info p {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.75); /* Полупрозрачная темная подложка */
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    color: #e0e0e0; /* Светлый текст */
+}
+
+.luna-card .close-btn,
+.flitwick-card .close-btn,
+.cho-card .close-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+/* --- 1. КАРТОЧКА ПОЛУМНЫ (ФЕСТРАЛЫ) --- */
+.luna-card {
+    background-image: url('images/luna-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #1a3a5c;
+    box-shadow: 0 0 50px rgba(0, 150, 255, 0.4), inset 0 0 30px rgba(0,0,0,0.9);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+.luna-card img {
+    border: 3px solid #1a3a5c;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
+    transition: transform 0.3s ease;
+}
+.luna-card img:hover { transform: scale(1.05) rotate(2deg); }
+.luna-card .char-info h2 {
+    color: #87ceeb; 
+    border-bottom: 3px dashed #1a3a5c;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(135, 206, 235, 0.6); 
+}
+.luna-card .char-info p { border: 1px solid rgba(135, 206, 235, 0.3); }
+.luna-card .close-btn {
+    background-color: #1a3a5c;
+    color: #87ceeb;
+    border: 2px solid #87ceeb;
+}
+.luna-card .close-btn:hover { background-color: #0d1f33; box-shadow: 0 0 15px #87ceeb; }
+
+/* --- 2. КАРТОЧКА ФЛИТВИКА (ПЕРО И ЧЕРНИЛА) --- */
+.flitwick-card {
+    background-image: url('images/flitwick-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #5c3a21; /* Коричневая рамка */
+    box-shadow: 0 0 50px rgba(255, 200, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+.flitwick-card img {
+    border: 3px solid #5c3a21;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
+    transition: transform 0.3s ease;
+}
+.flitwick-card img:hover { transform: scale(1.05) rotate(-2deg); }
+.flitwick-card .char-info h2 {
+    color: #ffd700; /* Золотой цвет */
+    border-bottom: 3px dashed #5c3a21;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); 
+}
+.flitwick-card .char-info p { border: 1px solid rgba(255, 215, 0, 0.3); }
+.flitwick-card .close-btn {
+    background-color: #5c3a21;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+}
+.flitwick-card .close-btn:hover { background-color: #2b1a10; box-shadow: 0 0 15px #ffd700; }
+
+/* --- 3. КАРТОЧКА ЧЖОУ (КОНДИТЕРСКАЯ) --- */
+.cho-card {
+    background-image: url('images/cho-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #8b4513; /* Темно-розово-коричневая рамка */
+    box-shadow: 0 0 50px rgba(255, 105, 180, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+.cho-card img {
+    border: 3px solid #8b4513;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
+    transition: transform 0.3s ease;
+}
+.cho-card img:hover { transform: scale(1.05) rotate(2deg); }
+.cho-card .char-info h2 {
+    color: #ffb6c1; /* Светло-розовый */
+    border-bottom: 3px dashed #8b4513;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255, 182, 193, 0.6); 
+}
+.cho-card .char-info p { border: 1px solid rgba(255, 182, 193, 0.3); }
+.cho-card .close-btn {
+    background-color: #8b4513;
+    color: #ffb6c1;
+    border: 2px solid #ffb6c1;
+}
+.cho-card .close-btn:hover { background-color: #4a250a; box-shadow: 0 0 15px #ffb6c1; }
