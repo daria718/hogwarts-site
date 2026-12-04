@@ -822,6 +822,7 @@ body {
     letter-spacing: 2px;
     margin-bottom: 15px;
     text-shadow: 0 0 10px rgba(135, 206, 235, 0.5); /* Легкое свечение */
+    padding-left: 20px;
 }
 
 /* Полупрозрачная темная подложка под текст (как у Рона) */
