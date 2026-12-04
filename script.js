@@ -474,3 +474,27 @@ if (hermioneModal) {
         }
     });
 }
+// --- ФУНКЦИИ ДЛЯ КАРТОЧКИ СНЕЙПА ---
+function showSnapeInfo() {
+    const modal = document.getElementById('snape-modal');
+    if (modal) {
+        modal.classList.add('active');
+    }
+}
+
+function closeSnapeInfo() {
+    const modal = document.getElementById('snape-modal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон
+const snapeModal = document.getElementById('snape-modal');
+if (snapeModal) {
+    snapeModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeSnapeInfo();
+        }
+    });
+}
