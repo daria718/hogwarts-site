@@ -61,7 +61,7 @@
     <div class="gallery-overlay" id="slytherin-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/slyth1.jpg" alt="Северус Снейп">
+                <img src="images/slyth1.jpg" alt="Северус Снейп" onclick="showSnapeInfo()" style="cursor: pointer;">
                 <img src="images/slyth2.jpg" alt="Драко Малфой">
                 <img src="images/slyth3.jpg" alt="Том Реддл">
             </div>
@@ -157,6 +157,19 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeHermioneInfo()">Закрыть книгу</button>
+        </div>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ СНЕЙПА -->
+    <div class="character-modal" id="snape-modal">
+        <div class="character-card snape-card">
+            <img id="snape-image" src="images/slyth1.jpg" alt="Северус Снейп">
+            <div class="char-info">
+                <h2 id="snape-name">Северус Снегг</h2>
+                <p id="snape-desc">
+                    Самый противоречивый персонаж саги. Преподаватель зельеварения (1981—1996) и защиты от Тёмных искусств (1996—1997), декан факультета Слизерин в 1981—1997, а позже директор Школы Чародейства и Волшебства Хогвартс в 1997—1998, одновременно Пожиратель Смерти и член Ордена Феникса. Его двойная жизнь сыграла чрезвычайно важную роль в обеих войнах волшебников против Волан-де-Морта.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeSnapeInfo()">Закрыть карту</button>
         </div>
     </div>
     <script src="script.js"></script>
