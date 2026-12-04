@@ -62,7 +62,7 @@
         <div class="gallery-content">
             <div class="gallery-images">
                 <img src="images/slyth1.jpg" alt="Северус Снейп" onclick="showSnapeInfo()" style="cursor: pointer;">
-                <img src="images/slyth2.jpg" alt="Драко Малфой">
+                <img src="images/slyth2.jpg" alt="Драко Малфой" onclick="showDracoInfo()" style="cursor: pointer;">
                 <img src="images/slyth3.jpg" alt="Том Реддл">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
@@ -170,6 +170,19 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeSnapeInfo()">Закрыть карту</button>
+        </div>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ ДРАКО -->
+    <div class="character-modal" id="draco-modal">
+        <div class="character-card draco-card">
+            <img id="draco-image" src="images/slyth2.jpg" alt="Драко Малфой">
+            <div class="char-info">
+                <h2 id="draco-name">Драко Малфой</h2>
+                <p id="draco-desc">
+                    Драко Люциус Малфой — чистокровный волшебник, студент Хогвартса, ровесник Гарри Поттера. По многим причинам мальчики ещё на первом курсе стали заклятыми врагами. Учился на факультете Слизерин, как и многие его родственники до него. Будучи сыном Пожирателя смерти Люциуса Малфоя, Драко полностью перенял его воинственное отношение к маглам, став приверженцем чистокровной доктрины. Он довольно умён, активен, амбициозен.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeDracoInfo()">Закрыть карту</button>
         </div>
     </div>
     <script src="script.js"></script>
