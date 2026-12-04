@@ -1111,3 +1111,29 @@ body {
     border: 2px solid #ffb6c1;
 }
 .cho-card .close-btn:hover { background-color: #4a250a; box-shadow: 0 0 15px #ffb6c1; }
+/* --- ЭКРАН С КАРТОЙ ЗАМКА --- */
+.castle-map-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95); /* Темный фон */
+    z-index: 300; /* Поверх всего (даже поверх меню игр) */
+    display: none; /* Скрыто по умолчанию */
+    justify-content: center;
+    align-items: center;
+}
+
+.castle-map-screen.active {
+    display: flex; /* Показывается при клике */
+}
+
+/* Стили для самой карты */
+.map-image {
+    max-width: 95vw; /* Карта занимает 95% ширины экрана */
+    max-height: 90vh; /* И 90% высоты */
+    object-fit: contain; /* Картинка вписывается целиком, не обрезается */
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); /* Легкое золотое свечение вокруг карты */
+}
