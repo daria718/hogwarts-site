@@ -676,3 +676,49 @@ openHogsmeadeMap = function() {
     originalOpenHogsmeadeMap(); // Открываем карту
     createSnow();               // И запускаем снег
 };
+// --- ФУНКЦИИ ДЛЯ КАРТОЧЕК ПУФФЕНДУЯ ---
+
+// Седрик
+function showCedricInfo() {
+    const modal = document.getElementById('cedric-modal');
+    if (modal) modal.classList.add('active');
+    createSparks(window.innerWidth / 2, window.innerHeight / 2); // Фейерверк
+}
+function closeCedricInfo() {
+    const modal = document.getElementById('cedric-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+// Стебль
+function showSproutInfo() {
+    const modal = document.getElementById('sprout-modal');
+    if (modal) modal.classList.add('active');
+    createSparks(window.innerWidth / 2, window.innerHeight / 2); // Фейерверк
+}
+function closeSproutInfo() {
+    const modal = document.getElementById('sprout-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+// Ньют
+function showNewtInfo() {
+    const modal = document.getElementById('newt-modal');
+    if (modal) modal.classList.add('active');
+    createSparks(window.innerWidth / 2, window.innerHeight / 2); // Фейерверк
+}
+function closeNewtInfo() {
+    const modal = document.getElementById('newt-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+// Закрытие при клике на темный фон для всех трёх
+['cedric', 'sprout', 'newt'].forEach(name => {
+    const modal = document.getElementById(`${name}-modal`);
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                modal.classList.remove('active');
+            }
+        });
+    }
+});
