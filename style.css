@@ -1281,7 +1281,7 @@ body {
 }
 
 .cedric-card .char-info h2, .sprout-card .char-info h2, .newt-card .char-info h2 {
-    color: #8b4513; /* Золотой цвет имени */
+    color: #ffd700; /* Золотой цвет имени */
     border-bottom: 3px dashed #d4af37;
     font-size: 34px;
     font-weight: 900;
