@@ -1189,3 +1189,27 @@ body {
         left: 100vw; /* Улетаем за правый край экрана */
     }
 }
+/* --- ЭКРАН С КАРТОЙ ХОГСМИДА --- */
+.hogsmeade-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* НОВЫЙ ФОН: Зимний Хогвартс */
+    background-image: url('images/winter-hogwarts.jpg');
+    background-size: cover; /* Картинка заполняет весь экран */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    z-index: 300;
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.hogsmeade-screen.active {
+    display: flex;
+}
