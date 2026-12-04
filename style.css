@@ -1137,3 +1137,55 @@ body {
     border-radius: 10px;
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.4); /* Легкое золотое свечение вокруг карты */
 }
+/* --- ЭКРАН С КАРТОЙ ХОГСМИДА --- */
+.hogsmeade-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff; /* Белый фон, чтобы сливалось с фоном дракона */
+    z-index: 300; /* Поверх всего */
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Чтобы дракон не вылетал за пределы экрана */
+}
+
+.hogsmeade-screen.active {
+    display: flex;
+}
+
+/* Сама карта на фоне */
+.hogsmeade-map-bg {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 5px solid #8b5a2b; /* Рамка, чтобы карта смотрелась как старинная */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* --- ДРАКОН --- */
+.flying-dragon {
+    position: absolute;
+    top: 10%; /* Дракон летит в верхней части экрана */
+    width: 400px; /* Размер дракона (можете подстроить) */
+    height: auto;
+    z-index: 5; /* Поверх карты */
+    
+    /* МАГИЯ: Белый цвет гифки станет прозрачным на белом фоне */
+    mix-blend-mode: multiply; 
+    
+    /* Анимация полета: вылетает слева, улетает вправо */
+    animation: flyAcross 12s linear infinite; 
+}
+
+/* Анимация полета */
+@keyframes flyAcross {
+    0% {
+        left: -500px; /* Начинаем далеко за левым краем экрана */
+    }
+    100% {
+        left: 100vw; /* Улетаем за правый край экрана */
+    }
+}
