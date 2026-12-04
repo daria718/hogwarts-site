@@ -635,3 +635,44 @@ if (hogsmeadeScreen) {
         }
     });
 }
+// --- ГЕНЕРАТОР СНЕГА ---
+function createSnow() {
+    const container = document.getElementById('snow-container');
+    if (!container) return;
+
+    // Очищаем старый снег, чтобы не было дублей
+    container.innerHTML = '';
+
+    const snowflakeCount = 70; // Количество снежинок (можете увеличить для густоты)
+
+    for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+
+        // Случайный размер снежинки (от 2 до 6 пикселей)
+        const size = Math.random() * 4 + 2;
+        snowflake.style.width = size + 'px';
+        snowflake.style.height = size + 'px';
+
+        // Случайная позиция по горизонтали
+        snowflake.style.left = Math.random() * 100 + 'vw';
+
+        // Случайная скорость падения (от 4 до 10 секунд)
+        snowflake.style.animationDuration = (Math.random() * 6 + 4) + 's';
+
+        // Случайная задержка, чтобы снег падал не синхронно
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+
+        // Случайная прозрачность
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+
+        container.appendChild(snowflake);
+    }
+}
+
+// Обновляем функцию открытия карты, чтобы она запускала снег
+const originalOpenHogsmeadeMap = openHogsmeadeMap;
+openHogsmeadeMap = function() {
+    originalOpenHogsmeadeMap(); // Открываем карту
+    createSnow();               // И запускаем снег
+};
