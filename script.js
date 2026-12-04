@@ -546,3 +546,42 @@ if (regulusModal) {
         }
     });
 }
+// --- ФУНКЦИИ ДЛЯ КАРТОЧЕК КОГТЕВРАНА ---
+function showLunaInfo() {
+    const modal = document.getElementById('luna-modal');
+    if (modal) modal.classList.add('active');
+}
+function closeLunaInfo() {
+    const modal = document.getElementById('luna-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+function showFlitwickInfo() {
+    const modal = document.getElementById('flitwick-modal');
+    if (modal) modal.classList.add('active');
+}
+function closeFlitwickInfo() {
+    const modal = document.getElementById('flitwick-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+function showChoInfo() {
+    const modal = document.getElementById('cho-modal');
+    if (modal) modal.classList.add('active');
+}
+function closeChoInfo() {
+    const modal = document.getElementById('cho-modal');
+    if (modal) modal.classList.remove('active');
+}
+
+// Закрытие при клике на темный фон для всех трёх
+['luna', 'flitwick', 'cho'].forEach(name => {
+    const modal = document.getElementById(`${name}-modal`);
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                modal.classList.remove('active');
+            }
+        });
+    }
+});
