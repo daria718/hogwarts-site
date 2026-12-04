@@ -63,7 +63,7 @@
             <div class="gallery-images">
                 <img src="images/slyth1.jpg" alt="Северус Снейп" onclick="showSnapeInfo()" style="cursor: pointer;">
                 <img src="images/slyth2.jpg" alt="Драко Малфой" onclick="showDracoInfo()" style="cursor: pointer;">
-                <img src="images/slyth3.jpg" alt="Том Реддл">
+                <img src="images/slyth3.jpg" alt="Регулус Блэк" onclick="showRegulusInfo()" style="cursor: pointer;">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -183,6 +183,19 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeDracoInfo()">Закрыть карту</button>
+        </div>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ РЕГУЛУСА -->
+    <div class="character-modal" id="regulus-modal">
+        <div class="character-card regulus-card">
+            <img id="regulus-image" src="images/slyth3.jpg" alt="Регулус Блэк">
+            <div class="char-info">
+                <h2 id="regulus-name">Регулус Блэк</h2>
+                <p id="regulus-desc">
+                    Регулус Арктурус Блэк (R.A.B.) — сын Вальбурги и Ориона Блэков, младший брат Сириуса Блэка. Пожиратель смерти, который, разочаровавшись в Волан-де-Морте, ценой собственной жизни выступил против него.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeRegulusInfo()">Закрыть карту</button>
         </div>
     </div>
     <script src="script.js"></script>
