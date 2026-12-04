@@ -73,9 +73,9 @@
     <div class="gallery-overlay" id="ravenclaw-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/raven1.jpg" alt="Полумна Лавгуд">
-                <img src="images/raven2.jpg" alt="Филиус Флитвик">
-                <img src="images/raven3.jpg" alt="Чжоу Чанг">
+                <img src="images/raven1.jpg" alt="Полумна Лавгуд" onclick="showLunaInfo()" style="cursor: pointer;">
+                <img src="images/raven2.jpg" alt="Филиус Флитвик" onclick="showFlitwickInfo()" style="cursor: pointer;">
+                <img src="images/raven3.jpg" alt="Чжоу Чанг" onclick="showChoInfo()" style="cursor: pointer;">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -196,6 +196,47 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeRegulusInfo()">Закрыть карту</button>
+        </div>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ ПОЛУМНЫ -->
+    <div class="character-modal" id="luna-modal">
+        <div class="character-card luna-card">
+            <img id="luna-image" src="images/raven1.jpg" alt="Полумна Лавгуд">
+            <div class="char-info">
+                <h2 id="luna-name">Полумна Лавгуд</h2>
+                <p id="luna-desc">
+                    Студентка Хогвартса, училась на факультете Когтевран на курс младше Гарри Поттера. Выглядит Полумна Лавгуд довольно необычно. У неё «большие затуманенные глаза», и этот факт не раз подчеркивается в тексте книг — «выпуклые, как будто чуть затуманенные глаза», «бледные брови и глаза навыкате все время придавали ей удивлённый вид». Отец Полумны, Ксенофилиус — издатель журнала «Придира».
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeLunaInfo()">Закрыть карту</button>
+        </div>
+    </div>
+
+    <!-- ОКНО С ОПИСАНИЕМ ФЛИТВИКА -->
+    <div class="character-modal" id="flitwick-modal">
+        <div class="character-card flitwick-card">
+            <img id="flitwick-image" src="images/raven2.jpg" alt="Филиус Флитвик">
+            <div class="char-info">
+                <h2 id="flitwick-name">Филиус Флитвик</h2>
+                <p id="flitwick-desc">
+                    Профессор заклинаний в Школе Чародейства и Волшебства Хогвартс, декан факультета Когтевран. Флитвик достиг больших успехов в изучении заклинаний и защиты от Тёмных искусств.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeFlitwickInfo()">Закрыть карту</button>
+        </div>
+    </div>
+
+    <!-- ОКНО С ОПИСАНИЕМ ЧЖОУ -->
+    <div class="character-modal" id="cho-modal">
+        <div class="character-card cho-card">
+            <img id="cho-image" src="images/raven3.jpg" alt="Чжоу Чанг">
+            <div class="char-info">
+                <h2 id="cho-name">Чжоу Чанг</h2>
+                <p id="cho-desc">
+                    Волшебница, учившаяся в Школе Чародейства и Волшебства Хогвартс с 1990 по 1997 год на факультете Когтевран. Она была ловцом в когтевранской сборной по квиддичу и популярной ученицей. Девушка также была на год старше знаменитого Гарри Поттера. Известно, что Чжоу является болельщицей британской квиддичной команды «Татсхилл Торнадос».
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeChoInfo()">Закрыть карту</button>
         </div>
     </div>
     <script src="script.js"></script>
