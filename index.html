@@ -85,9 +85,9 @@
     <div class="gallery-overlay" id="hufflepuff-gallery">
         <div class="gallery-content">
             <div class="gallery-images">
-                <img src="images/huff1.jpg" alt="Седрик Диггори">
-                <img src="images/huff2.jpg" alt="Помона Стебль">
-                <img src="images/huff3.jpg" alt="Ньют Саламандер">
+                <img src="images/huff1.jpg" alt="Седрик Диггори" onclick="showCedricInfo()" style="cursor: pointer;">
+                <img src="images/huff2.jpg" alt="Помона Стебль" onclick="showSproutInfo()" style="cursor: pointer;">
+                <img src="images/huff3.jpg" alt="Ньют Саламандер" onclick="showNewtInfo()" style="cursor: pointer;">
             </div>
             <button class="close-btn" onclick="closeGallery()">Назад</button>
         </div>
@@ -259,6 +259,47 @@
         
         <!-- Кнопка закрытия -->
         <button class="close-btn" onclick="closeHogsmeadeMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10;">Вернуться в меню</button>
+    </div>
+        <!-- ОКНО С ОПИСАНИЕМ СЕДРИКА -->
+    <div class="character-modal" id="cedric-modal">
+        <div class="character-card cedric-card">
+            <img id="cedric-image" src="images/huff1.jpg" alt="Седрик Диггори">
+            <div class="char-info">
+                <h2 id="cedric-name">Седрик Диггори</h2>
+                <p id="cedric-desc">
+                    Студент Пуффендуя. На три года и два курса старше Гарри Поттера. Один из главных героев четвёртой части. Единственный ребёнок Амоса Диггори и его жены. Седрик Диггори описан как «сильный, но тихий тип», «ужасно привлекательный», честный и смелый. Был капитаном и ловцом команды Пуффендуя по квиддичу, старостой факультета и вообще — отличным студентом. В 1994 году ему исполнилось 17 лет, то есть он родился в 1977, но в том же 1994 году Седрик учится всего лишь на шестом курсе, значит он поступил в Хогвартс в 1989 году. Отец Седрика, Амос Диггори, работает в Отделе регулирования магических популяций и контроля над ними в Министерстве магии.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeCedricInfo()">Закрыть карту</button>
+        </div>
+    </div>
+
+    <!-- ОКНО С ОПИСАНИЕМ СТЕБЛЬ -->
+    <div class="character-modal" id="sprout-modal">
+        <div class="character-card sprout-card">
+            <img id="sprout-image" src="images/huff2.jpg" alt="Помона Стебль">
+            <div class="char-info">
+                <h2 id="sprout-name">Помона Стебль</h2>
+                <p id="sprout-desc">
+                    Преподавательница травологии в Школе Чародейства и Волшебства Хогвартс, декан факультета Пуффендуй. Во время Второй магической войны Стебль выступала против лорда Волан-де-Морта. После битвы на Астрономической башне она проголосовала за то, чтобы школа продолжала работу, а в 1998 году помогла отстранить от власти Северуса Снегга. Позднее, во время битвы за Хогвартс, она вывела группу учеников на крепостные стены и сбрасывала на нападавших Пожирателей смерти дьявольские силки и другие опасные растения. В конечном счете она пережила войну. К началу XXI века Невилл Долгопупс преподавал травологию наряду с ней. К лету 2020 года профессор Стебль официально оставила должность преподавателя травологии.
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeSproutInfo()">Закрыть карту</button>
+        </div>
+    </div>
+
+    <!-- ОКНО С ОПИСАНИЕМ НЬЮТА -->
+    <div class="character-modal" id="newt-modal">
+        <div class="character-card newt-card">
+            <img id="newt-image" src="images/huff3.jpg" alt="Ньют Саламандер">
+            <div class="char-info">
+                <h2 id="newt-name">Ньют Саламандер</h2>
+                <p id="newt-desc">
+                    Ньютон Артемис Фидо «Ньют» Саламандер — английский волшебник, известный магозоолог, автор книг «Фантастические звери: места обитания» и «Детская антология чудовищ».
+                </p>
+            </div>
+            <button class="close-btn" onclick="closeNewtInfo()">Закрыть карту</button>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
