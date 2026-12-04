@@ -851,3 +851,71 @@ body {
     background-color: #0d1520;
     box-shadow: 0 0 15px #87ceeb;
 }
+/* --- КАРТОЧКА ДРАКО (СЛИЗЕРИН) --- */
+.draco-card {
+    background-image: url('images/draco-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 4px solid #1a3b2a; /* Темно-зеленая рамка */
+    box-shadow: 0 0 50px rgba(0, 50, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.9);
+    position: relative;
+    overflow: hidden;
+    animation: magicFloat 3s ease-in-out infinite alternate;
+}
+
+.draco-card img {
+    border: 3px solid #1a3b2a;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
+    transition: transform 0.3s ease;
+    filter: grayscale(50%) sepia(20%) hue-rotate(80deg); /* Холодный оттенок для фото */
+}
+
+.draco-card img:hover {
+    transform: scale(1.05) rotate(2deg);
+    filter: none; /* При наведении фото становится цветным */
+}
+
+/* Текст для Драко */
+.draco-card .char-info {
+    color: #e0e0e0; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
+}
+
+.draco-card .char-info h2 {
+    color: #c0c0c0; /* Серебристый цвет имени */
+    border-bottom: 3px dashed #1a3b2a;
+    font-size: 34px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(192, 192, 192, 0.5); 
+}
+
+/* Полупрозрачная темная подложка под текст */
+.draco-card .char-info p {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.75); /* Темная полупрозрачная подложка */
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 100, 0, 0.5); /* Темно-зеленая рамка */
+    backdrop-filter: blur(3px); 
+}
+
+.draco-card .close-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1a3b2a;
+    color: #c0c0c0;
+    border: 2px solid #c0c0c0;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.draco-card .close-btn:hover {
+    background-color: #0d1f15;
+    box-shadow: 0 0 15px #c0c0c0;
+}
