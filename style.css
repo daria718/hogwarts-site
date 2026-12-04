@@ -132,7 +132,7 @@ body {
     border-radius: 30px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-weight: bold;
+    font-weight: 400;
     letter-spacing: 1px;
 }
 
