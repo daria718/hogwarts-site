@@ -610,3 +610,28 @@ if (mapScreen) {
         }
     });
 }
+// --- ЛОГИКА КАРТЫ ХОГСМИДА ---
+
+function openHogsmeadeMap() {
+    const screen = document.getElementById('hogsmeade-screen');
+    if (screen) {
+        screen.classList.add('active');
+    }
+}
+
+function closeHogsmeadeMap() {
+    const screen = document.getElementById('hogsmeade-screen');
+    if (screen) {
+        screen.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон (но у нас белый фон, так что клик по пустому месту)
+const hogsmeadeScreen = document.getElementById('hogsmeade-screen');
+if (hogsmeadeScreen) {
+    hogsmeadeScreen.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeHogsmeadeMap();
+        }
+    });
+}
