@@ -1095,7 +1095,7 @@ body {
 }
 .cho-card img:hover { transform: scale(1.05) rotate(2deg); }
 .cho-card .char-info h2 {
-    color: #d87093; /* Светло-розовый */
+    color: #ffb6c1; /* Светло-розовый */
     border-bottom: 3px dashed #8b4513;
     font-size: 34px;
     font-weight: 900;
