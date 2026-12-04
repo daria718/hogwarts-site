@@ -522,3 +522,27 @@ if (dracoModal) {
         }
     });
 }
+// --- ФУНКЦИИ ДЛЯ КАРТОЧКИ РЕГУЛУСА ---
+function showRegulusInfo() {
+    const modal = document.getElementById('regulus-modal');
+    if (modal) {
+        modal.classList.add('active');
+    }
+}
+
+function closeRegulusInfo() {
+    const modal = document.getElementById('regulus-modal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+}
+
+// Закрытие при клике на темный фон
+const regulusModal = document.getElementById('regulus-modal');
+if (regulusModal) {
+    regulusModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeRegulusInfo();
+        }
+    });
+}
