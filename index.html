@@ -125,7 +125,7 @@
         <div id="menu-candles-container" class="menu-candles-container"></div>
         <div class="games-buttons-container">
             <img src="images/btn-minigames.png" alt="Мини-игры" class="game-menu-btn" onclick="alert('Скоро здесь появятся мини-игры!')">
-            <img src="images/btn-map.png" alt="Карта замка" class="game-menu-btn" onclick="alert('Карта замка в разработке!')">
+            <img src="images/btn-map.png" alt="Карта замка" class="game-menu-btn" onclick="openCastleMap()">
             <img src="images/btn-hogsmeade.png" alt="Карта Хогсмида" class="game-menu-btn" onclick="alert('Карта Хогсмида в разработке!')">
         </div>
 
@@ -238,6 +238,14 @@
             </div>
             <button class="close-btn" onclick="closeChoInfo()">Закрыть карту</button>
         </div>
+    </div>
+        <!-- ЭКРАН С КАРТОЙ ЗАМКА -->
+    <div class="castle-map-screen" id="castle-map-screen">
+        <!-- Сама картинка -->
+        <img src="images/castle-map.jpg" alt="Карта Хогвартса" class="map-image">
+        
+        <!-- Кнопка закрытия -->
+        <button class="close-btn" onclick="closeCastleMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">Вернуться в меню</button>
     </div>
     <script src="script.js"></script>
 </body>
