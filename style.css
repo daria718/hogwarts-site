@@ -1327,8 +1327,8 @@ body {
 .wolf-gif {
     position: absolute;
     bottom: 20px; 
-    right: -300px; 
-    width: 300px; 
+    right: -500px; 
+    width: 500px; 
     opacity: 1; 
     pointer-events: none;
     z-index: 3; 
