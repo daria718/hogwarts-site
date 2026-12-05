@@ -1323,17 +1323,16 @@ body {
 }
 /* --- ГИФКИ НА ЭКРАНЕ КАРТЫ ЗАМКА (СЛЕДЫ И ВОЛК) --- */
 
-/* Следы: в правом нижнем углу */
+/* Следы: в левом нижнем углу */
 .tracks-gif {
     position: absolute;
     bottom: 0px; 
     left: 5%; 
     width: 150px; 
-    opacity: 1; /* Убрали прозрачность */
+    opacity: 1; 
     pointer-events: none; 
     z-index: 2; 
     display: none; 
-    /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
 
 /* Волк: бежит справа налево, ЗА картой, по самому низу */
@@ -1342,33 +1341,38 @@ body {
     bottom: 20px; 
     right: -300px; 
     width: 300px; 
-    opacity: 0.8; /* Убрали прозрачность */
+    opacity: 0.8; 
     pointer-events: none;
     z-index: 3; 
     display: none; 
-    /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
 
-/* Убедимся, что кнопка поверх волка */
+/* Кнопка поверх волка (закрыта скобка!) */
 .castle-map-screen .close-btn {
     position: absolute;
-    z-index: 10; /* Кнопка поверх всех гифок */
-    /* ... остальные стили кнопки ... */
+    z-index: 10; 
+} 
 
-/* ВАЖНО: Карта должна быть ПОВЕРХ волка */
+/* Карта должна быть ПОВЕРХ волка */
 .map-image {
     position: relative; 
-    z-index: 5; /* Карта поверх гифок */
-    /* ... остальные ваши стили для карты (рамка, max-width и т.д.) оставьте как были ... */
+    z-index: 5; 
+    
+    /* Стили для карты, которые были у вас раньше */
+    max-width: 85vw; 
+    max-height: 85vh; 
+    object-fit: contain; 
+    border: 4px solid #8b5a2b; 
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); 
 }
 
 /* Анимация бега волка (справа налево) */
 @keyframes runWolf {
     0% {
-        right: -300px; /* Начало за правым краем */
+        right: -300px; 
     }
     100% {
-        right: 100vw; /* Убегает за левый край */
+        right: 100vw; 
     }
 }
 
