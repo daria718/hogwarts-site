@@ -729,51 +729,26 @@ let isMapOpen = false;
 function startMapAnimation() {
     if (!isMapOpen) return;
 
-    const tracks = document.getElementById('tracks-gif');
     const wolf = document.getElementById('wolf-gif');
+    if (!wolf) return;
 
-    // ПРОВЕРКА: Если элементов нет, скажем об этом в консоли
-    if (!tracks || !wolf) {
-        console.warn("ОШИБКА: Гифки не найдены в HTML! Проверьте id.");
-        return;
-    }
+    // Сразу показываем волка и запускаем анимацию
+    wolf.classList.add('wolf-running');
+    wolf.style.display = 'block';
 
-    // 1. Сбрасываем всё в исходное состояние
-    tracks.style.display = 'none';
-    wolf.classList.remove('wolf-running');
-    wolf.style.display = 'none';
-    
-    // Небольшая задержка
-    setTimeout(() => {
+    // Через 8 секунд всё начинается заново
+    animationTimeout = setTimeout(() => {
         if (!isMapOpen) return;
-
-        // 2. Показываем следы
-        console.log("Показываем следы");
-        tracks.style.display = 'block';
-
-        // 3. Через 3 секунды прячем следы и запускаем волка
-        animationTimeout = setTimeout(() => {
-            if (!isMapOpen) return;
-            
-            console.log("Прячем следы, запускаем волка");
-            tracks.style.display = 'none';
-            
-            wolf.classList.add('wolf-running');
-            wolf.style.display = 'block';
-
-            // 4. Через 8 секунд всё начинается заново
-            animationTimeout = setTimeout(() => {
-                if (!isMapOpen) return;
-                
-                console.log("Волк убежал, повторяем");
-                wolf.classList.remove('wolf-running');
-                wolf.style.display = 'none';
-                startMapAnimation(); 
-            }, 8000); 
-        }, 3000); 
-    }, 100);
+        
+        wolf.classList.remove('wolf-running');
+        wolf.style.display = 'none';
+        
+        // Небольшая пауза перед следующим появлением
+        setTimeout(() => {
+            startMapAnimation(); 
+        }, 2000); // 2 секунды паузы
+    }, 8000); 
 }
-
 // Переопределяем функцию открытия карты
 const originalOpenCastleMap = openCastleMap;
 openCastleMap = function() {
