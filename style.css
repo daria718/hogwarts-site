@@ -1321,19 +1321,7 @@ body {
     background-color: #ffd700;
     box-shadow: 0 0 15px #ffd700;
 }
-/* --- ГИФКИ НА ЭКРАНЕ КАРТЫ ЗАМКА (СЛЕДЫ И ВОЛК) --- */
-
-/* Следы: в левом нижнем углу */
-.tracks-gif {
-    position: absolute;
-    bottom: 0px; 
-    left: 5%; 
-    width: 150px; 
-    opacity: 1; 
-    pointer-events: none; 
-    z-index: 2; 
-    display: none; 
-}
+/* --- ГИФКИ НА ЭКРАНЕ КАРТЫ ЗАМКА (ВОЛК) --- */
 
 /* Волк: бежит справа налево, ЗА картой, по самому низу */
 .wolf-gif {
@@ -1341,7 +1329,7 @@ body {
     bottom: 20px; 
     right: -300px; 
     width: 300px; 
-    opacity: 0.8; 
+    opacity: 0.4; 
     pointer-events: none;
     z-index: 3; 
     display: none; 
