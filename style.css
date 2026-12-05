@@ -1119,9 +1119,9 @@ body {
     width: 100vw;
     height: 100vh;
     
-    /* НОВЫЙ ФОН: Ночной Хогвартс */
-    background-image: url('images/night-hogwarts.jpg');
-    background-size: cover; /* Растягиваем на весь экран */
+    /* ПУТЬ К ВАШЕМУ ФОНУ С ЗИМНИМ ЛЕСОМ */
+    background-image: url('images/winter-forest.jpg'); 
+    background-size: cover; 
     background-position: center;
     background-repeat: no-repeat;
     
