@@ -1318,3 +1318,46 @@ body {
     background-color: #ffd700;
     box-shadow: 0 0 15px #ffd700;
 }
+/* --- ГИФКИ НА ЭКРАНЕ КАРТЫ ЗАМКА (СЛЕДЫ И ВОЛК) --- */
+
+/* Следы: статично стоят внизу по центру, как на скриншоте */
+.tracks-gif {
+    position: absolute;
+    bottom: 5%; /* Чуть выше нижнего края */
+    left: 45%; /* Примерно по центру */
+    width: 150px; /* Размер следов (подстройте под вашу гифку) */
+    opacity: 0.7; /* Полупрозрачность */
+    mix-blend-mode: screen; /* Убираем черный фон, если он есть */
+    pointer-events: none; 
+    z-index: 2; 
+    display: none; /* Скрыто по умолчанию, показываем через JS */
+}
+
+/* Волк: бежит по горизонтали */
+.wolf-gif {
+    position: absolute;
+    bottom: 10%; /* На уровне снега */
+    left: -300px; /* Начинаем за левым краем экрана */
+    width: 300px; /* Размер волка */
+    opacity: 0.8; 
+    mix-blend-mode: screen; 
+    pointer-events: none;
+    z-index: 3; /* Поверх следов */
+    display: none; /* Скрыто по умолчанию */
+}
+
+/* Анимация бега волка */
+@keyframes runWolf {
+    0% {
+        left: -300px; /* Начало */
+    }
+    100% {
+        left: 100vw; /* Конец (за правым краем) */
+    }
+}
+
+/* Класс, который запускает анимацию волка */
+.wolf-running {
+    display: block !important;
+    animation: runWolf 8s linear forwards; /* 8 секунд на пробег */
+}
