@@ -722,3 +722,66 @@ function closeNewtInfo() {
         });
     }
 });
+// --- ЛОГИКА АНИМАЦИИ СЛЕДОВ И ВОЛКА ---
+let animationTimeout;
+let isMapOpen = false; // Флаг, чтобы анимация не запускалась, когда карта закрыта
+
+function startMapAnimation() {
+    if (!isMapOpen) return;
+
+    const tracks = document.getElementById('tracks-gif');
+    const wolf = document.getElementById('wolf-gif');
+
+    if (!tracks || !wolf) return;
+
+    // 1. Сбрасываем всё в исходное состояние
+    tracks.style.display = 'none';
+    wolf.classList.remove('wolf-running');
+    wolf.style.display = 'none';
+    
+    // Небольшая задержка, чтобы сброс сработал
+    setTimeout(() => {
+        // 2. Показываем следы
+        tracks.style.display = 'block';
+
+        // 3. Через 3 секунды прячем следы и запускаем волка
+        animationTimeout = setTimeout(() => {
+            tracks.style.display = 'none';
+            
+            // Показываем волка и запускаем анимацию
+            wolf.classList.add('wolf-running');
+            wolf.style.display = 'block';
+
+            // 4. Через 8 секунд (время бега волка) всё начинается заново
+            animationTimeout = setTimeout(() => {
+                wolf.classList.remove('wolf-running');
+                wolf.style.display = 'none';
+                startMapAnimation(); // Рекурсивный вызов для повтора
+            }, 8000); // 8 секунд = время анимации
+        }, 3000); // 3 секунды = время, которое висят следы
+    }, 100);
+}
+
+// Переопределяем функцию открытия карты, чтобы запускать анимацию
+const originalOpenCastleMap = openCastleMap;
+openCastleMap = function() {
+    originalOpenCastleMap();
+    isMapOpen = true;
+    startMapAnimation(); // Запускаем сценарий
+};
+
+// Переопределяем функцию закрытия карты, чтобы останавливать анимацию
+const originalCloseCastleMap = closeCastleMap;
+closeCastleMap = function() {
+    originalCloseCastleMap();
+    isMapOpen = false;
+    clearTimeout(animationTimeout); // Останавливаем таймеры, если карту закрыли
+    // Сбрасываем гифки
+    const tracks = document.getElementById('tracks-gif');
+    const wolf = document.getElementById('wolf-gif');
+    if (tracks) tracks.style.display = 'none';
+    if (wolf) {
+        wolf.classList.remove('wolf-running');
+        wolf.style.display = 'none';
+    }
+};
