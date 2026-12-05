@@ -1339,12 +1339,12 @@ body {
 /* Волк: бежит справа налево, ЗА картой, по самому низу */
 .wolf-gif {
     position: absolute;
-    bottom: 2%; 
+    bottom: 20px; 
     right: -300px; 
     width: 300px; 
     opacity: 0.8; /* Убрали прозрачность */
     pointer-events: none;
-    z-index: 4; 
+    z-index: 3; 
     display: none; 
     /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
