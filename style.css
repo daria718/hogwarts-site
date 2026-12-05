@@ -1130,6 +1130,9 @@ body {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+
+    /* ДОБАВЛЯЕМ ВОТ СЮДА: */
+    padding-bottom: 80px; 
 }
 
 .castle-map-screen.active {
@@ -1324,28 +1327,26 @@ body {
 .tracks-gif {
     position: absolute;
     bottom: 5%; 
-    right: 5%; /* Сдвигаем в правый нижний угол */
-    left: auto; 
+    left: 5%; 
     width: 150px; 
-    opacity: 0.7; 
-    mix-blend-mode: screen; 
+    opacity: 1; /* Убрали прозрачность */
     pointer-events: none; 
-    z-index: 2; /* Следы поверх фона, но под картой */
+    z-index: 2; 
     display: none; 
+    /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
 
 /* Волк: бежит справа налево, ЗА картой, по самому низу */
 .wolf-gif {
     position: absolute;
-    bottom: 2%; /* Опускаем волка в самый низ (можно 0px) */
+    bottom: 2%; 
     right: -300px; 
-    left: auto;    
     width: 300px; 
-    opacity: 0.95; /* Делаем менее прозрачным */
-    mix-blend-mode: screen; 
+    opacity: 1; /* Убрали прозрачность */
     pointer-events: none;
-    z-index: 4; /* Волк поверх фона */
+    z-index: 4; 
     display: none; 
+    /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
 
 /* ВАЖНО: Карта должна быть ПОВЕРХ волка */
