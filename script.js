@@ -758,16 +758,15 @@ openCastleMap = function() {
     startMapAnimation(); 
 };
 
-// Переопределяем функцию закрытия карты
+// Переопределяем функцию закрытия карты, чтобы останавливать анимацию
 const originalCloseCastleMap = closeCastleMap;
 closeCastleMap = function() {
     originalCloseCastleMap();
     isMapOpen = false;
     clearTimeout(animationTimeout); 
     
-    const tracks = document.getElementById('tracks-gif');
+    // Убираем поиск tracks (следов), так как их больше нет в HTML
     const wolf = document.getElementById('wolf-gif');
-    if (tracks) tracks.style.display = 'none';
     if (wolf) {
         wolf.classList.remove('wolf-running');
         wolf.style.display = 'none';
