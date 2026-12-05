@@ -724,7 +724,7 @@ function closeNewtInfo() {
 });
 // --- ЛОГИКА АНИМАЦИИ СЛЕДОВ И ВОЛКА ---
 let animationTimeout;
-let isMapOpen = false; // Флаг, чтобы анимация не запускалась, когда карта закрыта
+let isMapOpen = false; 
 
 function startMapAnimation() {
     if (!isMapOpen) return;
@@ -732,51 +732,64 @@ function startMapAnimation() {
     const tracks = document.getElementById('tracks-gif');
     const wolf = document.getElementById('wolf-gif');
 
-    if (!tracks || !wolf) return;
+    // ПРОВЕРКА: Если элементов нет, скажем об этом в консоли
+    if (!tracks || !wolf) {
+        console.warn("ОШИБКА: Гифки не найдены в HTML! Проверьте id.");
+        return;
+    }
 
     // 1. Сбрасываем всё в исходное состояние
     tracks.style.display = 'none';
     wolf.classList.remove('wolf-running');
     wolf.style.display = 'none';
     
-    // Небольшая задержка, чтобы сброс сработал
+    // Небольшая задержка
     setTimeout(() => {
+        if (!isMapOpen) return;
+
         // 2. Показываем следы
+        console.log("Показываем следы");
         tracks.style.display = 'block';
 
         // 3. Через 3 секунды прячем следы и запускаем волка
         animationTimeout = setTimeout(() => {
+            if (!isMapOpen) return;
+            
+            console.log("Прячем следы, запускаем волка");
             tracks.style.display = 'none';
             
-            // Показываем волка и запускаем анимацию
             wolf.classList.add('wolf-running');
             wolf.style.display = 'block';
 
-            // 4. Через 8 секунд (время бега волка) всё начинается заново
+            // 4. Через 8 секунд всё начинается заново
             animationTimeout = setTimeout(() => {
+                if (!isMapOpen) return;
+                
+                console.log("Волк убежал, повторяем");
                 wolf.classList.remove('wolf-running');
                 wolf.style.display = 'none';
-                startMapAnimation(); // Рекурсивный вызов для повтора
-            }, 8000); // 8 секунд = время анимации
-        }, 3000); // 3 секунды = время, которое висят следы
+                startMapAnimation(); 
+            }, 8000); 
+        }, 3000); 
     }, 100);
 }
 
-// Переопределяем функцию открытия карты, чтобы запускать анимацию
+// Переопределяем функцию открытия карты
 const originalOpenCastleMap = openCastleMap;
 openCastleMap = function() {
+    console.log("Карта открыта, запускаем анимацию");
     originalOpenCastleMap();
     isMapOpen = true;
-    startMapAnimation(); // Запускаем сценарий
+    startMapAnimation(); 
 };
 
-// Переопределяем функцию закрытия карты, чтобы останавливать анимацию
+// Переопределяем функцию закрытия карты
 const originalCloseCastleMap = closeCastleMap;
 closeCastleMap = function() {
     originalCloseCastleMap();
     isMapOpen = false;
-    clearTimeout(animationTimeout); // Останавливаем таймеры, если карту закрыли
-    // Сбрасываем гифки
+    clearTimeout(animationTimeout); 
+    
     const tracks = document.getElementById('tracks-gif');
     const wolf = document.getElementById('wolf-gif');
     if (tracks) tracks.style.display = 'none';
