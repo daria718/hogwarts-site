@@ -1326,7 +1326,7 @@ body {
 /* Следы: в правом нижнем углу */
 .tracks-gif {
     position: absolute;
-    bottom: 5%; 
+    bottom: 0px; 
     left: 5%; 
     width: 150px; 
     opacity: 1; /* Убрали прозрачность */
@@ -1342,12 +1342,18 @@ body {
     bottom: 2%; 
     right: -300px; 
     width: 300px; 
-    opacity: 1; /* Убрали прозрачность */
+    opacity: 0.8; /* Убрали прозрачность */
     pointer-events: none;
     z-index: 4; 
     display: none; 
     /* mix-blend-mode: screen; — УДАЛЯЕМ ЭТУ СТРОКУ */
 }
+
+/* Убедимся, что кнопка поверх волка */
+.castle-map-screen .close-btn {
+    position: absolute;
+    z-index: 10; /* Кнопка поверх всех гифок */
+    /* ... остальные стили кнопки ... */
 
 /* ВАЖНО: Карта должна быть ПОВЕРХ волка */
 .map-image {
