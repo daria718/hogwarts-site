@@ -772,3 +772,34 @@ closeCastleMap = function() {
         wolf.style.display = 'none';
     }
 };
+// --- ГЕНЕРАТОР СНЕГА ДЛЯ КАРТЫ ЗАМКА ---
+function createCastleSnow() {
+    const container = document.getElementById('snow-container-castle');
+    if (!container) return;
+
+    container.innerHTML = ''; // Очищаем старый снег
+
+    const snowflakeCount = 70; // Количество снежинок
+
+    for (let i = 0; i < snowflakeCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+
+        const size = Math.random() * 4 + 2;
+        snowflake.style.width = size + 'px';
+        snowflake.style.height = size + 'px';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = (Math.random() * 6 + 4) + 's';
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+
+        container.appendChild(snowflake);
+    }
+}
+
+// Переопределяем функцию открытия карты замка, чтобы запускать снег
+const originalOpenCastleMapForSnow = openCastleMap;
+openCastleMap = function() {
+    originalOpenCastleMapForSnow();
+    createCastleSnow(); // Запускаем снег
+};
