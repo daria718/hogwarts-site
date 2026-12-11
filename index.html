@@ -305,7 +305,7 @@
             <button class="close-btn" onclick="closeNewtInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ЭКРАН ИГРЫ "ЗЕЛЬЕВАРЕНИЕ" -->
+           <!-- ЭКРАН ИГРЫ "ЗЕЛЬЕВАРЕНИЕ" -->
     <div class="potion-game" id="potion-game">
         <!-- Фон -->
         <div class="potion-bg" style="background-image: url('images/potion-room-bg.jpg');"></div>
@@ -313,10 +313,19 @@
         <!-- Книга с рецептом -->
         <div class="recipe-book">
             <img src="images/book-open.png" class="book-img">
-            <div class="book-text">
-                <h3>Феликс Фелицис</h3>
-                <p><strong>Рецепт:</strong></p>
+            
+            <!-- Левая страница (Рецепт) -->
+            <div class="book-page left-page">
+                <h3>Рецепт:</h3>
                 <ol id="steps-list" class="steps-list"></ol>
+            </div>
+
+            <!-- Правая страница (Название и картинка) -->
+            <div class="book-page right-page">
+                <!-- Картинка заголовка -->
+                <img src="images/name.png" class="book-title-img" alt="Феликс Фелицис">
+                <!-- Картинка готового зелья (используем картинку настойки для визуализации) -->
+                <img src="images/thyme.png" class="book-potion-img" alt="Зелье">
             </div>
         </div>
 
@@ -348,13 +357,10 @@
             <button class="close-btn" onclick="exitPotionGame()">Забрать зелье</button>
         </div>
 
-        <!-- Экран провала (если добавите логику проигрыша) -->
+        <!-- Экран провала (пока скрыт, на будущее) -->
         <div class="potion-end-screen" id="potion-fail" style="display: none;">
             <img src="images/snape-angry.png" class="snape-img">
             <h2>Вы болван, Поттер!</h2>
             <button class="close-btn" onclick="exitPotionGame()">Сбежать из подземелья</button>
         </div>
     </div>
-    <script src="script.js"></script>
-</body>
-</html>
