@@ -1380,9 +1380,9 @@ body {
     height: 20px;
     background-color: #ffdf00; /* Ярко-желтый */
     border-radius: 50%;
-    border: 3px solid #fff;
+    /* border: 3px solid #fff; */
     cursor: pointer;
-    z-index: 6; /* Поверх карты */
+    z-index: 20; /* Поверх карты */
     box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
     
     /* Анимация пульсации */
