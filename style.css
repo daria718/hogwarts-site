@@ -1369,3 +1369,34 @@ body {
     display: block !important;
     animation: runWolf 8s linear forwards; 
 }
+/* --- ЖЕЛТАЯ ТОЧКА ДЛЯ КВИДДИЧА НА КАРТЕ --- */
+.quidditch-spot {
+    position: absolute;
+    /* Примерные координаты, чтобы попасть на стадион (подстройте под свою карту) */
+    top: 72%; 
+    left: 57%; 
+    
+    width: 20px;
+    height: 20px;
+    background-color: #ffdf00; /* Ярко-желтый */
+    border-radius: 50%;
+    border: 3px solid #fff;
+    cursor: pointer;
+    z-index: 6; /* Поверх карты */
+    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
+    
+    /* Анимация пульсации */
+    animation: pulseSpot 1.5s infinite;
+}
+
+.quidditch-spot:hover {
+    background-color: #fff;
+    transform: scale(1.2);
+    transition: transform 0.2s ease;
+}
+
+@keyframes pulseSpot {
+    0% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; }
+    50% { box-shadow: 0 0 25px #ffdf00, 0 0 50px #ffdf00; }
+    100% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; }
+}
