@@ -15,9 +15,6 @@
 
     <!-- Кнопка перехода в меню игр (герб) -->
     <img src="images/games-btn.png" alt="Игры" class="games-menu-btn" onclick="openGamesMenu()">
-    
-    <!-- Кнопка входа в Квиддич -->
-    <img src="images/quidditch-btn.png" alt="Играть в Квиддич" class="quidditch-entry-btn" onclick="startQuidditchGame()">
 
     <!-- Кнопка музыки (БЕЗ onclick, так как событие вешается в JS) -->
     <button id="music-btn" class="music-btn">🎵 Включить музыку</button>
@@ -245,6 +242,8 @@
         <div id="snow-container-castle" class="snow-container"></div>
         <!-- Сама картинка -->
         <img src="images/castle-map.jpg" alt="Карта Хогвартса" class="map-image">
+         <!-- ЖЕЛТАЯ ТОЧКА (КЛИКАБЕЛЬНАЯ) -->
+        <div class="quidditch-spot" onclick="startQuidditchGame()" title="Играть в Квиддич"></div>
         <!-- Волк (появляется после следов) -->
         <img src="images/wolf.gif" alt="Волк" class="wolf-gif" id="wolf-gif">
         <!-- Кнопка закрытия -->
