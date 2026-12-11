@@ -524,7 +524,7 @@ body {
     background-image: url('images/stadium.jpg');
     background-size: cover;
     background-position: center;
-    z-index: 200;
+    z-index: 500;
     display: none; /* Скрыто по умолчанию */
 }
 
