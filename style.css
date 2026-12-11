@@ -1382,7 +1382,7 @@ body {
     border-radius: 50%;
     /* border: 3px solid #fff; */
     cursor: pointer;
-    z-index: 20; /* Поверх карты */
+    z-index: 999; /* Поверх карты */
     box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
     
     /* Анимация пульсации */
