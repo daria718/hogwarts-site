@@ -810,7 +810,6 @@ let selectedIngredient = null;
 let currentStep = 0;
 let steamInterval = null;
 
-// Перемешивание
 let isStirring = false;
 let currentAngle = 0;
 let totalRotation = 0;
@@ -863,7 +862,6 @@ function resetPotionGame() {
     document.getElementById('spoon').style.display = 'none';
     stopSteam();
 
-    // Генерируем ингредиенты
     const grid = document.getElementById('ingredients-grid');
     grid.innerHTML = '';
     allIngredients.forEach(ing => {
@@ -876,7 +874,6 @@ function resetPotionGame() {
 
     updateBookUI();
     
-    // Запоминаем центр котла для перемешивания
     setTimeout(() => {
         const cauldron = document.getElementById('cauldron');
         const rect = cauldron.getBoundingClientRect();
@@ -906,7 +903,6 @@ function toggleStove() {
     }
 }
 
-// Клик по котлу
 document.getElementById('cauldron').addEventListener('click', function() {
     if (currentStep >= recipeSteps.length) return;
     const step = recipeSteps[currentStep];
@@ -940,7 +936,6 @@ document.getElementById('cauldron').addEventListener('click', function() {
             return;
         }
 
-        // Успешное добавление
         selectedIngredient = null;
         document.querySelectorAll('.ingredient-item').forEach(el => el.classList.remove('selected'));
         currentStep++;
@@ -948,9 +943,7 @@ document.getElementById('cauldron').addEventListener('click', function() {
     }
 });
 
-// Логика перемешивания (зажать мышь и водить)
 const cauldronArea = document.querySelector('.cauldron-area');
-
 cauldronArea.addEventListener('mousedown', (e) => {
     if (currentStep < recipeSteps.length && recipeSteps[currentStep].action === "stir") {
         isStirring = true;
@@ -972,23 +965,19 @@ window.addEventListener('mouseup', () => {
 });
 
 function updateSpoonRotation(e) {
-    // Вычисляем угол между центром котла и мышкой
     const angle = Math.atan2(e.clientY - cauldronCenter.y, e.clientX - cauldronCenter.x) * (180 / Math.PI);
     
     if (currentAngle !== 0) {
         let diff = angle - currentAngle;
-        // Обработка перехода через 180 градусов
         if (diff > 180) diff -= 360;
         if (diff < -180) diff += 360;
         totalRotation += Math.abs(diff);
     }
     currentAngle = angle;
 
-    // Крутим ложку
     document.getElementById('spoon').style.transform = `translateX(-50%) rotate(${angle + 90}deg)`;
 
-    // 3 полных оборота (1080 градусов)
-    if (totalRotation > 1080) {
+    if (totalRotation > 1080) { // 3 полных оборота
         isStirring = false;
         document.getElementById('spoon').style.display = 'none';
         currentAngle = 0;
@@ -997,7 +986,6 @@ function updateSpoonRotation(e) {
     }
 }
 
-// Обновление книги
 function updateBookUI() {
     const list = document.getElementById('steps-list');
     list.innerHTML = '';
