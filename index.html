@@ -243,6 +243,8 @@
         <img src="images/castle-map.jpg" alt="Карта Хогвартса" class="map-image">
          <!-- ЖЕЛТАЯ ТОЧКА (КЛИКАБЕЛЬНАЯ) -->
         <div class="quidditch-spot" onclick="startQuidditchGame()" title="Играть в Квиддич"></div>
+        <!-- НОВАЯ ТОЧКА ДЛЯ ЗЕЛЬЕВАРЕНИЯ -->
+        <div class="potion-spot" onclick="closeCastleMap(); startPotionGame();" title="Зельеварение"></div>
         <!-- Волк (появляется после следов) -->
         <img src="images/wolf.gif" alt="Волк" class="wolf-gif" id="wolf-gif">
         <!-- Кнопка закрытия -->
@@ -301,6 +303,56 @@
                 </p>
             </div>
             <button class="close-btn" onclick="closeNewtInfo()">Закрыть карту</button>
+        </div>
+    </div>
+        <!-- ЭКРАН ИГРЫ "ЗЕЛЬЕВАРЕНИЕ" -->
+    <div class="potion-game" id="potion-game">
+        <!-- Фон -->
+        <div class="potion-bg" style="background-image: url('images/potion-room-bg.jpg');"></div>
+        
+        <!-- Книга с рецептом -->
+        <div class="recipe-book">
+            <img src="images/book-open.png" class="book-img">
+            <div class="book-text">
+                <h3>Феликс Фелицис</h3>
+                <p><strong>Рецепт:</strong></p>
+                <ol id="steps-list" class="steps-list"></ol>
+            </div>
+        </div>
+
+        <!-- Шкаф с ингредиентами -->
+        <div class="ingredients-cabinet">
+            <img src="images/cabinet.png" class="cabinet-img">
+            <div class="ingredients-grid" id="ingredients-grid"></div>
+        </div>
+
+        <!-- Котел, плита, огонь и пар -->
+        <div class="cauldron-area">
+            <div class="steam-container" id="steam-container"></div>
+            <img src="images/spoon.png" class="spoon-img" id="spoon" draggable="false">
+            <img src="images/cauldron-new.png" class="cauldron-img" id="cauldron">
+            <img src="images/fire.gif" class="fire-gif" id="fire-gif">
+            <img src="images/stove.png" class="stove-img" id="stove" onclick="toggleStove()">
+        </div>
+
+        <!-- Предупреждение -->
+        <div class="warning-text" id="warning-text">Будьте внимательнее, Поттер!</div>
+
+        <!-- Кнопка выхода -->
+        <button class="close-btn exit-potion-btn" onclick="exitPotionGame()">Выйти</button>
+
+        <!-- Экран победы -->
+        <div class="potion-end-screen" id="potion-victory" style="display: none;">
+            <img src="images/snape-happy.png" class="snape-img">
+            <h2>Приемлемо!</h2>
+            <button class="close-btn" onclick="exitPotionGame()">Забрать зелье</button>
+        </div>
+
+        <!-- Экран провала (если добавите логику проигрыша) -->
+        <div class="potion-end-screen" id="potion-fail" style="display: none;">
+            <img src="images/snape-angry.png" class="snape-img">
+            <h2>Вы болван, Поттер!</h2>
+            <button class="close-btn" onclick="exitPotionGame()">Сбежать из подземелья</button>
         </div>
     </div>
     <script src="script.js"></script>
