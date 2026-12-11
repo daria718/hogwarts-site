@@ -1570,3 +1570,29 @@ body {
 }
 .snape-img { width: 100%; border-radius: 10px; margin-bottom: 15px; border: 2px solid #fff; }
 .potion-end-screen h2 { color: #d4af37; font-size: 32px; margin-bottom: 20px; }
+/* --- ЖЕЛТАЯ ТОЧКА ДЛЯ ЗЕЛЬЕВАРЕНИЯ НА КАРТЕ --- */
+.potion-spot {
+    position: absolute;
+    /* Примерные координаты для района Подземелий Слизерина. 
+       Вам нужно будет чуть пододвинуть её, чтобы попасть ровно в нужное место */
+    top: 45%; 
+    left: 45%; 
+    
+    width: 20px;
+    height: 20px;
+    background-color: #ffdf00; /* Желтый цвет */
+    border-radius: 50%;
+    border: none; /* Убрали белую обводку */
+    cursor: pointer;
+    z-index: 20; /* Поверх карты */
+    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
+    
+    /* Та же анимация пульсации, что и у Квиддича */
+    animation: pulseSpot 1.5s infinite;
+}
+
+.potion-spot:hover {
+    background-color: #fff;
+    transform: scale(1.2);
+    transition: transform 0.2s ease;
+}
