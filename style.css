@@ -396,17 +396,17 @@ body {
 .book-img { width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: contain; }
 .book-page { position: absolute; top: 15%; width: 40%; height: 70%; overflow: hidden; padding: 10px; }
 .left-page { left: 7%; display: flex; flex-direction: column; justify-content: center; } /* Центрируем текст */
-.right-page { right: 7%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 30px; text-align: center; }
+.right-page { right: 7%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 45px; text-align: center; }
 
 .book-page h3, .book-page h2, .book-list { font-family: 'MedievalSharp', 'Georgia', serif; color: #2b1a10; }
 .potion-title { font-size: 32px; margin-bottom: 20px; text-transform: uppercase; line-height: 1.1; }
 .book-potion-img { width: 130px; height: auto; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3)); }
 .book-list { padding-left: 20px; font-size: 16px; line-height: 1.4; text-align: left; }
 .book-list li { margin-bottom: 8px; }
-.page-btn { position: absolute; bottom: 20px; right: 20px; font-size: 14px; padding: 8px 15px; z-index: 20; }
+.page-btn { position: absolute; bottom: 90px; right: 20px; font-size: 14px; padding: 8px 15px; z-index: 20; }
 
 /* Шкаф (увеличен и опущен) */
-.ingredients-cabinet { position: absolute; bottom: 0; right: 0; width: 550px; height: 750px; z-index: 10; }
+.ingredients-cabinet { position: absolute; bottom: -60px; right: 0; width: 550px; height: 750px; z-index: 10; }
 .cabinet-img { width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: contain; }
 .ingredients-grid { 
     position: absolute; 
@@ -425,9 +425,9 @@ body {
 .ingredient-item.selected img { filter: drop-shadow(0 0 15px #ffdf00); transform: scale(1.1); }
 
 /* Котел и плита (в самом низу) */
-.cauldron-area { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
-.cauldron-img { position: absolute; bottom: 75px; left: 0; width: 100%; z-index: 3; } /* Котел стоит прямо на плите */
-.stove-img { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); width: 260px; cursor: pointer; z-index: 2; }
+.cauldron-area { position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
+.cauldron-img { position: absolute; bottom: 80px; left: 0; width: 100%; z-index: 3; } /* Котел стоит прямо на плите */
+.stove-img { position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); width: 260px; cursor: pointer; z-index: 4; }
 .fire-gif { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: 170px; display: none; z-index: 1; }
 
 /* Кнопки перемешивания */
