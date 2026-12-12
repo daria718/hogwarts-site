@@ -497,3 +497,39 @@ body {
     80% { opacity: 0.8; }
     100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
 }
+/* --- ПУЗЫРЬКИ В КОТЛЕ --- */
+.bubble-container {
+    position: absolute;
+    bottom: 120px; /* Высота, где находится поверхность зелья (подстройте под свою картинку) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px; 
+    height: 100px;
+    pointer-events: none; /* Чтобы пузырьки не мешали кликать по котлу */
+    z-index: 4; /* Поверх зелья, но под паром */
+    overflow: hidden;
+}
+
+.bubble-particle {
+    position: absolute;
+    bottom: 0;
+    background: rgba(180, 100, 255, 0.6); /* Фиолетовый цвет зелья */
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.8); /* Белая окантовка для объема */
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 0 0 8px rgba(180, 100, 255, 0.8);
+    animation: bubbleRise linear forwards;
+}
+
+@keyframes bubbleRise {
+    0% { 
+        transform: translateY(0) scale(0.5); 
+        opacity: 0; 
+    }
+    20% { 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(-80px) scale(1.2); /* Поднимаются вверх и расширяются */
+        opacity: 0; /* Лопаются */
+    }
+}
