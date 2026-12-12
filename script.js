@@ -444,9 +444,17 @@ function toggleStove() {
     
     if (potionsGameState.isStoveOn) {
         setTimeout(() => {
-            if (potionsGameState.isStoveOn) { potionsGameState.isSteamReady = true; startSteamParticles(); }
+            if (potionsGameState.isStoveOn) { 
+                potionsGameState.isSteamReady = true; 
+                startSteamParticles(); 
+                startBubbles(); // <--- ДОБАВЛЯЕМ ЗАПУСК ПУЗЫРЬКОВ
+            }
         }, 5000); 
-    } else { potionsGameState.isSteamReady = false; stopSteamParticles(); }
+    } else { 
+        potionsGameState.isSteamReady = false; 
+        stopSteamParticles(); 
+        stopBubbles(); // <--- ДОБАВЛЯЕМ ОСТАНОВКУ ПУЗЫРЬКОВ
+    }
 }
 
 function startSteamParticles() {
@@ -502,8 +510,12 @@ function showPotionWarning(text) {
 }
 
 function exitPotionGame() {
-    const game = document.getElementById('potion-game'); if(game) game.classList.remove('active');
-    stopSteamParticles();
+    const game = document.getElementById('potion-game'); 
+    if(game) game.classList.remove('active');
+    
+    // Останавливаем пар и пузырьки, чтобы они не работали в фоне
+    stopSteamParticles(); 
+    stopBubbles(); // <--- ВОТ ЭТА НОВАЯ СТРОКА
 }
 
 // --- БЕЗОПАСНАЯ ИНИЦИАЛИЗАЦИЯ ВСЕГО СКРИПТА ---
@@ -551,3 +563,37 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+// --- ГЕНЕРАТОР ПУЗЫРЬКОВ ---
+let bubblesInterval = null;
+
+function startBubbles() {
+    if (bubblesInterval) return;
+    bubblesInterval = setInterval(() => {
+        const container = document.getElementById('bubble-container');
+        if (!container) return;
+
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble-particle');
+        
+        // Случайный размер пузырька
+        const size = Math.random() * 12 + 4;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        
+        // Случайное положение по горизонтали (по всей ширине зелья)
+        bubble.style.left = (Math.random() * 80 + 10) + '%';
+        
+        // Случайная скорость (от 1.5 до 3 секунд)
+        bubble.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+
+        container.appendChild(bubble);
+
+        // Удаляем пузырек через 3 секунды
+        setTimeout(() => bubble.remove(), 3000);
+    }, 200); // Новый пузырек каждые 200 мс
+}
+
+function stopBubbles() {
+    clearInterval(bubblesInterval);
+    bubblesInterval = null;
+}
