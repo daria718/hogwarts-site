@@ -474,3 +474,26 @@ body {
 .potion-end-screen { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.95); padding: 30px; border: 4px solid #d4af37; border-radius: 20px; text-align: center; z-index: 200; width: 400px; }
 .snape-img { width: 100%; border-radius: 10px; margin-bottom: 15px; border: 2px solid #fff; }
 .potion-end-screen h2 { color: #d4af37; font-size: 32px; margin-bottom: 10px; font-family: 'MedievalSharp', serif;}
+/* --- ОГОНЬКИ В ПОДЗЕМЕЛЬЕ (ГОЛУБЫЕ И ФИОЛЕТОВЫЕ) --- */
+#potion-dust {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none; /* Клики проходят сквозь огоньки */
+    z-index: 2; /* Поверх фона, но под книгой и котлом */
+    overflow: hidden;
+}
+
+.potion-dust-particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatUpPotion linear infinite;
+}
+
+@keyframes floatUpPotion {
+    0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
