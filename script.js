@@ -392,7 +392,7 @@ let potionsGameState = {
     isStoveOn: false,
     isSteamReady: false,
     selectedIngredient: null,
-    currentPage: 1, // 1 - ингредиенты, 2 - шаги
+    currentBookPage: 0, 
     steamInterval: null
 };
 
@@ -427,8 +427,15 @@ const potionIngredients = [
 
 function startPotionGame() {
     document.getElementById('potion-game').classList.add('active');
-    // Сброс состояния
-    potionsGameState = { currentStep: 0, isStoveOn: false, isSteamReady: false, selectedIngredient: null, currentPage: 1, steamInterval: null };
+    
+    potionsGameState = { 
+        currentStep: 0, 
+        isStoveOn: false, 
+        isSteamReady: false, 
+        selectedIngredient: null, 
+        currentBookPage: 0, 
+        steamInterval: null 
+    };
     
     document.getElementById('fire-gif').style.display = 'none';
     document.getElementById('warning-text').style.display = 'none';
@@ -448,7 +455,9 @@ function renderPotionBook() {
     const title = document.getElementById('book-left-title');
     const btn = document.getElementById('page-btn');
 
-    if (potionsGameState.currentPage === 1) {
+    const itemsPerPage = 6; 
+
+    if (potionsGameState.currentBookPage === 0) {
         title.innerText = "Ингредиенты:";
         list.style.display = 'block';
         steps.style.display = 'none';
@@ -459,17 +468,36 @@ function renderPotionBook() {
         title.innerText = "Приготовление:";
         list.style.display = 'none';
         steps.style.display = 'block';
-        btn.innerText = "Ингредиенты ⬅";
 
-        steps.innerHTML = potionRecipe.map((step, index) => {
-            const isActive = index === potionsGameState.currentStep ? 'style="color: #b30000; font-weight: bold;"' : '';
+        const startIndex = (potionsGameState.currentBookPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const pageSteps = potionRecipe.slice(startIndex, endIndex);
+
+        steps.innerHTML = pageSteps.map((step, index) => {
+            const globalIndex = startIndex + index;
+            const isActive = globalIndex === potionsGameState.currentStep ? 'style="color: #b30000; font-weight: bold;"' : '';
             return `<li ${isActive}>${step.text}</li>`;
         }).join('');
+
+        if (endIndex >= potionRecipe.length) {
+            btn.innerText = "К началу ⬅";
+        } else {
+            btn.innerText = "Далее ➔";
+        }
     }
 }
 
 function flipBookPage() {
-    potionsGameState.currentPage = potionsGameState.currentPage === 1 ? 2 : 1;
+    if (potionsGameState.currentBookPage === 0) {
+        potionsGameState.currentBookPage = 1; 
+    } else {
+        const totalStepPages = Math.ceil(potionRecipe.length / 6); 
+        if (potionsGameState.currentBookPage < totalStepPages) {
+            potionsGameState.currentBookPage++; 
+        } else {
+            potionsGameState.currentBookPage = 0; 
+        }
+    }
     renderPotionBook();
 }
 
@@ -501,7 +529,7 @@ function toggleStove() {
                 potionsGameState.isSteamReady = true;
                 startSteamParticles();
             }
-        }, 5000); // 5 секунд до появления пара
+        }, 5000); 
     } else {
         potionsGameState.isSteamReady = false;
         stopSteamParticles();
@@ -529,42 +557,45 @@ function stopSteamParticles() {
     potionsGameState.steamInterval = null;
 }
 
-document.getElementById('cauldron').addEventListener('click', function() {
-    if (potionsGameState.currentStep >= potionRecipe.length) return;
-    
-    const step = potionRecipe[potionsGameState.currentStep];
+// БЕЗОПАСНЫЙ ОБРАБОТЧИК КЛИКА ПО КОТЛУ
+const cauldronElement = document.getElementById('cauldron');
+if (cauldronElement) {
+    cauldronElement.addEventListener('click', function() {
+        if (potionsGameState.currentStep >= potionRecipe.length) return;
+        
+        const step = potionRecipe[potionsGameState.currentStep];
 
-    if (step.type === 'heat') {
-        if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) {
-            showPotionWarning("Сначала нагрейте котел, Поттер!");
-        } else {
+        if (step.type === 'heat') {
+            if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) {
+                showPotionWarning("Сначала нагрейте котел, Поттер!");
+            } else {
+                potionsGameState.currentStep++;
+                updatePotionProgress();
+            }
+            return;
+        }
+
+        if (step.type === 'add') {
+            if (!potionsGameState.selectedIngredient) {
+                showPotionWarning("Выберите ингредиент!");
+                return;
+            }
+            if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) {
+                showPotionWarning("Котел холодный, Поттер!");
+                return;
+            }
+            if (potionsGameState.selectedIngredient !== step.item) {
+                showPotionWarning("Не тот ингредиент!");
+                return;
+            }
+
+            potionsGameState.selectedIngredient = null;
+            document.querySelectorAll('.ingredient-item').forEach(el => el.classList.remove('selected'));
             potionsGameState.currentStep++;
             updatePotionProgress();
         }
-        return;
-    }
-
-    if (step.type === 'add') {
-        if (!potionsGameState.selectedIngredient) {
-            showPotionWarning("Выберите ингредиент!");
-            return;
-        }
-        if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) {
-            showPotionWarning("Котел холодный, Поттер!");
-            return;
-        }
-        if (potionsGameState.selectedIngredient !== step.item) {
-            showPotionWarning("Не тот ингредиент!");
-            return;
-        }
-
-        // Успешное добавление
-        potionsGameState.selectedIngredient = null;
-        document.querySelectorAll('.ingredient-item').forEach(el => el.classList.remove('selected'));
-        potionsGameState.currentStep++;
-        updatePotionProgress();
-    }
-});
+    });
+}
 
 function stirPotion() {
     const step = potionRecipe[potionsGameState.currentStep];
@@ -575,7 +606,6 @@ function stirPotion() {
 }
 
 function updatePotionProgress() {
-    // Проверяем, не пора ли показать кнопку перемешивания или завершить игру
     if (potionsGameState.currentStep >= potionRecipe.length) {
         document.getElementById('potion-victory').style.display = 'block';
         document.getElementById('stir-btn').style.display = 'none';
@@ -588,7 +618,7 @@ function updatePotionProgress() {
             document.getElementById('stir-btn').style.display = 'none';
         }
     }
-    renderPotionBook(); // Обновляем книгу (подсветку шага)
+    renderPotionBook(); 
 }
 
 function showPotionWarning(text) {
