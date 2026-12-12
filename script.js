@@ -440,36 +440,26 @@ function stirPotion() {
     if (step && step.type === 'stir') { potionsGameState.currentStep++; updatePotionProgress(); }
 }
 
-unction updatePotionProgress() {
-    // Если шаги закончились
+function updatePotionProgress() {
     if (potionsGameState.currentStep >= potionRecipe.length) {
-        document.getElementById('potion-victory').style.display = 'block';
-        document.getElementById('stir-buttons').style.display = 'none';
+        const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
+        const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
         stopSteamParticles();
     } else {
         const nextStep = potionRecipe[potionsGameState.currentStep];
         
-        // НОВАЯ ПРОВЕРКА: Если следующий шаг - это победа, показываем окно сразу
         if (nextStep.type === 'win') {
-            document.getElementById('potion-victory').style.display = 'block';
-            document.getElementById('stir-buttons').style.display = 'none';
+            const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
+            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
             stopSteamParticles();
         } 
         else if (nextStep.type === 'stir') {
-            document.getElementById('stir-buttons').style.display = 'flex';
-            
-            const slowBtn = document.getElementById('btn-stir-slow');
-            const fastBtn = document.getElementById('btn-stir-fast');
-            
-            if (nextStep.text.includes('Медленно')) {
-                slowBtn.style.display = 'block';
-                fastBtn.style.display = 'none';
-            } else {
-                slowBtn.style.display = 'none';
-                fastBtn.style.display = 'block';
-            }
+            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'flex';
+            const slowBtn = document.getElementById('btn-stir-slow'); const fastBtn = document.getElementById('btn-stir-fast');
+            if (nextStep.text.includes('Медленно')) { if(slowBtn) slowBtn.style.display = 'block'; if(fastBtn) fastBtn.style.display = 'none'; } 
+            else { if(slowBtn) slowBtn.style.display = 'none'; if(fastBtn) fastBtn.style.display = 'block'; }
         } else {
-            document.getElementById('stir-buttons').style.display = 'none';
+            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
         }
     }
     renderPotionBook(); 
@@ -491,7 +481,6 @@ window.addEventListener('DOMContentLoaded', () => {
     createMagicDust();
     bindMusicButton();
 
-    // Обработчики кликов, которые должны запускаться только после загрузки HTML
     document.querySelectorAll('.gallery-overlay').forEach(overlay => {
         overlay.addEventListener('click', function(e) { if (e.target === this) closeGallery(); });
     });
