@@ -410,13 +410,14 @@ body {
 .cabinet-img { width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: contain; }
 .ingredients-grid { 
     position: absolute; 
-    top: 22%; /* Опускаем ингредиенты на полки */
+    top: 18%; /* Немного подняли контейнер, чтобы было куда расти вниз */
     left: 12%; 
     width: 76%; 
-    height: 55%; 
+    height: 75%; /* Увеличили высоту, чтобы влезли все полки */
     display: grid; 
     grid-template-columns: repeat(3, 1fr); 
-    gap: 5px; 
+    row-gap: 65px; /* ВОТ ГЛАВНОЕ: расстояние между рядами (полками) */
+    column-gap: 5px; 
     padding: 5px; 
     align-content: start; 
 }
@@ -428,7 +429,7 @@ body {
 .cauldron-area { position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
 .cauldron-img { 
     position: absolute; 
-    bottom: 45px; /* БЫЛО 100px - опускаем котел вниз к плите */
+    bottom: 25px; /* БЫЛО 100px - опускаем котел вниз к плите */
     left: 0; 
     width: 100%; 
     z-index: 3; /* Котел над плитой */
