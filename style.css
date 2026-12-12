@@ -532,3 +532,8 @@ body {
 .ingredient-item:nth-child(3) {
     transform: translateY(65px); /* Подберите значение: 15px, 25px или 30px */
 }
+/* Дополнительно опускаем Яйцо и Хрен еще ниже */
+.ingredient-item:nth-child(1),
+.ingredient-item:nth-child(2) {
+    transform: translateY(25px); /* Здесь цифра должна быть больше 20px! */
+}
