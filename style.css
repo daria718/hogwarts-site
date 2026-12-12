@@ -426,9 +426,35 @@ body {
 
 /* Котел и плита (в самом низу) */
 .cauldron-area { position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
-.cauldron-img { position: absolute; bottom: 80px; left: 0; width: 100%; z-index: 3; } /* Котел стоит прямо на плите */
-.stove-img { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 260px; cursor: pointer; z-index: 4; }
-.fire-gif { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: 170px; display: none; z-index: 1; }
+.cauldron-img { 
+    position: absolute; 
+    bottom: 45px; /* БЫЛО 100px - опускаем котел вниз к плите */
+    left: 0; 
+    width: 100%; 
+    z-index: 3; /* Котел над плитой */
+}
+
+/* Плита (оставляем внизу) */
+.stove-img { 
+    position: absolute; 
+    bottom: -10px; /* Оставляем на дне */
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 260px; 
+    cursor: pointer; 
+    z-index: 2; /* Плита под котлом */
+}
+
+/* Огонь (поднимаем наверх и делаем поверх всего) */
+.fire-gif { 
+    position: absolute; 
+    bottom: 30px; /* Опускаем огонь, чтобы он закрывал стык */
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 180px; 
+    display: none; 
+    z-index: 10; /* САМЫЙ ВЫСОКИЙ СЛОЙ: огонь поверх котла и плиты */
+}
 
 /* Кнопки перемешивания */
 .stir-buttons-container { position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); display: flex; gap: 20px; z-index: 30; }
