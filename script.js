@@ -318,8 +318,7 @@ const potionRecipe = [
     { type: 'heat', text: 'Снова нагрейте котел' },
     { type: 'add', item: 'Рута обыкновенная', text: 'Добавьте руту' },
     { type: 'stir', text: 'Энергично перемешайте' },
-    { type: 'heat', text: 'Нагрейте в последний раз' },
-    { type: 'win', text: 'Готово!' }
+    { type: 'heat', text: 'Нагрейте в последний раз' }
 ];
 
 const potionIngredients = [
