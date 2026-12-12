@@ -351,7 +351,7 @@ body {
 .castle-map-screen.active { display: flex; }
 .map-image { position: relative; z-index: 5; max-width: 85vw; max-height: 85vh; object-fit: contain; border: 4px solid #8b5a2b; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); }
 .quidditch-spot { position: absolute; top: 72%; left: 57%; width: 20px; height: 20px; background-color: #ffdf00; border-radius: 50%; cursor: pointer; z-index: 999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: pulseSpot 1.5s infinite; }
-.potion-spot { position: absolute; top: 55%; left: 50%; width: 20px; height: 20px; background-color: #ffdf00; border-radius: 50%; border: none; cursor: pointer; z-index: 999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: pulseSpot 1.5s infinite; }
+.potion-spot { position: absolute; top: 55%; left: 45%; width: 20px; height: 20px; background-color: #ffdf00; border-radius: 50%; border: none; cursor: pointer; z-index: 999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: pulseSpot 1.5s infinite; }
 .quidditch-spot:hover, .potion-spot:hover { background-color: #fff; transform: scale(1.2); transition: transform 0.2s ease; }
 @keyframes pulseSpot { 0% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; } 50% { box-shadow: 0 0 25px #ffdf00, 0 0 50px #ffdf00; } 100% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; } }
 .wolf-gif { position: absolute; bottom: 20px; right: -500px; width: 500px; opacity: 1; pointer-events: none; z-index: 3; display: none; }
