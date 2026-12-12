@@ -424,9 +424,9 @@ body {
     top: 12%;
     width: 40%;
     height: 75%;
-    overflow-y: auto;
+    /* УБИРАЕМ ПОЛЗУНОК */
+    overflow: hidden; 
     padding: 10px;
-    transition: opacity 0.5s ease;
 }
 .left-page { left: 7%; }
 .right-page {
@@ -434,8 +434,9 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center; /* Центрируем по вертикали */
     text-align: center;
+    padding-top: 40px; /* Опускаем содержимое вниз, чтобы заголовок не улетал */
 }
 
 /* Готический текст */
@@ -445,14 +446,16 @@ body {
 }
 .potion-title {
     font-size: 32px;
-    margin-bottom: 20px;
+    margin-top: 20px; /* Отступ сверху */
+    margin-bottom: 30px;
     text-transform: uppercase;
     line-height: 1.1;
 }
 .book-potion-img {
-    width: 130px;
+    width: 120px;
     height: auto;
     filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+    margin-top: 10px;
 }
 .book-list {
     padding-left: 20px;
