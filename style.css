@@ -443,7 +443,7 @@ body {
     transform: translateX(-50%); 
     width: 260px; 
     cursor: pointer; 
-    z-index: 2; /* Плита под котлом */
+    z-index: 20; /* Плита под котлом */
 }
 
 /* Огонь (поднимаем наверх и делаем поверх всего) */
@@ -455,6 +455,7 @@ body {
     width: 180px; 
     display: none; 
     z-index: 10; /* САМЫЙ ВЫСОКИЙ СЛОЙ: огонь поверх котла и плиты */
+    pointer-events: none;
 }
 
 /* Кнопки перемешивания */
