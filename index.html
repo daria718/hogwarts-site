@@ -104,32 +104,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" (ТЕПЕРЬ НА МЕСТЕ) -->
-    <div class="quidditch-game" id="quidditch-game">
-        <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
-        <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
-        <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
-
-        <div class="victory-screen" id="victory-screen">
-            <img src="images/victory.png" alt="Победа!" class="victory-img">
-            <h2>Ты поймал снитч! 150 очков Гриффиндору!</h2>
-            <button class="close-btn" onclick="exitQuidditchGame()">Вернуться к карте</button>
-        </div>
-    </div>
-
-    <!-- ЭКРАН МЕНЮ ИГР -->
-    <div class="games-menu-screen" id="games-menu-screen">
-        <div id="menu-candles-container" class="menu-candles-container"></div>
-            <div class="games-buttons-container"><img src="images/btn-stories.png" alt="Истории" class="game-menu-btn" onclick="alert('Скоро здесь появятся истории!')">
-            <img src="images/btn-map.png" alt="Карта замка" class="game-menu-btn" onclick="openCastleMap()">
-            <img src="images/btn-hogsmeade.png" alt="Карта Хогсмида" class="game-menu-btn" onclick="openHogsmeadeMap()">
-        </div>
-
-        <button class="close-btn" onclick="closeGamesMenu()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">Вернуться на главную</button>
-    </div>
-
-    <!-- СКРИПТ ПОДКЛЮЧАЕТСЯ САМЫМ ПОСЛЕДНИМ -->
-        <!-- ОКНО С ОПИСАНИЕМ РОНА (ВЫНЕСЕНО ИЗ ГАЛЕРЕИ) -->
+    <!-- ОКНО С ОПИСАНИЕМ РОНА -->
     <div class="character-modal" id="ron-modal">
         <div class="character-card ron-card">
             <img id="ron-image" src="images/gryf2.jpg" alt="Рон Уизли">
@@ -142,7 +117,8 @@
             <button class="close-btn" onclick="closeRonInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ОКНО С ОПИСАНИЕМ ГЕРМИОНЫ -->
+
+    <!-- ОКНО С ОПИСАНИЕМ ГЕРМИОНЫ -->
     <div class="character-modal" id="hermione-modal">
         <div class="character-card hermione-card">
             <img id="hermione-image" src="images/gryf3.jpg" alt="Гермиона Грейнджер">
@@ -155,7 +131,8 @@
             <button class="close-btn" onclick="closeHermioneInfo()">Закрыть книгу</button>
         </div>
     </div>
-        <!-- ОКНО С ОПИСАНИЕМ СНЕЙПА -->
+
+    <!-- ОКНО С ОПИСАНИЕМ СНЕЙПА -->
     <div class="character-modal" id="snape-modal">
         <div class="character-card snape-card">
             <img id="snape-image" src="images/slyth1.jpg" alt="Северус Снейп">
@@ -168,7 +145,8 @@
             <button class="close-btn" onclick="closeSnapeInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ОКНО С ОПИСАНИЕМ ДРАКО -->
+
+    <!-- ОКНО С ОПИСАНИЕМ ДРАКО -->
     <div class="character-modal" id="draco-modal">
         <div class="character-card draco-card">
             <img id="draco-image" src="images/slyth2.jpg" alt="Драко Малфой">
@@ -181,7 +159,8 @@
             <button class="close-btn" onclick="closeDracoInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ОКНО С ОПИСАНИЕМ РЕГУЛУСА -->
+
+    <!-- ОКНО С ОПИСАНИЕМ РЕГУЛУСА -->
     <div class="character-modal" id="regulus-modal">
         <div class="character-card regulus-card">
             <img id="regulus-image" src="images/slyth3.jpg" alt="Регулус Блэк">
@@ -194,7 +173,8 @@
             <button class="close-btn" onclick="closeRegulusInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ОКНО С ОПИСАНИЕМ ПОЛУМНЫ -->
+
+    <!-- ОКНО С ОПИСАНИЕМ ПОЛУМНЫ -->
     <div class="character-modal" id="luna-modal">
         <div class="character-card luna-card">
             <img id="luna-image" src="images/raven1.jpg" alt="Полумна Лавгуд">
@@ -235,36 +215,8 @@
             <button class="close-btn" onclick="closeChoInfo()">Закрыть карту</button>
         </div>
     </div>
-        <!-- ЭКРАН С КАРТОЙ ЗАМКА -->
-    <div class="castle-map-screen" id="castle-map-screen">
-        <!-- Контейнер для снега -->
-        <div id="snow-container-castle" class="snow-container"></div>
-        <!-- Сама картинка -->
-        <img src="images/castle-map.jpg" alt="Карта Хогвартса" class="map-image">
-         <!-- ЖЕЛТАЯ ТОЧКА (КЛИКАБЕЛЬНАЯ) -->
-        <div class="quidditch-spot" onclick="startQuidditchGame()" title="Играть в Квиддич"></div>
-        <!-- НОВАЯ ТОЧКА ДЛЯ ЗЕЛЬЕВАРЕНИЯ -->
-        <div class="potion-spot" onclick="closeCastleMap(); startPotionGame();" title="Зельеварение"></div>
-        <!-- Волк (появляется после следов) -->
-        <img src="images/wolf.gif" alt="Волк" class="wolf-gif" id="wolf-gif">
-        <!-- Кнопка закрытия -->
-        <button class="close-btn" onclick="closeCastleMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 1000;">Вернуться в меню</button>
-    </div>
-        <!-- ЭКРАН С КАРТОЙ ХОГСМИДА -->
-    <div class="hogsmeade-screen" id="hogsmeade-screen">
-        <!-- Контейнер для снега -->
-        <div id="snow-container" class="snow-container"></div>
-        
-        <!-- Фон: карта Хогсмида -->
-        <img src="images/hogsmeade-map.jpg" alt="Карта Хогсмида" class="hogsmeade-map-bg">
-        
-        <!-- Дракон, который летает поверх карты -->
-        <img src="images/dragon.gif" alt="Дракон" class="flying-dragon">
-        
-        <!-- Кнопка закрытия -->
-        <button class="close-btn" onclick="closeHogsmeadeMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10;">Вернуться в меню</button>
-    </div>
-        <!-- ОКНО С ОПИСАНИЕМ СЕДРИКА -->
+
+    <!-- ОКНО С ОПИСАНИЕМ СЕДРИКА -->
     <div class="character-modal" id="cedric-modal">
         <div class="character-card cedric-card">
             <img id="cedric-image" src="images/huff1.jpg" alt="Седрик Диггори">
@@ -305,4 +257,50 @@
             <button class="close-btn" onclick="closeNewtInfo()">Закрыть карту</button>
         </div>
     </div>
-         
+
+    <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" -->
+    <div class="quidditch-game" id="quidditch-game">
+        <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
+        <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
+        <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
+
+        <div class="victory-screen" id="victory-screen">
+            <img src="images/victory.png" alt="Победа!" class="victory-img">
+            <h2>Ты поймал снитч! 150 очков Гриффиндору!</h2>
+            <button class="close-btn" onclick="exitQuidditchGame()">Вернуться к карте</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН МЕНЮ ИГР -->
+    <div class="games-menu-screen" id="games-menu-screen">
+        <div id="menu-candles-container" class="menu-candles-container"></div>
+        <div class="games-buttons-container">
+            <img src="images/btn-stories.png" alt="Истории" class="game-menu-btn" onclick="alert('Скоро здесь появятся истории!')">
+            <img src="images/btn-map.png" alt="Карта замка" class="game-menu-btn" onclick="openCastleMap()">
+            <img src="images/btn-hogsmeade.png" alt="Карта Хогсмида" class="game-menu-btn" onclick="openHogsmeadeMap()">
+        </div>
+        <button class="close-btn" onclick="closeGamesMenu()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);">Вернуться на главную</button>
+    </div>
+
+    <!-- ЭКРАН С КАРТОЙ ЗАМКА -->
+    <div class="castle-map-screen" id="castle-map-screen">
+        <div id="snow-container-castle" class="snow-container"></div>
+        <img src="images/castle-map.jpg" alt="Карта Хогвартса" class="map-image">
+        <div class="quidditch-spot" onclick="startQuidditchGame()" title="Играть в Квиддич"></div>
+        <div class="potion-spot" onclick="startPotionGame()" title="Зельеварение"></div>
+        <img src="images/wolf.gif" alt="Волк" class="wolf-gif" id="wolf-gif">
+        <button class="close-btn" onclick="closeCastleMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 1000;">Вернуться в меню</button>
+    </div>
+
+    <!-- ЭКРАН С КАРТОЙ ХОГСМИДА -->
+    <div class="hogsmeade-screen" id="hogsmeade-screen">
+        <div id="snow-container" class="snow-container"></div>
+        <img src="images/hogsmeade-map.jpg" alt="Карта Хогсмида" class="hogsmeade-map-bg">
+        <img src="images/dragon.gif" alt="Дракон" class="flying-dragon">
+        <button class="close-btn" onclick="closeHogsmeadeMap()" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10;">Вернуться в меню</button>
+    </div>
+
+    <!-- СКРИПТ ПОДКЛЮЧАЕТСЯ САМЫМ ПОСЛЕДНИМ -->
+    <script src="script.js"></script>
+</body>
+</html>
