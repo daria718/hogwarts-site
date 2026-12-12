@@ -530,5 +530,5 @@ body {
 .ingredient-item:nth-child(1),
 .ingredient-item:nth-child(2),
 .ingredient-item:nth-child(3) {
-    transform: translateY(50px); /* Подберите значение: 15px, 25px или 30px */
+    transform: translateY(65px); /* Подберите значение: 15px, 25px или 30px */
 }
