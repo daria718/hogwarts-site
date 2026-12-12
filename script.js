@@ -393,7 +393,8 @@ let potionsGameState = {
     isSteamReady: false,
     selectedIngredient: null,
     currentBookPage: 0, 
-    steamInterval: null
+    steamInterval: null,
+    mistakes: 0 // Считаем ошибки
 };
 
 const potionRecipe = [
@@ -401,13 +402,13 @@ const potionRecipe = [
     { type: 'add', item: 'Хрен', text: 'Добавьте хрен' },
     { type: 'heat', text: 'Нагрейте котел' },
     { type: 'add', item: 'Сок луковицы морского лука', text: 'Влейте сок луковицы' },
-    { type: 'stir', text: 'Энергично перемешайте' },
+    { type: 'stir', text: 'Энергично перемешайте' }, // Шаг с быстрым перемешиванием
     { type: 'add', item: 'Нарост растопырника', text: 'Добавьте нарост растопырника' },
     { type: 'heat', text: 'Снова нагрейте котел' },
     { type: 'add', item: 'Настойка тимьяна', text: 'Влейте настойку тимьяна' },
-    { type: 'stir', text: 'Медленно перемешайте' },
+    { type: 'stir', text: 'Медленно перемешайте' }, // Шаг с медленным перемешиванием
     { type: 'add', item: 'Скорлупа окками', text: 'Всыпьте скорлупу окками' },
-    { type: 'stir', text: 'Перемешайте' },
+    { type: 'stir', text: 'Энергично перемешайте' },
     { type: 'heat', text: 'Снова нагрейте котел' },
     { type: 'add', item: 'Рута обыкновенная', text: 'Добавьте руту' },
     { type: 'stir', text: 'Энергично перемешайте' },
@@ -429,18 +430,15 @@ function startPotionGame() {
     document.getElementById('potion-game').classList.add('active');
     
     potionsGameState = { 
-        currentStep: 0, 
-        isStoveOn: false, 
-        isSteamReady: false, 
-        selectedIngredient: null, 
-        currentBookPage: 0, 
-        steamInterval: null 
+        currentStep: 0, isStoveOn: false, isSteamReady: false, 
+        selectedIngredient: null, currentBookPage: 0, steamInterval: null, mistakes: 0 
     };
     
     document.getElementById('fire-gif').style.display = 'none';
     document.getElementById('warning-text').style.display = 'none';
     document.getElementById('potion-victory').style.display = 'none';
-    document.getElementById('stir-btn').style.display = 'none';
+    document.getElementById('potion-fail').style.display = 'none'; // Прячем экран поражения
+    document.getElementById('stir-buttons').style.display = 'none';
     document.getElementById('stove').style.pointerEvents = 'auto';
     clearInterval(potionsGameState.steamInterval);
     document.getElementById('steam-container').innerHTML = '';
@@ -454,7 +452,6 @@ function renderPotionBook() {
     const steps = document.getElementById('steps-list-text');
     const title = document.getElementById('book-left-title');
     const btn = document.getElementById('page-btn');
-
     const itemsPerPage = 6; 
 
     if (potionsGameState.currentBookPage === 0) {
@@ -462,13 +459,11 @@ function renderPotionBook() {
         list.style.display = 'block';
         steps.style.display = 'none';
         btn.innerText = "Шаги ➔";
-        
         list.innerHTML = potionIngredients.map(ing => `<li>${ing.name}</li>`).join('');
     } else {
         title.innerText = "Приготовление:";
         list.style.display = 'none';
         steps.style.display = 'block';
-
         const startIndex = (potionsGameState.currentBookPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;
         const pageSteps = potionRecipe.slice(startIndex, endIndex);
@@ -519,7 +514,6 @@ function renderIngredientsCabinet() {
 
 function toggleStove() {
     if (potionsGameState.currentStep >= potionRecipe.length) return;
-
     potionsGameState.isStoveOn = !potionsGameState.isStoveOn;
     document.getElementById('fire-gif').style.display = potionsGameState.isStoveOn ? 'block' : 'none';
     
@@ -557,12 +551,10 @@ function stopSteamParticles() {
     potionsGameState.steamInterval = null;
 }
 
-// БЕЗОПАСНЫЙ ОБРАБОТЧИК КЛИКА ПО КОТЛУ
 const cauldronElement = document.getElementById('cauldron');
 if (cauldronElement) {
     cauldronElement.addEventListener('click', function() {
         if (potionsGameState.currentStep >= potionRecipe.length) return;
-        
         const step = potionRecipe[potionsGameState.currentStep];
 
         if (step.type === 'heat') {
@@ -586,6 +578,13 @@ if (cauldronElement) {
             }
             if (potionsGameState.selectedIngredient !== step.item) {
                 showPotionWarning("Не тот ингредиент!");
+                potionsGameState.mistakes++; // Считаем ошибку
+                
+                // Если 2 ошибки - поражение
+                if (potionsGameState.mistakes >= 2) {
+                    document.getElementById('potion-fail').style.display = 'block';
+                    stopSteamParticles();
+                }
                 return;
             }
 
@@ -597,9 +596,11 @@ if (cauldronElement) {
     });
 }
 
-function stirPotion() {
+function stirPotion(type) {
     const step = potionRecipe[potionsGameState.currentStep];
     if (step && step.type === 'stir') {
+        // В идеале тут можно проверять, нажал ли игрок правильную кнопку (type), 
+        // но для простоты мы просто засчитываем перемешивание.
         potionsGameState.currentStep++;
         updatePotionProgress();
     }
@@ -608,14 +609,26 @@ function stirPotion() {
 function updatePotionProgress() {
     if (potionsGameState.currentStep >= potionRecipe.length) {
         document.getElementById('potion-victory').style.display = 'block';
-        document.getElementById('stir-btn').style.display = 'none';
+        document.getElementById('stir-buttons').style.display = 'none';
         stopSteamParticles();
     } else {
         const nextStep = potionRecipe[potionsGameState.currentStep];
         if (nextStep.type === 'stir') {
-            document.getElementById('stir-btn').style.display = 'block';
+            document.getElementById('stir-buttons').style.display = 'flex';
+            
+            // Умное отображение кнопок
+            const slowBtn = document.getElementById('btn-stir-slow');
+            const fastBtn = document.getElementById('btn-stir-fast');
+            
+            if (nextStep.text.includes('Медленно')) {
+                slowBtn.style.display = 'block';
+                fastBtn.style.display = 'none';
+            } else {
+                slowBtn.style.display = 'none';
+                fastBtn.style.display = 'block';
+            }
         } else {
-            document.getElementById('stir-btn').style.display = 'none';
+            document.getElementById('stir-buttons').style.display = 'none';
         }
     }
     renderPotionBook(); 
