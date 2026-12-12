@@ -526,3 +526,9 @@ body {
     80% { opacity: 0.8; }
     100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
 }
+/* --- СДВИГ ПЕРВОГО РЯДА ВНИЗ --- */
+.ingredient-item:nth-child(1),
+.ingredient-item:nth-child(2),
+.ingredient-item:nth-child(3) {
+    transform: translateY(20px); /* Подберите значение: 15px, 25px или 30px */
+}
