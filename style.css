@@ -406,7 +406,7 @@ body {
 .page-btn { position: absolute; bottom: 90px; right: 20px; font-size: 14px; padding: 8px 15px; z-index: 20; }
 
 /* Шкаф (увеличен и опущен) */
-.ingredients-cabinet { position: absolute; bottom: -60px; right: 0; width: 550px; height: 750px; z-index: 10; }
+.ingredients-cabinet { position: absolute; bottom: -100px; right: 0; width: 550px; height: 750px; z-index: 10; }
 .cabinet-img { width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: contain; }
 .ingredients-grid { 
     position: absolute; 
@@ -425,9 +425,9 @@ body {
 .ingredient-item.selected img { filter: drop-shadow(0 0 15px #ffdf00); transform: scale(1.1); }
 
 /* Котел и плита (в самом низу) */
-.cauldron-area { position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
+.cauldron-area { position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); width: 450px; height: 500px; z-index: 10; }
 .cauldron-img { position: absolute; bottom: 80px; left: 0; width: 100%; z-index: 3; } /* Котел стоит прямо на плите */
-.stove-img { position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); width: 260px; cursor: pointer; z-index: 4; }
+.stove-img { position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 260px; cursor: pointer; z-index: 4; }
 .fire-gif { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: 170px; display: none; z-index: 1; }
 
 /* Кнопки перемешивания */
