@@ -349,6 +349,37 @@ function startPotionGame() {
 
     renderPotionBook();
     renderIngredientsCabinet();
+    
+    // Запускаем огоньки в подземелье
+    createPotionDust(); 
+}
+
+// НОВАЯ ФУНКЦИЯ ДЛЯ СОЗДАНИЯ ОГОНЬКОВ
+function createPotionDust() {
+    const dustContainer = document.getElementById('potion-dust');
+    if (!dustContainer) return;
+
+    dustContainer.innerHTML = ''; // Очищаем старые
+    const colors = ['#87ceeb', '#8a2be2', '#00bfff', '#9400d3', '#4169e1']; // Голубые и фиолетовые оттенки
+
+    for (let i = 0; i < 45; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('potion-dust-particle');
+        
+        const size = Math.random() * 5 + 3;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.animationDelay = Math.random() * 10 + 's';
+        particle.style.animationDuration = (Math.random() * 12 + 8) + 's';
+
+        // Выбираем случайный цвет
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.backgroundColor = color;
+        particle.style.boxShadow = `0 0 8px ${color}, 0 0 15px ${color}`; // Свечение
+
+        dustContainer.appendChild(particle);
+    }
 }
 
 function renderPotionBook() {
