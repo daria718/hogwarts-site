@@ -52,7 +52,6 @@ body {
     padding: 0 20px;
 }
 
-/* Кнопки факультетов */
 .house-btn {
     width: 200px;
     height: 200px;
@@ -72,10 +71,8 @@ body {
 /* Оверлей для галерей */
 .gallery-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(5px);
     display: none; 
@@ -91,7 +88,6 @@ body {
     opacity: 1;
 }
 
-/* Контент внутри галереи */
 .gallery-content {
     display: flex;
     flex-direction: column;
@@ -100,7 +96,6 @@ body {
     animation: fadeIn 0.5s ease forwards;
 }
 
-/* Картинки персонажей */
 .gallery-images {
     display: flex;
     gap: 30px;
@@ -122,7 +117,7 @@ body {
     transform: scale(1.05);
 }
 
-/* Кнопка "Назад" / "Закрыть" */
+/* Общие кнопки */
 .close-btn {
     padding: 12px 40px;
     font-size: 20px;
@@ -141,19 +136,16 @@ body {
     transform: scale(1.05);
 }
 
-/* Анимации */
 @keyframes fadeIn {
     from { transform: translateY(20px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
 }
 
-/* --- ОКНО ПЕРСОНАЖА --- */
+/* --- ОКНО ПЕРСОНАЖА (БАЗА) --- */
 .character-modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
     background: rgba(0, 0, 0, 0.85);
     display: none;
     justify-content: center;
@@ -189,79 +181,6 @@ body {
     justify-content: center;
 }
 
-/* --- КАРТОЧКА ГАРРИ (КАРТА МАРОДЕРОВ) --- */
-.harry-card {
-    background-color: #e8d5b5;
-    background-image: url('images/map.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #8b5a2b;
-    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate, 
-               goldenGlow 2s ease-in-out infinite alternate;
-}
-
-.harry-card img {
-    border: 3px solid #5c3a21;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
-}
-
-.harry-card img:hover {
-    transform: scale(1.05) rotate(2deg);
-}
-
-/* Убираем старую тень у всего текстового блока */
-.harry-card .char-info {
-    color: #1a0f08; /* Темный цвет чернил */
-}
-
-.harry-card .char-info h2 {
-    color: #3b1f0b;
-    border-bottom: 3px dashed #5c3a21;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9); 
-}
-
-/* А вот тут делаем подложку для текста (как у Гермионы) */
-.harry-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    color: #1a0f08; /* Темные буквы */
-    background: #f4e4c1; /* Бежевый фон пергамента */
-    padding: 20px; /* Отступы внутри подложки */
-    border-radius: 5px; /* Скругление углов */
-    border: 2px solid #8b5a2b; /* Коричневая рамка */
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.5); /* Тень от листа */
-    transform: rotate(-1deg); /* Легкий наклон для эффекта бумаги */
-    
-    /* Обязательно убираем старую обводку текста */
-    text-shadow: none; 
-}
-
-.harry-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #5c3a21;
-    color: #e8d5b5;
-    border: 2px solid #8b5a2b;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.harry-card .close-btn:hover {
-    background-color: #2b1a10;
-    box-shadow: 0 0 15px #d4af37;
-}
-
 @keyframes fadeInModal {
     from { opacity: 0; background: rgba(0,0,0,0); }
     to { opacity: 1; background: rgba(0, 0, 0, 0.85); }
@@ -273,1157 +192,195 @@ body {
 }
 
 @keyframes goldenGlow {
-    from { 
-        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.3); 
-    }
-    to { 
-        box-shadow: 0 0 80px rgba(212, 175, 55, 0.9), inset 0 0 50px rgba(212, 175, 55, 0.5); 
-    }
+    from { box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.3); }
+    to { box-shadow: 0 0 80px rgba(212, 175, 55, 0.9), inset 0 0 50px rgba(212, 175, 55, 0.5); }
 }
 
-/* Адаптив для телефонов */
-@media (max-width: 768px) {
-    .house-btn {
-        width: 130px;
-        height: 130px;
-    }
-    .gallery-images img {
-        width: 200px;
-        height: 280px;
-    }
-    .site-title {
-        max-height: 80px;
-    }
-    .character-card {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 20px;
-        overflow-y: auto;
-        max-height: 90vh;
-    }
-    .character-card img {
-        width: 150px;
-        height: 200px;
-    }
-    .harry-card .close-btn {
-        position: static;
-        margin-top: 15px;
-        width: 100%;
-    }
-}
-
-/* --- ЭФФЕКТ МАГИЧЕСКИХ ИСКР (ФЕЙЕРВЕРК) --- */
-.spark {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00;
-    animation: sparkFade 0.8s ease-out forwards;
-}
-
-@keyframes sparkFade {
-    0% { 
-        transform: translate(0, 0) scale(1); 
-        opacity: 1; 
-    }
-    100% { 
-        transform: translate(var(--tx), var(--ty)) scale(0); 
-        opacity: 0; 
-    }
-}
-
-/* --- ПОСТОЯННЫЕ МАГИЧЕСКИЕ ОГОНЬКИ НА ФОНЕ --- */
-#magic-dust {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.dust-particle {
-    position: absolute;
-    background-color: #d4af37;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #d4af37, 0 0 15px #eeba30;
-    opacity: 0.6;
-    animation: floatUp linear infinite;
-}
-
-@keyframes floatUp {
-    0% { 
-        transform: translateY(105vh) scale(0.5); 
-        opacity: 0; 
-    }
-    20% { 
-        opacity: 0.8; 
-    }
-    80% {
-        opacity: 0.8; 
-    }
-    100% { 
-        transform: translateY(-10vh) scale(1.2); 
-        opacity: 0; 
-    }
-}
-
-/* --- ГОТИЧЕСКАЯ КНОПКА УПРАВЛЕНИЯ МУЗЫКОЙ --- */
-.music-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 100;
-    padding: 12px 26px;
-    background: linear-gradient(180deg, rgba(24, 18, 22, 0.92) 0%, rgba(9, 8, 12, 0.96) 100%);
-    color: #d4af37;
-    border: 1px solid #8b6914;
-    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.85), 0 6px 18px rgba(0, 0, 0, 0.75);
-    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
-    font-family: 'Cormorant Garamond', 'Cinzel', 'Georgia', serif;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
-    cursor: pointer;
-    transition: transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-}
-
-.music-btn:hover {
-    color: #f6e27a;
-    transform: translateY(-2px);
-    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45));
-    box-shadow: inset 0 0 0 1px rgba(246, 226, 122, 0.6), inset 0 0 18px rgba(212, 175, 55, 0.14), 0 8px 22px rgba(0, 0, 0, 0.85);
-}
-
-.music-btn:active {
-    transform: translateY(0) scale(0.98);
-}
-
-@media (max-width: 768px) {
-    .music-btn {
-        top: 14px;
-        right: 14px;
-        padding: 10px 18px;
-        font-size: 13px;
-        letter-spacing: 1px;
-    }
-}
-
-/* --- СТИЛИ ДЛЯ МЕНЮ ИГР --- */
-
-/* Кнопка входа в меню игр (герб в правом нижнем углу) */
-.games-menu-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 120px;
-    height: auto;
-    cursor: pointer;
-    z-index: 100;
-    transition: transform 0.3s ease, filter 0.3s ease;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.6));
-}
-
-.games-menu-btn:hover {
-    transform: scale(1.1) rotate(5deg);
-    filter: drop-shadow(0 0 20px #d4af37);
-}
-
-/* Экран меню игр */
-.games-menu-screen {
-    position: fixed;
-    top: 0; 
-    left: 0;
-    width: 100vw; 
-    height: 100vh;
-    background-image: url('images/games-bg.jpg');
+/* --- КАРТОЧКА ГАРРИ --- */
+.harry-card {
+    background-color: #e8d5b5;
+    background-image: url('images/map.jpg');
     background-size: cover;
     background-position: center;
-    z-index: 250;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    backdrop-filter: blur(3px);
-}
-
-.games-menu-screen.active {
-    display: flex;
-}
-
-/* Контейнер для кнопок (с подложкой) */
-.games-buttons-container {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 50px;
-    border-radius: 20px;
-    border: 2px solid rgba(212, 175, 55, 0.5);
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-/* Сами кнопки игр */
-.game-menu-btn {
-    width: 400px;
-    max-width: 80vw;
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.3s ease, filter 0.3s ease;
-    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
-}
-
-.game-menu-btn:hover {
-    transform: scale(1.05) translateY(-5px);
-    filter: drop-shadow(0 0 15px #ffdf00);
-}
-
-@media (max-width: 768px) {
-    .games-menu-btn {
-        width: 80px;
-    }
-    .game-menu-btn {
-        width: 300px;
-    }
-    .games-buttons-container {
-        padding: 20px;
-        gap: 15px;
-    }
-}
-/* --- КНОПКА ВХОДА В КВИДДИЧ (левый нижний угол) --- */
-.quidditch-entry-btn {
-    position: fixed;
-    bottom: 20px;
-    left: 20px; /* Именно left, чтобы она была слева */
-    width: 150px;
-    height: auto;
-    cursor: pointer;
-    z-index: 100;
-    transition: transform 0.3s ease, filter 0.3s ease;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-}
-/* --- СТИЛИ ДЛЯ ЭКРАНА КВИДДИЧА --- */
-
-.quidditch-game {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-image: url('images/stadium.jpg');
-    background-size: cover;
-    background-position: center;
-    z-index: 500;
-    display: none; /* Скрыто по умолчанию */
-}
-
-.quidditch-game.active {
-    display: block; /* Появляется при клике */
-}
-
-.score-board {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 28px;
-    color: #fff;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 10px 30px;
-    border-radius: 20px;
-    border: 2px solid #d4af37;
-    font-weight: bold;
-    z-index: 201;
-    text-shadow: 0 0 10px #000;
-}
-
-#snitch {
-    position: absolute;
-    width: 100px;
-    height: auto;
-    cursor: crosshair;
-    transition: top 0.1s linear, left 0.1s linear;
-    filter: drop-shadow(0 0 15px #ffdf00);
-    z-index: 202;
-}
-
-.game-exit-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    z-index: 203;
-}
-
-.victory-screen {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.9);
-    border: 4px solid #d4af37;
-    padding: 40px;
-    border-radius: 20px;
-    text-align: center;
-    display: none;
-    z-index: 210;
-    box-shadow: 0 0 50px #d4af37;
-}
-
-.victory-screen.active {
-    display: block;
-}
-
-.victory-img {
-    max-width: 300px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    border: 2px solid #fff;
-}
-
-.victory-screen h2 {
-    color: #d4af37;
-    font-size: 32px;
-    margin-bottom: 20px;
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-}
-.quidditch-entry-btn:hover {
-    transform: scale(1.1) translateY(-5px);
-    filter: drop-shadow(0 0 15px #d4af37);
-}
-/* --- ПАРЯЩИЕ СВЕЧИ В МЕНЮ ИГР (правый нижний угол) --- */
-
-.menu-candles-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100vw; /* Растягиваем на всю ширину экрана */
-    height: 100vh; /* Растягиваем на всю высоту экрана */
-    pointer-events: none; /* Чтобы свечи не мешали кликать по кнопкам */
-    z-index: 1; /* Свечи будут за кнопками, но над фоном */
-    overflow: hidden; /* Чтобы свечи не вылетали за пределы экрана */
-}
-
-/* Сама свеча */
-.menu-candle {
-    position: absolute;
-    width: 8px;
-    height: 30px;
-    background: linear-gradient(to bottom, #f5f5dc, #d2b48c);
-    border-radius: 2px;
-    box-shadow: 0 0 10px 3px rgba(255, 223, 0, 0.6);
-    animation: floatMenuCandle 4s ease-in-out infinite alternate;
-}
-
-/* Пламя свечи */
-.menu-candle::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 8px;
-    height: 12px;
-    background-color: #ffdf00;
-    border-radius: 50% 50% 20% 20%;
-    box-shadow: 0 0 8px #ffdf00, 0 0 15px #ff8c00;
-    animation: flickerMenuCandle 0.5s ease-in-out infinite alternate;
-}
-
-/* Анимация парения */
-@keyframes floatMenuCandle {
-    0% { transform: translateY(0px) rotate(0deg); }
-    100% { transform: translateY(-20px) rotate(3deg); }
-}
-
-/* Анимация мерцания пламени */
-@keyframes flickerMenuCandle {
-    0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
-    100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
-}
-/* --- КАРТОЧКА РОНА (НОРА) --- */
-.ron-card {
-    background-image: url('images/ron-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #8b5a2b; /* Коричневая рамка, как у дерева */
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.6); 
+    border: 4px solid #8b5a2b;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.3);
     position: relative;
     overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
+    animation: magicFloat 3s ease-in-out infinite alternate, goldenGlow 2s ease-in-out infinite alternate;
 }
+.harry-card img { border: 3px solid #5c3a21; box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: transform 0.3s ease; }
+.harry-card img:hover { transform: scale(1.05) rotate(2deg); }
+.harry-card .char-info { color: #1a0f08; }
+.harry-card .char-info h2 { color: #3b1f0b; border-bottom: 3px dashed #5c3a21; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9); }
+.harry-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; color: #1a0f08; background: #f4e4c1; padding: 20px; border-radius: 5px; border: 2px solid #8b5a2b; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); transform: rotate(-1deg); text-shadow: none; }
+.harry-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #5c3a21; color: #e8d5b5; border: 2px solid #8b5a2b; padding: 10px 20px; font-size: 16px; }
+.harry-card .close-btn:hover { background-color: #2b1a10; box-shadow: 0 0 15px #d4af37; }
 
-.ron-card img {
-    border: 3px solid #8b5a2b;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
-    transition: transform 0.3s ease;
-}
+/* --- КАРТОЧКА РОНА --- */
+.ron-card { background-image: url('images/ron-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #8b5a2b; box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.6); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.ron-card img { border: 3px solid #8b5a2b; box-shadow: 0 5px 15px rgba(0,0,0,0.6); transition: transform 0.3s ease; }
+.ron-card img:hover { transform: scale(1.05) rotate(-2deg); }
+.ron-card .char-info { color: #f5f5dc; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); }
+.ron-card .char-info h2 { color: #d4af37; border-bottom: 3px dashed #8b5a2b; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9); }
+.ron-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.6); padding: 15px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.3); backdrop-filter: blur(2px); }
+.ron-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #5c3a21; color: #e8d5b5; border: 2px solid #8b5a2b; padding: 10px 20px; font-size: 16px; }
+.ron-card .close-btn:hover { background-color: #2b1a10; box-shadow: 0 0 15px #d4af37; }
 
-.ron-card img:hover {
-    transform: scale(1.05) rotate(-2deg);
-}
+/* --- КАРТОЧКА ГЕРМИОНЫ --- */
+.hermione-card { background-image: url('images/hermione-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #4a3b2a; box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(0,0,0,0.7); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.hermione-card img { border: 3px solid #4a3b2a; box-shadow: 0 5px 20px rgba(0,0,0,0.8); transition: transform 0.3s ease; }
+.hermione-card img:hover { transform: scale(1.05) rotate(2deg); }
+.hermione-card .char-info { color: #2b1a10; }
+.hermione-card .char-info h2 { color: #f4e4c1; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-family: 'Georgia', serif; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9); }
+.hermione-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: #f4e4c1; padding: 20px; border-radius: 5px; border: 2px solid #8b5a2b; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); transform: rotate(-1deg); }
+.hermione-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #4a3b2a; color: #f4e4c1; border: 2px solid #8b5a2b; padding: 10px 20px; font-size: 16px; }
+.hermione-card .close-btn:hover { background-color: #2b1a10; box-shadow: 0 0 15px #d4af37; }
 
-/* Настраиваем текст для Рона */
-.ron-card .char-info {
-    color: #f5f5dc; /* Светло-бежевый цвет, как старый пергамент */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); /* Темная тень для читаемости */
-}
+/* --- КАРТОЧКА СНЕЙПА --- */
+.snape-card { background-image: url('images/snape-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #1a2a40; box-shadow: 0 0 50px rgba(0, 200, 255, 0.2), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.snape-card img { border: 3px solid #1a2a40; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
+.snape-card img:hover { transform: scale(1.05) rotate(-2deg); }
+.snape-card .char-info { color: #e0e0e0; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); }
+.snape-card .char-info h2 { color: #87ceeb; border-bottom: 3px dashed #1a2a40; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 10px rgba(135, 206, 235, 0.5); padding-left: 50px; }
+.snape-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.7); padding: 20px; border-radius: 10px; border: 1px solid rgba(135, 206, 235, 0.3); backdrop-filter: blur(3px); }
+.snape-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #1a2a40; color: #87ceeb; border: 2px solid #87ceeb; padding: 10px 20px; font-size: 16px; }
+.snape-card .close-btn:hover { background-color: #0d1520; box-shadow: 0 0 15px #87ceeb; }
 
-.ron-card .char-info h2 {
-    color: #d4af37; /* Золотой цвет имени */
-    border-bottom: 3px dashed #8b5a2b;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
-}
+/* --- КАРТОЧКА ДРАКО --- */
+.draco-card { background-image: url('images/draco-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #1a3b2a; box-shadow: 0 0 50px rgba(0, 50, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.draco-card img { border: 3px solid #1a3b2a; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; filter: grayscale(50%) sepia(20%) hue-rotate(80deg); }
+.draco-card img:hover { transform: scale(1.05) rotate(2deg); filter: none; }
+.draco-card .char-info { color: #e0e0e0; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); }
+.draco-card .char-info h2 { color: #c0c0c0; border-bottom: 3px dashed #1a3b2a; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 10px rgba(192, 192, 192, 0.5); }
+.draco-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.75); padding: 20px; border-radius: 10px; border: 1px solid rgba(0, 100, 0, 0.5); backdrop-filter: blur(3px); }
+.draco-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #1a3b2a; color: #c0c0c0; border: 2px solid #c0c0c0; padding: 10px 20px; font-size: 16px; }
+.draco-card .close-btn:hover { background-color: #0d1f15; box-shadow: 0 0 15px #c0c0c0; }
 
-/* Подложка под текстом */
-.ron-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.6); /* Темная полупрозрачная подложка */
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid rgba(212, 175, 55, 0.3); /* Легкая золотая рамка */
-    backdrop-filter: blur(2px); /* Легкое размытие фона под текстом */
-}
+/* --- КАРТОЧКА РЕГУЛУСА --- */
+.regulus-card { background-image: url('images/regulus-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #0a2e1c; box-shadow: 0 0 50px rgba(0, 255, 100, 0.2), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.regulus-card img { border: 3px solid #0a2e1c; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
+.regulus-card img:hover { transform: scale(1.05) rotate(-2deg); }
+.regulus-card .char-info { color: #d0e0d0; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); }
+.regulus-card .char-info h2 { color: #00ff7f; border-bottom: 3px dashed #0a2e1c; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 0 0 15px rgba(0, 255, 127, 0.6); }
+.regulus-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.75); padding: 20px; border-radius: 10px; border: 1px solid rgba(0, 255, 127, 0.3); backdrop-filter: blur(3px); }
+.regulus-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #0a2e1c; color: #00ff7f; border: 2px solid #00ff7f; padding: 10px 20px; font-size: 16px; }
+.regulus-card .close-btn:hover { background-color: #05180e; box-shadow: 0 0 15px #00ff7f; }
 
-.ron-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #5c3a21;
-    color: #e8d5b5;
-    border: 2px solid #8b5a2b;
-    padding: 10px 20px;
-    font-size: 16px;
-}
+/* --- КАРТОЧКИ КОГТЕВРАНА --- */
+.luna-card .char-info p, .flitwick-card .char-info p, .cho-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.75); padding: 20px; border-radius: 10px; backdrop-filter: blur(3px); color: #e0e0e0; }
+.luna-card .close-btn, .flitwick-card .close-btn, .cho-card .close-btn { position: absolute; bottom: 20px; right: 20px; padding: 10px 20px; font-size: 16px; }
 
-.ron-card .close-btn:hover {
-    background-color: #2b1a10;
-    box-shadow: 0 0 15px #d4af37;
-}
-/* --- КАРТОЧКА ГЕРМИОНЫ (БИБЛИОТЕКА) --- */
-.hermione-card {
-    background-image: url('images/hermione-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #4a3b2a; /* Темно-коричневая кожаная рамка */
-    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(0,0,0,0.7);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-
-.hermione-card img {
-    border: 3px solid #4a3b2a;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.8);
-    transition: transform 0.3s ease;
-}
-
-.hermione-card img:hover {
-    transform: scale(1.05) rotate(2deg);
-}
-
-/* Текст в стиле старых чернил на пергаменте */
-.hermione-card .char-info {
-    color: #2b1a10; /* Темно-коричневые чернила */
-}
-
-.hermione-card .char-info h2 {
-    color: #f4e4c1; /* Бежевый цвет имени */
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    font-family: 'Georgia', serif;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9); /* Тень для читаемости на фоне */
-    /* Все стили для анимации (border-right, overflow, white-space, width, animation) удалены */
-}
-
-/* Сама подложка-пергамент под текстом */
-.hermione-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: #f4e4c1; /* Цвет старой бумаги */
-    padding: 20px;
-    border-radius: 5px;
-    border: 2px solid #8b5a2b;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.5); /* Тень от листа бумаги */
-    /* Легкий эффект неровных краев пергамента */
-    transform: rotate(-1deg); 
-}
-
-.hermione-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #4a3b2a;
-    color: #f4e4c1;
-    border: 2px solid #8b5a2b;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.hermione-card .close-btn:hover {
-    background-color: #2b1a10;
-    box-shadow: 0 0 15px #d4af37;
-}
-/* --- КАРТОЧКА СНЕЙПА (ПАТРОНУС) --- */
-.snape-card {
-    background-image: url('images/snape-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #1a2a40; /* Темно-синяя рамка */
-    box-shadow: 0 0 50px rgba(0, 200, 255, 0.2), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-
-.snape-card img {
-    border: 3px solid #1a2a40;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
-
-.snape-card img:hover {
-    transform: scale(1.05) rotate(-2deg);
-}
-
-/* Текст для Снейпа */
-.snape-card .char-info {
-    color: #e0e0e0; /* Светло-серый цвет текста */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
-}
-
-.snape-card .char-info h2 {
-    color: #87ceeb; /* Голубой цвет имени, как Патронус */
-    border-bottom: 3px dashed #1a2a40;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 0 0 10px rgba(135, 206, 235, 0.5); /* Легкое свечение */
-    padding-left: 50px;
-}
-
-/* Полупрозрачная темная подложка под текст (как у Рона) */
-.snape-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.7); /* Темная полупрозрачная подложка */
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid rgba(135, 206, 235, 0.3); /* Легкая голубая рамка */
-    backdrop-filter: blur(3px); /* Размытие фона под текстом */
-}
-
-.snape-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #1a2a40;
-    color: #87ceeb;
-    border: 2px solid #87ceeb;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.snape-card .close-btn:hover {
-    background-color: #0d1520;
-    box-shadow: 0 0 15px #87ceeb;
-}
-/* --- КАРТОЧКА ДРАКО (СЛИЗЕРИН) --- */
-.draco-card {
-    background-image: url('images/draco-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #1a3b2a; /* Темно-зеленая рамка */
-    box-shadow: 0 0 50px rgba(0, 50, 0, 0.8), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-
-.draco-card img {
-    border: 3px solid #1a3b2a;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-    filter: grayscale(50%) sepia(20%) hue-rotate(80deg); /* Холодный оттенок для фото */
-}
-
-.draco-card img:hover {
-    transform: scale(1.05) rotate(2deg);
-    filter: none; /* При наведении фото становится цветным */
-}
-
-/* Текст для Драко */
-.draco-card .char-info {
-    color: #e0e0e0; 
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
-}
-
-.draco-card .char-info h2 {
-    color: #c0c0c0; /* Серебристый цвет имени */
-    border-bottom: 3px dashed #1a3b2a;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 0 0 10px rgba(192, 192, 192, 0.5); 
-}
-
-/* Полупрозрачная темная подложка под текст */
-.draco-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.75); /* Темная полупрозрачная подложка */
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 100, 0, 0.5); /* Темно-зеленая рамка */
-    backdrop-filter: blur(3px); 
-}
-
-.draco-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #1a3b2a;
-    color: #c0c0c0;
-    border: 2px solid #c0c0c0;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.draco-card .close-btn:hover {
-    background-color: #0d1f15;
-    box-shadow: 0 0 15px #c0c0c0;
-}
-/* --- КАРТОЧКА РЕГУЛУСА (ПЕЩЕРА) --- */
-.regulus-card {
-    background-image: url('images/regulus-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #0a2e1c; /* Темно-изумрудная рамка */
-    box-shadow: 0 0 50px rgba(0, 255, 100, 0.2), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-
-.regulus-card img {
-    border: 3px solid #0a2e1c;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
-
-.regulus-card img:hover {
-    transform: scale(1.05) rotate(-2deg);
-}
-
-/* Текст для Регулуса */
-.regulus-card .char-info {
-    color: #d0e0d0; /* Светло-зеленоватый оттенок */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
-}
-
-.regulus-card .char-info h2 {
-    color: #00ff7f; /* Яркий изумрудный цвет */
-    border-bottom: 3px dashed #0a2e1c;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px rgba(0, 255, 127, 0.6); /* Свечение */
-}
-
-/* Полупрозрачная темная подложка под текст */
-.regulus-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.75); 
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 255, 127, 0.3); /* Легкая изумрудная рамка */
-    backdrop-filter: blur(3px); 
-}
-
-.regulus-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #0a2e1c;
-    color: #00ff7f;
-    border: 2px solid #00ff7f;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-.regulus-card .close-btn:hover {
-    background-color: #05180e;
-    box-shadow: 0 0 15px #00ff7f;
-}
-/* --- ОБЩИЙ СТИЛЬ ДЛЯ ПОДЛОЖКИ (для всех трех) --- */
-.luna-card .char-info p,
-.flitwick-card .char-info p,
-.cho-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.75); /* Полупрозрачная темная подложка */
-    padding: 20px;
-    border-radius: 10px;
-    backdrop-filter: blur(3px);
-    color: #e0e0e0; /* Светлый текст */
-}
-
-.luna-card .close-btn,
-.flitwick-card .close-btn,
-.cho-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    padding: 10px 20px;
-    font-size: 16px;
-}
-
-/* --- 1. КАРТОЧКА ПОЛУМНЫ (ФЕСТРАЛЫ) --- */
-.luna-card {
-    background-image: url('images/luna-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #1a3a5c;
-    box-shadow: 0 0 50px rgba(0, 150, 255, 0.4), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-.luna-card img {
-    border: 3px solid #1a3a5c;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
+.luna-card { background-image: url('images/luna-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #1a3a5c; box-shadow: 0 0 50px rgba(0, 150, 255, 0.4), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.luna-card img { border: 3px solid #1a3a5c; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
 .luna-card img:hover { transform: scale(1.05) rotate(2deg); }
-.luna-card .char-info h2 {
-    color: #00008b; 
-    border-bottom: 3px dashed #1a3a5c;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px rgba(135, 206, 235, 0.6); 
-}
+.luna-card .char-info h2 { color: #00008b; border-bottom: 3px dashed #1a3a5c; font-size: 34px; font-weight: 900; text-transform: uppercase; margin-bottom: 15px; text-shadow: 0 0 15px rgba(135, 206, 235, 0.6); }
 .luna-card .char-info p { border: 1px solid rgba(135, 206, 235, 0.3); }
-.luna-card .close-btn {
-    background-color: #1a3a5c;
-    color: #87ceeb;
-    border: 2px solid #87ceeb;
-}
+.luna-card .close-btn { background-color: #1a3a5c; color: #87ceeb; border: 2px solid #87ceeb; }
 .luna-card .close-btn:hover { background-color: #0d1f33; box-shadow: 0 0 15px #87ceeb; }
 
-/* --- 2. КАРТОЧКА ФЛИТВИКА (ПЕРО И ЧЕРНИЛА) --- */
-.flitwick-card {
-    background-image: url('images/flitwick-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #5c3a21; /* Коричневая рамка */
-    box-shadow: 0 0 50px rgba(255, 200, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-.flitwick-card img {
-    border: 3px solid #5c3a21;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
+.flitwick-card { background-image: url('images/flitwick-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #5c3a21; box-shadow: 0 0 50px rgba(255, 200, 0, 0.3), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.flitwick-card img { border: 3px solid #5c3a21; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
 .flitwick-card img:hover { transform: scale(1.05) rotate(-2deg); }
-.flitwick-card .char-info h2 {
-    color: #ffd700; /* Золотой цвет */
-    border-bottom: 3px dashed #5c3a21;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); 
-}
+.flitwick-card .char-info h2 { color: #ffd700; border-bottom: 3px dashed #5c3a21; font-size: 34px; font-weight: 900; text-transform: uppercase; margin-bottom: 15px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); }
 .flitwick-card .char-info p { border: 1px solid rgba(255, 215, 0, 0.3); }
-.flitwick-card .close-btn {
-    background-color: #5c3a21;
-    color: #ffd700;
-    border: 2px solid #ffd700;
-}
+.flitwick-card .close-btn { background-color: #5c3a21; color: #ffd700; border: 2px solid #ffd700; }
 .flitwick-card .close-btn:hover { background-color: #2b1a10; box-shadow: 0 0 15px #ffd700; }
 
-/* --- 3. КАРТОЧКА ЧЖОУ (КОНДИТЕРСКАЯ) --- */
-.cho-card {
-    background-image: url('images/cho-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #8b4513; /* Темно-розово-коричневая рамка */
-    box-shadow: 0 0 50px rgba(255, 105, 180, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-.cho-card img {
-    border: 3px solid #8b4513;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
+.cho-card { background-image: url('images/cho-bg.jpg'); background-size: cover; background-position: center; border: 4px solid #8b4513; box-shadow: 0 0 50px rgba(255, 105, 180, 0.3), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
+.cho-card img { border: 3px solid #8b4513; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
 .cho-card img:hover { transform: scale(1.05) rotate(2deg); }
-.cho-card .char-info h2 {
-    color: #ffb6c1; /* Светло-розовый */
-    border-bottom: 3px dashed #8b4513;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px rgba(255, 182, 193, 0.6); 
-}
+.cho-card .char-info h2 { color: #ffb6c1; border-bottom: 3px dashed #8b4513; font-size: 34px; font-weight: 900; text-transform: uppercase; margin-bottom: 15px; text-shadow: 0 0 15px rgba(255, 182, 193, 0.6); }
 .cho-card .char-info p { border: 1px solid rgba(255, 182, 193, 0.3); }
-.cho-card .close-btn {
-    background-color: #8b4513;
-    color: #ffb6c1;
-    border: 2px solid #ffb6c1;
-}
+.cho-card .close-btn { background-color: #8b4513; color: #ffb6c1; border: 2px solid #ffb6c1; }
 .cho-card .close-btn:hover { background-color: #4a250a; box-shadow: 0 0 15px #ffb6c1; }
-/* --- ЭКРАН С КАРТОЙ ЗАМКА --- */
-.castle-map-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    
-    /* ПУТЬ К ВАШЕМУ ФОНУ С ЗИМНИМ ЛЕСОМ */
-    background-image: url('images/winter-forest.jpg'); 
-    background-size: cover; 
-    background-position: center;
-    background-repeat: no-repeat;
-    
-    z-index: 300; 
-    display: none; 
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
 
-    /* ДОБАВЛЯЕМ ВОТ СЮДА: */
-    padding-bottom: 80px; 
-}
-
-.castle-map-screen.active {
-    display: flex; 
-}
-.map-image {
-    max-width: 85vw; /* Карта занимает 85% ширины экрана */
-    max-height: 85vh; /* И 85% высоты */
-    object-fit: contain; 
-    border: 4px solid #8b5a2b; /* Коричневая рамка */
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); /* Тень, чтобы карта выделялась на фоне */
-}
-/* --- ЭКРАН С КАРТОЙ ХОГСМИДА --- */
-.hogsmeade-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #ffffff; /* Белый фон, чтобы сливалось с фоном дракона */
-    z-index: 300; /* Поверх всего */
-    display: none; 
-    justify-content: center;
-    align-items: center;
-    overflow: hidden; /* Чтобы дракон не вылетал за пределы экрана */
-}
-
-.hogsmeade-screen.active {
-    display: flex;
-}
-
-/* Сама карта на фоне */
-.hogsmeade-map-bg {
-    max-width: 90vw;  /* 90% ширины экрана */
-    max-height: 90vh; /* 90% высоты экрана */
-    object-fit: contain; /* Карта вписывается целиком */
-    border: 5px solid #8b5a2b; /* Рамка как у старинной карты */
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
-}
-
-/* --- ДРАКОН --- */
-.flying-dragon {
-    position: absolute;
-    top: 10%; /* Дракон летит в верхней части экрана */
-    width: 400px; /* Размер дракона (можете подстроить) */
-    height: auto;
-    z-index: 5; /* Поверх карты */
-    
-    /* МАГИЯ: Белый цвет гифки станет прозрачным на белом фоне */
-    mix-blend-mode: multiply; 
-    
-    /* Анимация полета: вылетает слева, улетает вправо */
-    animation: flyAcross 12s linear infinite; 
-}
-
-/* Анимация полета */
-@keyframes flyAcross {
-    0% {
-        left: -500px; /* Начинаем далеко за левым краем экрана */
-    }
-    100% {
-        left: 100vw; /* Улетаем за правый край экрана */
-    }
-}
-/* --- ЭКРАН С КАРТОЙ ХОГСМИДА --- */
-.hogsmeade-screen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    
-    /* НОВЫЙ ФОН: Зимний Хогвартс */
-    background-image: url('images/winter-hogwarts.jpg');
-    background-size: cover; /* Картинка заполняет весь экран */
-    background-position: center;
-    background-repeat: no-repeat;
-    
-    z-index: 300;
-    display: none; 
-    justify-content: center;
-    align-items: center;
-    overflow: hidden; 
-}
-
-.hogsmeade-screen.active {
-    display: flex;
-}
-/* --- ЭФФЕКТ ПАДАЮЩЕГО СНЕГА --- */
-.snow-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none; /* Чтобы снег не мешал кликать по карте */
-    z-index: 2; /* Снег поверх фона, но под картой и драконом */
-    overflow: hidden;
-}
-
-.snowflake {
-    position: absolute;
-    top: -10px; /* Начинаем чуть выше экрана */
-    background-color: #ffffff; /* Белый цвет */
-    border-radius: 50%; /* Круглая форма */
-    opacity: 0.8;
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); /* Легкое свечение */
-    animation: fall linear infinite; /* Анимация падения */
-}
-
-/* Анимация падения снега */
-@keyframes fall {
-    0% {
-        transform: translateY(0) translateX(0);
-    }
-    100% {
-        transform: translateY(105vh) translateX(20px); /* Падает вниз и чуть вбок */
-    }
-}
-/* --- КАРТОЧКИ ПУФФЕНДУЯ (ОБЩИЙ СТИЛЬ) --- */
-.cedric-card, .sprout-card, .newt-card {
-    background-size: cover;
-    background-position: center;
-    border: 4px solid #d4af37; /* Золотая рамка Пуффендуя */
-    box-shadow: 0 0 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.9);
-    position: relative;
-    overflow: hidden;
-    animation: magicFloat 3s ease-in-out infinite alternate;
-}
-
+/* --- КАРТОЧКИ ПУФФЕНДУЯ --- */
+.cedric-card, .sprout-card, .newt-card { background-size: cover; background-position: center; border: 4px solid #d4af37; box-shadow: 0 0 50px rgba(212, 175, 55, 0.4), inset 0 0 30px rgba(0,0,0,0.9); position: relative; overflow: hidden; animation: magicFloat 3s ease-in-out infinite alternate; }
 .cedric-card { background-image: url('images/cedric-bg.jpg'); }
 .sprout-card { background-image: url('images/sprout-bg.jpg'); }
 .newt-card { background-image: url('images/newt-bg.jpg'); }
+.cedric-card img, .sprout-card img, .newt-card img { border: 3px solid #d4af37; box-shadow: 0 5px 20px rgba(0,0,0,0.9); transition: transform 0.3s ease; }
+.cedric-card img:hover, .sprout-card img:hover, .newt-card img:hover { transform: scale(1.05) rotate(2deg); }
+.cedric-card .char-info, .sprout-card .char-info, .newt-card .char-info { color: #f5f5dc; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); }
+.cedric-card .char-info h2, .sprout-card .char-info h2, .newt-card .char-info h2 { color: #5c3a21; border-bottom: 3px dashed #d4af37; font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5); }
+.cedric-card .char-info p, .sprout-card .char-info p, .newt-card .char-info p { font-size: 16px; line-height: 1.7; font-weight: 700; background: rgba(0, 0, 0, 0.75); padding: 20px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.3); backdrop-filter: blur(3px); }
+.cedric-card .close-btn, .sprout-card .close-btn, .newt-card .close-btn { position: absolute; bottom: 20px; right: 20px; background-color: #d4af37; color: #000; border: 2px solid #000; padding: 10px 20px; font-size: 16px; }
+.cedric-card .close-btn:hover, .sprout-card .close-btn:hover, .newt-card .close-btn:hover { background-color: #ffd700; box-shadow: 0 0 15px #ffd700; }
 
-.cedric-card img, .sprout-card img, .newt-card img {
-    border: 3px solid #d4af37;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.9);
-    transition: transform 0.3s ease;
-}
+/* --- МАГИЧЕСКИЕ ИСКРЫ --- */
+.spark { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: sparkFade 0.8s ease-out forwards; }
+@keyframes sparkFade { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
 
-.cedric-card img:hover, .sprout-card img:hover, .newt-card img:hover {
-    transform: scale(1.05) rotate(2deg);
-}
+/* --- МАГИЧЕСКИЕ ОГОНЬКИ --- */
+#magic-dust { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; overflow: hidden; }
+.dust-particle { position: absolute; background-color: #d4af37; border-radius: 50%; box-shadow: 0 0 8px #d4af37, 0 0 15px #eeba30; opacity: 0.6; animation: floatUp linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(105vh) scale(0.5); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh) scale(1.2); opacity: 0; } }
 
-/* Текст */
-.cedric-card .char-info, .sprout-card .char-info, .newt-card .char-info {
-    color: #f5f5dc; 
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9); 
-}
+/* --- КНОПКА МУЗЫКИ --- */
+.music-btn { position: fixed; top: 20px; right: 20px; z-index: 100; padding: 12px 26px; background: linear-gradient(180deg, rgba(24, 18, 22, 0.92) 0%, rgba(9, 8, 12, 0.96) 100%); color: #d4af37; border: 1px solid #8b6914; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), inset 0 0 14px rgba(0, 0, 0, 0.85), 0 6px 18px rgba(0, 0, 0, 0.75); clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%); font-family: 'Cormorant Garamond', 'Cinzel', 'Georgia', serif; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95); cursor: pointer; transition: transform 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease; }
+.music-btn:hover { color: #f6e27a; transform: translateY(-2px); filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45)); box-shadow: inset 0 0 0 1px rgba(246, 226, 122, 0.6), inset 0 0 18px rgba(212, 175, 55, 0.14), 0 8px 22px rgba(0, 0, 0, 0.85); }
+.music-btn:active { transform: translateY(0) scale(0.98); }
 
-.cedric-card .char-info h2, .sprout-card .char-info h2, .newt-card .char-info h2 {
-    color: #ffd700; /* Золотой цвет имени */
-    border-bottom: 3px dashed #d4af37;
-    font-size: 34px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); 
-}
+/* --- МЕНЮ ИГР --- */
+.games-menu-btn { position: fixed; bottom: 20px; right: 20px; width: 120px; height: auto; cursor: pointer; z-index: 100; transition: transform 0.3s ease, filter 0.3s ease; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.6)); }
+.games-menu-btn:hover { transform: scale(1.1) rotate(5deg); filter: drop-shadow(0 0 20px #d4af37); }
+.games-menu-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/games-bg.jpg'); background-size: cover; background-position: center; z-index: 250; display: none; justify-content: center; align-items: center; flex-direction: column; backdrop-filter: blur(3px); }
+.games-menu-screen.active { display: flex; }
+.games-buttons-container { display: flex; flex-direction: column; gap: 30px; align-items: center; background: rgba(0, 0, 0, 0.5); padding: 50px; border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.5); max-height: 90vh; overflow-y: auto; position: relative; z-index: 5; }
+.game-menu-btn { width: 400px; max-width: 80vw; height: auto; cursor: pointer; transition: transform 0.3s ease, filter 0.3s ease; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+.game-menu-btn:hover { transform: scale(1.05) translateY(-5px); filter: drop-shadow(0 0 15px #ffdf00); }
+.menu-candles-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; overflow: hidden; }
+.menu-candle { position: absolute; width: 8px; height: 30px; background: linear-gradient(to bottom, #f5f5dc, #d2b48c); border-radius: 2px; box-shadow: 0 0 10px 3px rgba(255, 223, 0, 0.6); animation: floatMenuCandle 4s ease-in-out infinite alternate; }
+.menu-candle::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 8px; height: 12px; background-color: #ffdf00; border-radius: 50% 50% 20% 20%; box-shadow: 0 0 8px #ffdf00, 0 0 15px #ff8c00; animation: flickerMenuCandle 0.5s ease-in-out infinite alternate; }
+@keyframes floatMenuCandle { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-20px) rotate(3deg); } }
+@keyframes flickerMenuCandle { 0% { opacity: 0.8; transform: translateX(-50%) scale(1); } 100% { opacity: 1; transform: translateX(-50%) scale(1.1); } }
 
-/* Полупрозрачная темная подложка под текст */
-.cedric-card .char-info p, .sprout-card .char-info p, .newt-card .char-info p {
-    font-size: 16px;
-    line-height: 1.7;
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.75); 
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid rgba(212, 175, 55, 0.3); 
-    backdrop-filter: blur(3px); 
-}
+/* --- КВИДДИЧ --- */
+.quidditch-game { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/stadium.jpg'); background-size: cover; background-position: center; z-index: 500; display: none; }
+.quidditch-game.active { display: block; }
+.score-board { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 28px; color: #fff; background: rgba(0, 0, 0, 0.7); padding: 10px 30px; border-radius: 20px; border: 2px solid #d4af37; font-weight: bold; z-index: 201; text-shadow: 0 0 10px #000; }
+#snitch { position: absolute; width: 100px; height: auto; cursor: crosshair; transition: top 0.1s linear, left 0.1s linear; filter: drop-shadow(0 0 15px #ffdf00); z-index: 202; }
+.game-exit-btn { position: absolute; bottom: 20px; right: 20px; z-index: 203; }
+.victory-screen { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.9); border: 4px solid #d4af37; padding: 40px; border-radius: 20px; text-align: center; display: none; z-index: 210; box-shadow: 0 0 50px #d4af37; }
+.victory-screen.active { display: block; }
+.victory-img { max-width: 300px; border-radius: 10px; margin-bottom: 20px; border: 2px solid #fff; }
+.victory-screen h2 { color: #d4af37; font-size: 32px; margin-bottom: 20px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
 
-.cedric-card .close-btn, .sprout-card .close-btn, .newt-card .close-btn {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    background-color: #d4af37;
-    color: #000;
-    border: 2px solid #000;
-    padding: 10px 20px;
-    font-size: 16px;
-}
+/* --- КАРТА ЗАМКА --- */
+.castle-map-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/winter-forest.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 300; display: none; justify-content: center; align-items: center; overflow: hidden; padding-bottom: 80px; }
+.castle-map-screen.active { display: flex; }
+.map-image { position: relative; z-index: 5; max-width: 85vw; max-height: 85vh; object-fit: contain; border: 4px solid #8b5a2b; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); }
+.quidditch-spot { position: absolute; top: 72%; left: 57%; width: 20px; height: 20px; background-color: #ffdf00; border-radius: 50%; cursor: pointer; z-index: 999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: pulseSpot 1.5s infinite; }
+.potion-spot { position: absolute; top: 50%; left: 45%; width: 20px; height: 20px; background-color: #ffdf00; border-radius: 50%; border: none; cursor: pointer; z-index: 999; box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; animation: pulseSpot 1.5s infinite; }
+.quidditch-spot:hover, .potion-spot:hover { background-color: #fff; transform: scale(1.2); transition: transform 0.2s ease; }
+@keyframes pulseSpot { 0% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; } 50% { box-shadow: 0 0 25px #ffdf00, 0 0 50px #ffdf00; } 100% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; } }
+.wolf-gif { position: absolute; bottom: 20px; right: -500px; width: 500px; opacity: 1; pointer-events: none; z-index: 3; display: none; }
+.castle-map-screen .close-btn { position: absolute; z-index: 1000; }
+@keyframes runWolf { 0% { right: -300px; } 100% { right: 100vw; } }
+.wolf-running { display: block !important; animation: runWolf 8s linear forwards; }
 
-.cedric-card .close-btn:hover, .sprout-card .close-btn:hover, .newt-card .close-btn:hover {
-    background-color: #ffd700;
-    box-shadow: 0 0 15px #ffd700;
-}
-/* --- ГИФКИ НА ЭКРАНЕ КАРТЫ ЗАМКА (ВОЛК) --- */
+/* --- КАРТА ХОГСМИДА --- */
+.hogsmeade-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/winter-hogwarts.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 300; display: none; justify-content: center; align-items: center; overflow: hidden; }
+.hogsmeade-screen.active { display: flex; }
+.hogsmeade-map-bg { max-width: 90vw; max-height: 90vh; object-fit: contain; border: 5px solid #8b5a2b; box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); }
+.flying-dragon { position: absolute; top: 10%; width: 400px; height: auto; z-index: 5; mix-blend-mode: multiply; animation: flyAcross 12s linear infinite; }
+@keyframes flyAcross { 0% { left: -500px; } 100% { left: 100vw; } }
 
-/* Волк: бежит справа налево, ЗА картой, по самому низу */
-.wolf-gif {
-    position: absolute;
-    bottom: 20px; 
-    right: -500px; 
-    width: 500px; 
-    opacity: 1; 
-    pointer-events: none;
-    z-index: 3; 
-    display: none; 
-}
+/* --- СНЕГ --- */
+.snow-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: hidden; }
+.snowflake { position: absolute; top: -10px; background-color: #ffffff; border-radius: 50%; opacity: 0.8; box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translateY(0) translateX(0); } 100% { transform: translateY(105vh) translateX(20px); } }
 
-/* Кнопка поверх волка (закрыта скобка!) */
-.castle-map-screen .close-btn {
-    position: absolute;
-    z-index: 10; 
-} 
-
-/* Карта должна быть ПОВЕРХ волка */
-.map-image {
-    position: relative; 
-    z-index: 5; 
-    
-    /* Стили для карты, которые были у вас раньше */
-    max-width: 85vw; 
-    max-height: 85vh; 
-    object-fit: contain; 
-    border: 4px solid #8b5a2b; 
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9); 
-}
-
-/* Анимация бега волка (справа налево) */
-@keyframes runWolf {
-    0% {
-        right: -300px; 
-    }
-    100% {
-        right: 100vw; 
-    }
-}
-
-/* Класс, который запускает анимацию волка */
-.wolf-running {
-    display: block !important;
-    animation: runWolf 8s linear forwards; 
-}
-/* --- ЖЕЛТАЯ ТОЧКА ДЛЯ КВИДДИЧА НА КАРТЕ --- */
-.quidditch-spot {
-    position: absolute;
-    /* Примерные координаты, чтобы попасть на стадион (подстройте под свою карту) */
-    top: 72%; 
-    left: 57%; 
-    
-    width: 20px;
-    height: 20px;
-    background-color: #ffdf00; /* Ярко-желтый */
-    border-radius: 50%;
-    /* border: 3px solid #fff; */
-    cursor: pointer;
-    z-index: 999; /* Поверх карты */
-    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
-    
-    /* Анимация пульсации */
-    animation: pulseSpot 1.5s infinite;
-}
-
-.quidditch-spot:hover {
-    background-color: #fff;
-    transform: scale(1.2);
-    transition: transform 0.2s ease;
-}
-
-@keyframes pulseSpot {
-    0% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; }
-    50% { box-shadow: 0 0 25px #ffdf00, 0 0 50px #ffdf00; }
-    100% { box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; }
-}
-
-/* --- ЖЕЛТАЯ ТОЧКА ДЛЯ ЗЕЛЬЕВАРЕНИЯ НА КАРТЕ --- */
-.potion-spot {
-    position: absolute;
-    /* Примерные координаты для района Подземелий Слизерина. 
-       Вам нужно будет чуть пододвинуть её, чтобы попасть ровно в нужное место */
-    top: 50%; 
-    left: 45%; 
-    
-    width: 20px;
-    height: 20px;
-    background-color: #ffdf00; /* Желтый цвет */
-    border-radius: 50%;
-    border: none; /* Убрали белую обводку */
-    cursor: pointer;
-    z-index: 20; /* Поверх карты */
-    box-shadow: 0 0 10px #ffdf00, 0 0 20px #ffdf00; /* Свечение */
-    
-    /* Та же анимация пульсации, что и у Квиддича */
-    animation: pulseSpot 1.5s infinite;
-}
-
-.potion-spot:hover {
-    background-color: #fff;
-    transform: scale(1.2);
-    transition: transform 0.2s ease;
+/* --- АДАПТИВ --- */
+@media (max-width: 768px) {
+    .house-btn { width: 130px; height: 130px; }
+    .gallery-images img { width: 200px; height: 280px; }
+    .site-title { max-height: 80px; }
+    .character-card { flex-direction: column; align-items: center; text-align: center; padding: 20px; overflow-y: auto; max-height: 90vh; }
+    .character-card img { width: 150px; height: 200px; }
+    .harry-card .close-btn { position: static; margin-top: 15px; width: 100%; }
+    .music-btn { top: 14px; right: 14px; padding: 10px 18px; font-size: 13px; letter-spacing: 1px; }
+    .games-menu-btn { width: 80px; }
+    .game-menu-btn { width: 300px; }
+    .games-buttons-container { padding: 20px; gap: 15px; }
 }
