@@ -580,18 +580,49 @@ function castIncendio() {
     const step = potionRecipe[potionsGameState.currentStep];
     if (step && step.type === 'heat') {
         const container = document.getElementById('incendio-sparks');
-        if(container) {
-            for(let i=0; i<40; i++){
+        const btn = document.getElementById('incendio-btn'); // Берем координаты КНОПКИ
+        
+        if(container && btn) {
+            container.innerHTML = ''; // Очищаем старые искры
+            
+            // Вычисляем центр кнопки Инсендио
+            const btnRect = btn.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const centerX = (btnRect.left - containerRect.left) + btnRect.width / 2;
+            const centerY = (btnRect.top - containerRect.top) + btnRect.height / 2;
+
+            for(let i=0; i<50; i++){
                 const spark = document.createElement('div');
-                spark.style.position = 'absolute'; spark.style.width = Math.random()*8+4 + 'px'; spark.style.height = spark.style.width;
+                spark.className = 'incendio-spark';
+                
+                const size = Math.random() * 8 + 4;
+                spark.style.width = size + 'px';
+                spark.style.height = size + 'px';
                 spark.style.background = ['#ff0000', '#ff8c00', '#ffdf00'][Math.floor(Math.random()*3)];
-                spark.style.borderRadius = '50%'; spark.style.left = '50%'; spark.style.bottom = '50px'; spark.style.boxShadow = '0 0 10px #ff4500';
-                spark.style.transition = 'all 0.8s ease-out'; container.appendChild(spark);
-                const tx = (Math.random()-0.5)*300; const ty = (Math.random())*-200 - 50;
-                requestAnimationFrame(() => { spark.style.transform = `translate(${tx}px, ${ty}px) scale(0)`; spark.style.opacity = '0'; });
-                setTimeout(()=>spark.remove(), 800);
+                spark.style.boxShadow = '0 0 10px #ff4500, 0 0 20px #ff0000';
+                
+                // Ставим искру прямо на кнопку
+                spark.style.left = centerX + 'px';
+                spark.style.top = centerY + 'px';
+
+                // Разлетаемся в случайные стороны (веером вверх)
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 50; // Чуть вверх
+
+                spark.style.setProperty('--tx', `${tx}px`);
+                spark.style.setProperty('--ty', `${ty}px`);
+
+                container.appendChild(spark);
             }
         }
+        
+        potionsGameState.currentStep++;
+        document.getElementById('incendio-btn').style.display = 'none';
+        updatePotionProgress();
+    }
+}
         potionsGameState.currentStep++;
         document.getElementById('incendio-btn').style.display = 'none';
         updatePotionProgress();
@@ -663,39 +694,90 @@ window.addEventListener('DOMContentLoaded', () => {
         modal.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); });
     });
 
-        const cauldronElement = document.getElementById('cauldron');
+    const cauldronElement = document.getElementById('cauldron');
     if (cauldronElement) {
         cauldronElement.addEventListener('click', function() {
+            // Проверка на завершение игры
             if (potionsGameState.currentStep >= potionRecipe.length) {
-                const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
+                const vict = document.getElementById('potion-victory'); 
+                if(vict) vict.style.display = 'block';
                 return;
             }
             const step = potionRecipe[potionsGameState.currentStep];
 
+            // Логика нагрева
             if (step.type === 'heat') {
                 if (potionsGameState.currentStep === 2) {
-                    if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { showPotionWarning("Сначала включите плиту, Поттер!"); } 
-                    else { potionsGameState.currentStep++; updatePotionProgress(); }
-                } else { showPotionWarning("Используйте заклинание Инсендио!"); }
+                    if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { 
+                        showPotionWarning("Сначала включите плиту, Поттер!"); 
+                    } else { 
+                        potionsGameState.currentStep++; 
+                        updatePotionProgress(); 
+                    }
+                } else { 
+                    showPotionWarning("Используйте заклинание Инсендио!"); 
+                }
                 return;
             }
 
+            // Логика добавления ингредиентов
             if (step.type === 'add') {
-                if (!potionsGameState.selectedIngredient) { showPotionWarning("Выберите ингредиент!"); return; }
+                if (!potionsGameState.selectedIngredient) { 
+                    showPotionWarning("Выберите ингредиент!"); 
+                    return; 
+                }
                 
-                // Убрали проверку на огонь! Теперь можно кидать в холодный.
-                
+                // Проверка на правильный ингредиент
                 if (potionsGameState.selectedIngredient !== step.item) {
                     showPotionWarning("Не тот ингредиент!");
                     potionsGameState.mistakes++;
-                    if (potionsGameState.mistakes >= 2) { const fail = document.getElementById('potion-fail'); if(fail) fail.style.display = 'block'; stopSteamParticles(); }
+                    if (potionsGameState.mistakes >= 2) { 
+                        const fail = document.getElementById('potion-fail'); 
+                        if(fail) fail.style.display = 'block'; 
+                        stopSteamParticles(); 
+                    }
                     return;
                 }
+
+                // === НАЧАЛО АНИМАЦИИ ПОЛЕТА ИНГРЕДИЕНТА ===
+                const selectedEl = document.querySelector('.ingredient-item.selected img');
+                const cauldronEl = document.getElementById('cauldron');
+
+                if (selectedEl && cauldronEl) {
+                    const startRect = selectedEl.getBoundingClientRect();
+                    const endRect = cauldronEl.getBoundingClientRect();
+
+                    // Создаем летящую копию
+                    const clone = selectedEl.cloneNode();
+                    clone.classList.add('flying-ingredient');
+                    clone.style.left = startRect.left + 'px';
+                    clone.style.top = startRect.top + 'px';
+                    clone.style.width = startRect.width + 'px';
+                    clone.style.height = startRect.height + 'px';
+                    document.body.appendChild(clone);
+
+                    // Прячем оригинал на полке
+                    selectedEl.parentElement.style.visibility = 'hidden';
+                    selectedEl.parentElement.classList.remove('selected');
+
+                    // Анимируем полет к котлу
+                    requestAnimationFrame(() => {
+                        clone.style.left = (endRect.left + endRect.width / 2 - startRect.width / 4) + 'px';
+                        clone.style.top = (endRect.top + endRect.height / 2 - startRect.height / 4) + 'px';
+                        clone.style.width = (startRect.width / 2) + 'px'; 
+                        clone.style.height = (startRect.height / 2) + 'px';
+                        clone.style.opacity = '0'; 
+                    });
+
+                    // Удаляем копию после завершения анимации
+                    setTimeout(() => clone.remove(), 600);
+                }
+                // === КОНЕЦ АНИМАЦИИ ПОЛЕТА ===
+
                 potionsGameState.selectedIngredient = null;
-                document.querySelectorAll('.ingredient-item').forEach(el => el.classList.remove('selected'));
                 potionsGameState.currentStep++;
                 updatePotionProgress();
             }
-        }); // Закрывает cauldronElement.addEventListener
-    } // Закрывает if (cauldronElement)
-}); // <--- ВОТ ЭТА СТРОЧКА БЫЛА ПОТЕРЯНА! Она закрывает window.addEventListener
+        }); 
+    } 
+}); // <--- ЗДЕСЬ СТОЯТ ТРИ ЗАКРЫВАЮЩИЕ СКОБКИ, КАК И ДОЛЖНО БЫТЬ
