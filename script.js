@@ -152,9 +152,84 @@ let snitchClicks = 0;
 let snitchTimer = null;
 let isGameRunning = false;
 
+// НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ 3D СНИТЧА
+let snitchRenderer, snitchScene, snitchCamera, snitchBody, leftWingPivot, rightWingPivot;
+let snitchAnimationId = null;
+let isSnitch3DActive = false;
+const snitchClock = new THREE.Clock();
+
 async function playQuidditchStartSound() { const ctx = await ensureAudioContext(); if (!ctx) return; playTone(392.00, 0.16, 'triangle', 0.25, 0); playTone(523.25, 0.16, 'triangle', 0.25, 0.09); playTone(659.25, 0.26, 'triangle', 0.28, 0.18); }
 async function playSnitchCatchSound(comboCount) { const ctx = await ensureAudioContext(); if (!ctx) return; const baseFreq = 587.33 * Math.pow(1.06, Math.max(0, comboCount - 1)); playTone(baseFreq, 0.14, 'sine', 0.32, 0); playTone(baseFreq * 1.5, 0.18, 'triangle', 0.24, 0.05); }
 async function playQuidditchWinSound() { const ctx = await ensureAudioContext(); if (!ctx) return; playTone(523.25, 0.18, 'triangle', 0.28, 0); playTone(659.25, 0.18, 'triangle', 0.28, 0.14); playTone(783.99, 0.22, 'triangle', 0.3, 0.28); playTone(1046.50, 0.55, 'triangle', 0.34, 0.45); }
+
+function init3DSnitch() {
+    const container = document.getElementById('snitch');
+    if (!container) return;
+    container.innerHTML = ''; // Очищаем старый холст
+
+    snitchScene = new THREE.Scene();
+    snitchCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000); 
+    snitchCamera.position.z = 7; 
+
+    snitchRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    snitchRenderer.setSize(200, 200); 
+    container.appendChild(snitchRenderer.domElement);
+
+    snitchScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const pLight = new THREE.PointLight(0xffd700, 2, 15);
+    pLight.position.set(3, 4, 5);
+    snitchScene.add(pLight);
+
+    const snitchGroup = new THREE.Group();
+
+    // Шарик
+    const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffea00, metalness: 0.9, roughness: 0.1 });
+    snitchBody = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 32), goldMaterial);
+    snitchGroup.add(snitchBody);
+
+    // Крылья
+    const textureLoader = new THREE.TextureLoader();
+    const wingTexture = textureLoader.load('images/wings.png'); 
+    const wingMaterial = new THREE.MeshStandardMaterial({
+        map: wingTexture, color: 0xffd700, transparent: true, alphaTest: 0.1,
+        side: THREE.DoubleSide, metalness: 0.8, roughness: 0.2, emissive: 0xffaa00, emissiveIntensity: 0.5
+    });
+
+    leftWingPivot = new THREE.Group();
+    leftWingPivot.position.set(-0.6, 0, 0);
+    const leftWingGeo = new THREE.PlaneGeometry(3.8, 1.8);
+    const leftUvs = leftWingGeo.attributes.uv;
+    for (let i = 0; i < leftUvs.count; i++) leftUvs.setX(i, leftUvs.getX(i) * 0.5);
+    const leftWing = new THREE.Mesh(leftWingGeo, wingMaterial);
+    leftWing.position.x = -1.9;
+    leftWingPivot.add(leftWing);
+    snitchGroup.add(leftWingPivot);
+
+    rightWingPivot = new THREE.Group();
+    rightWingPivot.position.set(0.6, 0, 0);
+    const rightWingGeo = new THREE.PlaneGeometry(3.8, 1.8);
+    const rightUvs = rightWingGeo.attributes.uv;
+    for (let i = 0; i < rightUvs.count; i++) rightUvs.setX(i, rightUvs.getX(i) * 0.5 + 0.5);
+    const rightWing = new THREE.Mesh(rightWingGeo, wingMaterial);
+    rightWing.position.x = 1.9;
+    rightWingPivot.add(rightWing);
+    snitchGroup.add(rightWingPivot);
+
+    snitchScene.add(snitchGroup);
+}
+
+function animate3DSnitch() {
+    if (!isSnitch3DActive) return;
+    snitchAnimationId = requestAnimationFrame(animate3DSnitch);
+
+    const time = snitchClock.getElapsedTime();
+    snitchBody.rotation.y += 0.03;
+    snitchBody.rotation.x += 0.02;
+    leftWingPivot.rotation.y = Math.sin(time * 25) * 0.8;
+    rightWingPivot.rotation.y = -Math.sin(time * 25) * 0.8;
+
+    snitchRenderer.render(snitchScene, snitchCamera);
+}
 
 async function startQuidditchGame() {
     const gameScreen = document.getElementById('quidditch-game');
@@ -168,6 +243,11 @@ async function startQuidditchGame() {
     if (snitchEl) snitchEl.style.display = 'block';
 
     snitchClicks = 0; isGameRunning = true;
+    // ДОБАВИТЬ ВОТ ЭТИ СТРОЧКИ:
+    init3DSnitch();
+    isSnitch3DActive = true;
+    snitchClock.start();
+    animate3DSnitch();
     await playQuidditchStartSound();
     moveSnitch();
     clearInterval(snitchTimer);
@@ -177,8 +257,13 @@ async function startQuidditchGame() {
 function moveSnitch() {
     if (!isGameRunning) return;
     const snitch = document.getElementById('snitch'); if (!snitch) return;
-    const maxX = Math.max(0, window.innerWidth - 150); const maxY = Math.max(0, window.innerHeight - 150);
-    snitch.style.left = (Math.random() * maxX) + 'px'; snitch.style.top = (Math.random() * maxY) + 'px';
+    
+    // БЫЛО: window.innerWidth - 150. СТАЛО: window.innerWidth - 200 (под размер контейнера)
+    const maxX = Math.max(0, window.innerWidth - 200); 
+    const maxY = Math.max(0, window.innerHeight - 200);
+    
+    snitch.style.left = (Math.random() * maxX) + 'px';
+    snitch.style.top = (Math.random() * maxY) + 'px';
     snitch.style.transform = `rotate(${(Math.random() - 0.5) * 45}deg)`;
 }
 
@@ -192,14 +277,14 @@ async function catchSnitch() {
 }
 
 function winGame() {
-    isGameRunning = false; clearInterval(snitchTimer); snitchTimer = null;
+    isGameRunning = false; isSnitch3DActive = false; if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); clearInterval(snitchTimer); snitchTimer = null;
     const snitchEl = document.getElementById('snitch'); const victoryScreen = document.getElementById('victory-screen');
     if (snitchEl) snitchEl.style.display = 'none';
     if (victoryScreen) victoryScreen.classList.add('active');
 }
 
 function exitQuidditchGame() {
-    isGameRunning = false; clearInterval(snitchTimer); snitchTimer = null;
+    isGameRunning = false; isSnitch3DActive = false; if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); clearInterval(snitchTimer); snitchTimer = null;
     const gameScreen = document.getElementById('quidditch-game'); const victoryScreen = document.getElementById('victory-screen'); const snitchEl = document.getElementById('snitch');
     if (gameScreen) gameScreen.classList.remove('active');
     if (victoryScreen) victoryScreen.classList.remove('active');
