@@ -147,12 +147,11 @@ function bindMusicButton() {
     }
 }
 
-// --- КВИДДИЧ ---
+// --- КВИДДИЧ (3D СНИТЧ) ---
 let snitchClicks = 0;
 let snitchTimer = null;
 let isGameRunning = false;
 
-// НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ 3D СНИТЧА
 let snitchRenderer, snitchScene, snitchCamera, snitchBody, leftWingPivot, rightWingPivot;
 let snitchAnimationId = null;
 let isSnitch3DActive = false;
@@ -165,14 +164,14 @@ async function playQuidditchWinSound() { const ctx = await ensureAudioContext();
 function init3DSnitch() {
     const container = document.getElementById('snitch');
     if (!container) return;
-    container.innerHTML = ''; // Очищаем старый холст
+    container.innerHTML = ''; 
 
     snitchScene = new THREE.Scene();
     snitchCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000); 
     snitchCamera.position.z = 7; 
 
     snitchRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    snitchRenderer.setSize(400, 400); // БЫЛО 200, 200
+    snitchRenderer.setSize(400, 400); 
     container.appendChild(snitchRenderer.domElement);
 
     snitchScene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -182,19 +181,10 @@ function init3DSnitch() {
 
     const snitchGroup = new THREE.Group();
 
-    // Шарик
-    const goldMaterial = new THREE.MeshStandardMaterial({ 
-        color: 0xffd700,       // Тот же золотой цвет, что и у крыльев
-        metalness: 0.9, 
-        roughness: 0.1,
-        emissive: 0xffaa00,    // Добавили свечение, как у крыльев
-        emissiveIntensity: 0.5 // Яркость свечения
-    });
-
+    const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffea00, metalness: 0.9, roughness: 0.1 });
     snitchBody = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 32), goldMaterial);
     snitchGroup.add(snitchBody);
 
-    // Крылья
     const textureLoader = new THREE.TextureLoader();
     const wingTexture = textureLoader.load('images/wings.png'); 
     const wingMaterial = new THREE.MeshStandardMaterial({
@@ -250,11 +240,12 @@ async function startQuidditchGame() {
     if (snitchEl) snitchEl.style.display = 'block';
 
     snitchClicks = 0; isGameRunning = true;
-    // ДОБАВИТЬ ВОТ ЭТИ СТРОЧКИ:
+    
     init3DSnitch();
     isSnitch3DActive = true;
     snitchClock.start();
     animate3DSnitch();
+
     await playQuidditchStartSound();
     moveSnitch();
     clearInterval(snitchTimer);
@@ -265,7 +256,6 @@ function moveSnitch() {
     if (!isGameRunning) return;
     const snitch = document.getElementById('snitch'); if (!snitch) return;
     
-    // БЫЛО 200, СТАЛО 400
     const maxX = Math.max(0, window.innerWidth - 400); 
     const maxY = Math.max(0, window.innerHeight - 400);
     
@@ -284,14 +274,24 @@ async function catchSnitch() {
 }
 
 function winGame() {
-    isGameRunning = false; isSnitch3DActive = false; if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); clearInterval(snitchTimer); snitchTimer = null;
+    isGameRunning = false; 
+    isSnitch3DActive = false; 
+    if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); 
+    clearInterval(snitchTimer); 
+    snitchTimer = null;
+    
     const snitchEl = document.getElementById('snitch'); const victoryScreen = document.getElementById('victory-screen');
     if (snitchEl) snitchEl.style.display = 'none';
     if (victoryScreen) victoryScreen.classList.add('active');
 }
 
 function exitQuidditchGame() {
-    isGameRunning = false; isSnitch3DActive = false; if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); clearInterval(snitchTimer); snitchTimer = null;
+    isGameRunning = false; 
+    isSnitch3DActive = false; 
+    if (snitchAnimationId) cancelAnimationFrame(snitchAnimationId); 
+    clearInterval(snitchTimer); 
+    snitchTimer = null;
+    
     const gameScreen = document.getElementById('quidditch-game'); const victoryScreen = document.getElementById('victory-screen'); const snitchEl = document.getElementById('snitch');
     if (gameScreen) gameScreen.classList.remove('active');
     if (victoryScreen) victoryScreen.classList.remove('active');
@@ -377,7 +377,7 @@ function createHogsmeadeSnow() {
     }
 }
 
-// --- МАГИЧЕСКИЕ ИСКРЫ ---
+// --- МАГИЧЕСКИЕ ИСКРЫ (ДЛЯ КАРТОЧЕК) ---
 function createSparks(x, y) {
     const colors = ['#ffdf00', '#ff0000', '#00ff00', '#0000ff', '#ff00ff'];
     for (let i = 0; i < 30; i++) {
@@ -434,25 +434,26 @@ function startPotionGame() {
     const warn = document.getElementById('warning-text'); if(warn) warn.style.display = 'none';
     const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'none';
     const fail = document.getElementById('potion-fail'); if(fail) fail.style.display = 'none';
-    const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
-    const stove = document.getElementById('stove'); if(stove) stove.style.pointerEvents = 'auto';
+    const stove = document.getElementById('stove'); if(stove) { stove.style.pointerEvents = 'auto'; stove.classList.remove('glow-gold'); }
     clearInterval(potionsGameState.steamInterval);
     const steam = document.getElementById('steam-container'); if(steam) steam.innerHTML = '';
+    
+    // Сбрасываем видимость ингредиентов (если играли раньше)
+    document.querySelectorAll('.ingredient-item').forEach(el => el.style.visibility = 'visible');
 
     renderPotionBook();
     renderIngredientsCabinet();
+    updatePotionProgress(); 
     
-    // Запускаем огоньки в подземелье
     createPotionDust(); 
 }
 
-// НОВАЯ ФУНКЦИЯ ДЛЯ СОЗДАНИЯ ОГОНЬКОВ
 function createPotionDust() {
     const dustContainer = document.getElementById('potion-dust');
     if (!dustContainer) return;
 
-    dustContainer.innerHTML = ''; // Очищаем старые
-    const colors = ['#87ceeb', '#8a2be2', '#00bfff', '#9400d3', '#4169e1']; // Голубые и фиолетовые оттенки
+    dustContainer.innerHTML = ''; 
+    const colors = ['#87ceeb', '#8a2be2', '#00bfff', '#9400d3', '#4169e1']; 
 
     for (let i = 0; i < 45; i++) {
         const particle = document.createElement('div');
@@ -465,10 +466,9 @@ function createPotionDust() {
         particle.style.animationDelay = Math.random() * 10 + 's';
         particle.style.animationDuration = (Math.random() * 12 + 8) + 's';
 
-        // Выбираем случайный цвет
         const color = colors[Math.floor(Math.random() * colors.length)];
         particle.style.backgroundColor = color;
-        particle.style.boxShadow = `0 0 8px ${color}, 0 0 15px ${color}`; // Свечение
+        particle.style.boxShadow = `0 0 8px ${color}, 0 0 15px ${color}`; 
 
         dustContainer.appendChild(particle);
     }
@@ -531,7 +531,7 @@ function renderIngredientsCabinet() {
 function toggleStove() {
     if (potionsGameState.currentStep >= potionRecipe.length) return;
     
-    if (potionsGameState.currentStep === 2) { // Только на 3-м шаге
+    if (potionsGameState.currentStep === 2) { 
         potionsGameState.isStoveOn = !potionsGameState.isStoveOn;
         const fire = document.getElementById('fire-gif');
         const stove = document.getElementById('stove');
@@ -544,7 +544,7 @@ function toggleStove() {
                 if (potionsGameState.isStoveOn) { 
                     potionsGameState.isSteamReady = true; 
                     startSteamParticles(); 
-                    updatePotionProgress(); // Запускаем свечение котла после пара
+                    updatePotionProgress(); 
                 }
             }, 5000); 
         } else { 
@@ -580,12 +580,11 @@ function castIncendio() {
     const step = potionRecipe[potionsGameState.currentStep];
     if (step && step.type === 'heat') {
         const container = document.getElementById('incendio-sparks');
-        const btn = document.getElementById('incendio-btn'); // Берем координаты КНОПКИ
+        const btn = document.getElementById('incendio-btn'); 
         
         if(container && btn) {
-            container.innerHTML = ''; // Очищаем старые искры
+            container.innerHTML = ''; 
             
-            // Вычисляем центр кнопки Инсендио
             const btnRect = btn.getBoundingClientRect();
             const containerRect = container.getBoundingClientRect();
             const centerX = (btnRect.left - containerRect.left) + btnRect.width / 2;
@@ -601,15 +600,13 @@ function castIncendio() {
                 spark.style.background = ['#ff0000', '#ff8c00', '#ffdf00'][Math.floor(Math.random()*3)];
                 spark.style.boxShadow = '0 0 10px #ff4500, 0 0 20px #ff0000';
                 
-                // Ставим искру прямо на кнопку
                 spark.style.left = centerX + 'px';
                 spark.style.top = centerY + 'px';
 
-                // Разлетаемся в случайные стороны (веером вверх)
                 const angle = Math.random() * Math.PI * 2;
                 const distance = Math.random() * 150 + 50;
                 const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance - 50; // Чуть вверх
+                const ty = Math.sin(angle) * distance - 50; 
 
                 spark.style.setProperty('--tx', `${tx}px`);
                 spark.style.setProperty('--ty', `${ty}px`);
@@ -618,11 +615,6 @@ function castIncendio() {
             }
         }
         
-        potionsGameState.currentStep++;
-        document.getElementById('incendio-btn').style.display = 'none';
-        updatePotionProgress();
-    }
-}
         potionsGameState.currentStep++;
         document.getElementById('incendio-btn').style.display = 'none';
         updatePotionProgress();
@@ -641,7 +633,7 @@ function updatePotionProgress() {
     if(stirButtons) stirButtons.style.display = 'none';
 
     if (potionsGameState.currentStep >= potionRecipe.length) {
-        if(cauldron) cauldron.classList.add('glow-gold'); // Подсветка в конце
+        if(cauldron) cauldron.classList.add('glow-gold'); 
         return;
     }
 
@@ -656,7 +648,7 @@ function updatePotionProgress() {
         }
     } 
     else if (nextStep.type === 'add') {
-        if(cauldron) cauldron.classList.add('glow-gold'); // Подсветка при добавлении
+        if(cauldron) cauldron.classList.add('glow-gold'); 
     }
     else if (nextStep.type === 'stir') {
         if(stirButtons) stirButtons.style.display = 'flex';
@@ -676,8 +668,6 @@ function showPotionWarning(text) {
 function exitPotionGame() {
     const game = document.getElementById('potion-game'); 
     if(game) game.classList.remove('active');
-    
-    // Останавливаем пар и пузырьки, чтобы они не работали в фоне
     stopSteamParticles(); 
 }
 
@@ -697,49 +687,30 @@ window.addEventListener('DOMContentLoaded', () => {
     const cauldronElement = document.getElementById('cauldron');
     if (cauldronElement) {
         cauldronElement.addEventListener('click', function() {
-            // Проверка на завершение игры
             if (potionsGameState.currentStep >= potionRecipe.length) {
-                const vict = document.getElementById('potion-victory'); 
-                if(vict) vict.style.display = 'block';
+                const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
                 return;
             }
             const step = potionRecipe[potionsGameState.currentStep];
 
-            // Логика нагрева
             if (step.type === 'heat') {
                 if (potionsGameState.currentStep === 2) {
-                    if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { 
-                        showPotionWarning("Сначала включите плиту, Поттер!"); 
-                    } else { 
-                        potionsGameState.currentStep++; 
-                        updatePotionProgress(); 
-                    }
-                } else { 
-                    showPotionWarning("Используйте заклинание Инсендио!"); 
-                }
+                    if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { showPotionWarning("Сначала включите плиту, Поттер!"); } 
+                    else { potionsGameState.currentStep++; updatePotionProgress(); }
+                } else { showPotionWarning("Используйте заклинание Инсендио!"); }
                 return;
             }
 
-            // Логика добавления ингредиентов
             if (step.type === 'add') {
-                if (!potionsGameState.selectedIngredient) { 
-                    showPotionWarning("Выберите ингредиент!"); 
-                    return; 
-                }
+                if (!potionsGameState.selectedIngredient) { showPotionWarning("Выберите ингредиент!"); return; }
                 
-                // Проверка на правильный ингредиент
                 if (potionsGameState.selectedIngredient !== step.item) {
                     showPotionWarning("Не тот ингредиент!");
                     potionsGameState.mistakes++;
-                    if (potionsGameState.mistakes >= 2) { 
-                        const fail = document.getElementById('potion-fail'); 
-                        if(fail) fail.style.display = 'block'; 
-                        stopSteamParticles(); 
-                    }
+                    if (potionsGameState.mistakes >= 2) { const fail = document.getElementById('potion-fail'); if(fail) fail.style.display = 'block'; stopSteamParticles(); }
                     return;
                 }
 
-                // === НАЧАЛО АНИМАЦИИ ПОЛЕТА ИНГРЕДИЕНТА ===
                 const selectedEl = document.querySelector('.ingredient-item.selected img');
                 const cauldronEl = document.getElementById('cauldron');
 
@@ -747,7 +718,6 @@ window.addEventListener('DOMContentLoaded', () => {
                     const startRect = selectedEl.getBoundingClientRect();
                     const endRect = cauldronEl.getBoundingClientRect();
 
-                    // Создаем летящую копию
                     const clone = selectedEl.cloneNode();
                     clone.classList.add('flying-ingredient');
                     clone.style.left = startRect.left + 'px';
@@ -756,11 +726,9 @@ window.addEventListener('DOMContentLoaded', () => {
                     clone.style.height = startRect.height + 'px';
                     document.body.appendChild(clone);
 
-                    // Прячем оригинал на полке
                     selectedEl.parentElement.style.visibility = 'hidden';
                     selectedEl.parentElement.classList.remove('selected');
 
-                    // Анимируем полет к котлу
                     requestAnimationFrame(() => {
                         clone.style.left = (endRect.left + endRect.width / 2 - startRect.width / 4) + 'px';
                         clone.style.top = (endRect.top + endRect.height / 2 - startRect.height / 4) + 'px';
@@ -769,10 +737,8 @@ window.addEventListener('DOMContentLoaded', () => {
                         clone.style.opacity = '0'; 
                     });
 
-                    // Удаляем копию после завершения анимации
                     setTimeout(() => clone.remove(), 600);
                 }
-                // === КОНЕЦ АНИМАЦИИ ПОЛЕТА ===
 
                 potionsGameState.selectedIngredient = null;
                 potionsGameState.currentStep++;
@@ -780,4 +746,4 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }); 
     } 
-}); // <--- ЗДЕСЬ СТОЯТ ТРИ ЗАКРЫВАЮЩИЕ СКОБКИ, КАК И ДОЛЖНО БЫТЬ
+}); 
