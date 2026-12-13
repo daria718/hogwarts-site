@@ -171,7 +171,7 @@ function init3DSnitch() {
     snitchCamera.position.z = 7; 
 
     snitchRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    snitchRenderer.setSize(400, 400); 
+    snitchRenderer.setSize(400, 400); // Увеличенный размер
     container.appendChild(snitchRenderer.domElement);
 
     snitchScene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -181,7 +181,14 @@ function init3DSnitch() {
 
     const snitchGroup = new THREE.Group();
 
-    const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffea00, metalness: 0.9, roughness: 0.1 });
+    // ИСПРАВЛЕННЫЙ ШАРИК (Цвет под крылья, со свечением)
+    const goldMaterial = new THREE.MeshStandardMaterial({ 
+        color: 0xffd700,       
+        metalness: 0.9, 
+        roughness: 0.1,
+        emissive: 0xffaa00,    
+        emissiveIntensity: 0.5 
+    });
     snitchBody = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 32), goldMaterial);
     snitchGroup.add(snitchBody);
 
@@ -297,7 +304,6 @@ function exitQuidditchGame() {
     if (victoryScreen) victoryScreen.classList.remove('active');
     if (snitchEl) snitchEl.style.display = 'block';
 }
-
 // --- МЕНЮ ИГР ---
 function openGamesMenu() { const menu = document.getElementById('games-menu-screen'); if (menu) menu.classList.add('active'); createMenuCandles(); }
 function closeGamesMenu() { const menu = document.getElementById('games-menu-screen'); if (menu) menu.classList.remove('active'); }
