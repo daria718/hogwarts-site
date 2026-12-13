@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hogwarts - Выбери свой факультет</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
     <!-- Слой для магических огоньков -->
@@ -261,7 +262,7 @@
     <!-- ЭКРАН МИНИ-ИГРЫ "ПОЙМАЙ СНИТЧ" -->
     <div class="quidditch-game" id="quidditch-game">
         <div class="score-board">Поймано: <span id="snitch-score">0</span> / 10</div>
-        <img src="images/snitch.png" alt="Снитч" id="snitch" onclick="catchSnitch()">
+        <div id="snitch" onclick="catchSnitch()"></div>
         <button class="close-btn game-exit-btn" onclick="exitQuidditchGame()">Сбежать с поля</button>
 
         <div class="victory-screen" id="victory-screen">
