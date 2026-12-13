@@ -530,20 +530,28 @@ function renderIngredientsCabinet() {
 
 function toggleStove() {
     if (potionsGameState.currentStep >= potionRecipe.length) return;
-    potionsGameState.isStoveOn = !potionsGameState.isStoveOn;
-    const fire = document.getElementById('fire-gif');
-    if(fire) fire.style.display = potionsGameState.isStoveOn ? 'block' : 'none';
     
-    if (potionsGameState.isStoveOn) {
-        setTimeout(() => {
-            if (potionsGameState.isStoveOn) { 
-                potionsGameState.isSteamReady = true; 
-                startSteamParticles(); 
-            }
-        }, 5000); 
-    } else { 
-        potionsGameState.isSteamReady = false; 
-        stopSteamParticles(); 
+    if (potionsGameState.currentStep === 2) { // Только на 3-м шаге
+        potionsGameState.isStoveOn = !potionsGameState.isStoveOn;
+        const fire = document.getElementById('fire-gif');
+        const stove = document.getElementById('stove');
+        
+        if(fire) fire.style.display = potionsGameState.isStoveOn ? 'block' : 'none';
+        if(stove) stove.classList.remove('glow-gold');
+        
+        if (potionsGameState.isStoveOn) {
+            setTimeout(() => {
+                if (potionsGameState.isStoveOn) { 
+                    potionsGameState.isSteamReady = true; 
+                    startSteamParticles(); 
+                    updatePotionProgress(); // Запускаем свечение котла после пара
+                }
+            }, 5000); 
+        } else { 
+            potionsGameState.isSteamReady = false; 
+            stopSteamParticles(); 
+            updatePotionProgress(); 
+        }
     }
 }
 
@@ -568,27 +576,62 @@ function stirPotion() {
     if (step && step.type === 'stir') { potionsGameState.currentStep++; updatePotionProgress(); }
 }
 
-function updatePotionProgress() {
-    if (potionsGameState.currentStep >= potionRecipe.length) {
-        const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
-        const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
-        stopSteamParticles();
-    } else {
-        const nextStep = potionRecipe[potionsGameState.currentStep];
-        
-        if (nextStep.type === 'win') {
-            const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
-            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
-            stopSteamParticles();
-        } 
-        else if (nextStep.type === 'stir') {
-            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'flex';
-            const slowBtn = document.getElementById('btn-stir-slow'); const fastBtn = document.getElementById('btn-stir-fast');
-            if (nextStep.text.includes('Медленно')) { if(slowBtn) slowBtn.style.display = 'block'; if(fastBtn) fastBtn.style.display = 'none'; } 
-            else { if(slowBtn) slowBtn.style.display = 'none'; if(fastBtn) fastBtn.style.display = 'block'; }
-        } else {
-            const stir = document.getElementById('stir-buttons'); if(stir) stir.style.display = 'none';
+function castIncendio() {
+    const step = potionRecipe[potionsGameState.currentStep];
+    if (step && step.type === 'heat') {
+        const container = document.getElementById('incendio-sparks');
+        if(container) {
+            for(let i=0; i<40; i++){
+                const spark = document.createElement('div');
+                spark.style.position = 'absolute'; spark.style.width = Math.random()*8+4 + 'px'; spark.style.height = spark.style.width;
+                spark.style.background = ['#ff0000', '#ff8c00', '#ffdf00'][Math.floor(Math.random()*3)];
+                spark.style.borderRadius = '50%'; spark.style.left = '50%'; spark.style.bottom = '50px'; spark.style.boxShadow = '0 0 10px #ff4500';
+                spark.style.transition = 'all 0.8s ease-out'; container.appendChild(spark);
+                const tx = (Math.random()-0.5)*300; const ty = (Math.random())*-200 - 50;
+                requestAnimationFrame(() => { spark.style.transform = `translate(${tx}px, ${ty}px) scale(0)`; spark.style.opacity = '0'; });
+                setTimeout(()=>spark.remove(), 800);
+            }
         }
+        potionsGameState.currentStep++;
+        document.getElementById('incendio-btn').style.display = 'none';
+        updatePotionProgress();
+    }
+}
+
+function updatePotionProgress() {
+    const stove = document.getElementById('stove');
+    const cauldron = document.getElementById('cauldron');
+    const incendioBtn = document.getElementById('incendio-btn');
+    const stirButtons = document.getElementById('stir-buttons');
+    
+    if(stove) stove.classList.remove('glow-gold');
+    if(cauldron) cauldron.classList.remove('glow-gold');
+    if(incendioBtn) incendioBtn.style.display = 'none';
+    if(stirButtons) stirButtons.style.display = 'none';
+
+    if (potionsGameState.currentStep >= potionRecipe.length) {
+        if(cauldron) cauldron.classList.add('glow-gold'); // Подсветка в конце
+        return;
+    }
+
+    const nextStep = potionRecipe[potionsGameState.currentStep];
+    
+    if (nextStep.type === 'heat') {
+        if (potionsGameState.currentStep === 2) {
+            if (!potionsGameState.isSteamReady) { if(stove) stove.classList.add('glow-gold'); } 
+            else { if(cauldron) cauldron.classList.add('glow-gold'); }
+        } else {
+            if(incendioBtn) incendioBtn.style.display = 'block';
+        }
+    } 
+    else if (nextStep.type === 'add') {
+        if(cauldron) cauldron.classList.add('glow-gold'); // Подсветка при добавлении
+    }
+    else if (nextStep.type === 'stir') {
+        if(stirButtons) stirButtons.style.display = 'flex';
+        const slowBtn = document.getElementById('btn-stir-slow'); const fastBtn = document.getElementById('btn-stir-fast');
+        if (nextStep.text.includes('Медленно')) { if(slowBtn) slowBtn.style.display = 'block'; if(fastBtn) fastBtn.style.display = 'none'; } 
+        else { if(slowBtn) slowBtn.style.display = 'none'; if(fastBtn) fastBtn.style.display = 'block'; }
     }
     renderPotionBook(); 
 }
@@ -620,28 +663,32 @@ window.addEventListener('DOMContentLoaded', () => {
         modal.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); });
     });
 
-    const cauldronElement = document.getElementById('cauldron');
+        const cauldronElement = document.getElementById('cauldron');
     if (cauldronElement) {
         cauldronElement.addEventListener('click', function() {
-            if (potionsGameState.currentStep >= potionRecipe.length) return;
+            if (potionsGameState.currentStep >= potionRecipe.length) {
+                const vict = document.getElementById('potion-victory'); if(vict) vict.style.display = 'block';
+                return;
+            }
             const step = potionRecipe[potionsGameState.currentStep];
 
             if (step.type === 'heat') {
-                if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) showPotionWarning("Сначала нагрейте котел, Поттер!");
-                else { potionsGameState.currentStep++; updatePotionProgress(); }
+                if (potionsGameState.currentStep === 2) {
+                    if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { showPotionWarning("Сначала включите плиту, Поттер!"); } 
+                    else { potionsGameState.currentStep++; updatePotionProgress(); }
+                } else { showPotionWarning("Используйте заклинание Инсендио!"); }
                 return;
             }
 
             if (step.type === 'add') {
                 if (!potionsGameState.selectedIngredient) { showPotionWarning("Выберите ингредиент!"); return; }
-                if (!potionsGameState.isStoveOn || !potionsGameState.isSteamReady) { showPotionWarning("Котел холодный, Поттер!"); return; }
+                
+                // Убрали проверку на огонь! Теперь можно кидать в холодный.
+                
                 if (potionsGameState.selectedIngredient !== step.item) {
                     showPotionWarning("Не тот ингредиент!");
                     potionsGameState.mistakes++;
-                    if (potionsGameState.mistakes >= 2) {
-                        const fail = document.getElementById('potion-fail'); if(fail) fail.style.display = 'block';
-                        stopSteamParticles();
-                    }
+                    if (potionsGameState.mistakes >= 2) { const fail = document.getElementById('potion-fail'); if(fail) fail.style.display = 'block'; stopSteamParticles(); }
                     return;
                 }
                 potionsGameState.selectedIngredient = null;
@@ -651,4 +698,3 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-});
