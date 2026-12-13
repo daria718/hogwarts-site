@@ -696,5 +696,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 potionsGameState.currentStep++;
                 updatePotionProgress();
             }
-        });
-    }
+        }); // Закрывает cauldronElement.addEventListener
+    } // Закрывает if (cauldronElement)
+}); // <--- ВОТ ЭТА СТРОЧКА БЫЛА ПОТЕРЯНА! Она закрывает window.addEventListener
