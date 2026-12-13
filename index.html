@@ -338,6 +338,7 @@
         <!-- Котел и плита -->
         <div class="cauldron-area">
             <div class="steam-container" id="steam-container"></div>
+            <div id="incendio-sparks" style="position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 10;"></div>
             <img src="images/cauldron-new.png" class="cauldron-img" id="cauldron">
             <img src="images/fire.gif" class="fire-gif" id="fire-gif">
             <img src="images/stove.png" class="stove-img" id="stove" onclick="toggleStove()">
@@ -350,6 +351,7 @@
         </div>
 
         <!-- Предупреждение -->
+        <button class="close-btn" id="incendio-btn" onclick="castIncendio()" style="display: none; position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); z-index: 30; background-color: #b30000; color: #ffdf00; border-color: #ffdf00;">Применить Инсендио</button>
         <div class="warning-text" id="warning-text">Будьте внимательнее, Поттер!</div>
         <button class="close-btn exit-potion-btn" onclick="exitPotionGame()">Выйти</button>
 
