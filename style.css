@@ -532,4 +532,12 @@ body {
 .ingredient-item:nth-child(3) {
     transform: translateY(75px); /* Подберите значение: 15px, 25px или 30px */
 }
-
+#snitch {
+    position: absolute;
+    width: 200px;  
+    height: 200px; 
+    cursor: crosshair;
+    z-index: 202;
+    transition: top 0.1s linear, left 0.1s linear;
+    /* Убрали тень и фильтры, 3D-объект светится сам */
+}
