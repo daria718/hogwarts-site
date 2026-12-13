@@ -172,7 +172,7 @@ function init3DSnitch() {
     snitchCamera.position.z = 7; 
 
     snitchRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    snitchRenderer.setSize(200, 200); 
+    snitchRenderer.setSize(400, 400); // БЫЛО 200, 200
     container.appendChild(snitchRenderer.domElement);
 
     snitchScene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -183,7 +183,14 @@ function init3DSnitch() {
     const snitchGroup = new THREE.Group();
 
     // Шарик
-    const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffea00, metalness: 0.9, roughness: 0.1 });
+    const goldMaterial = new THREE.MeshStandardMaterial({ 
+        color: 0xffd700,       // Тот же золотой цвет, что и у крыльев
+        metalness: 0.9, 
+        roughness: 0.1,
+        emissive: 0xffaa00,    // Добавили свечение, как у крыльев
+        emissiveIntensity: 0.5 // Яркость свечения
+    });
+
     snitchBody = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 32), goldMaterial);
     snitchGroup.add(snitchBody);
 
@@ -258,9 +265,9 @@ function moveSnitch() {
     if (!isGameRunning) return;
     const snitch = document.getElementById('snitch'); if (!snitch) return;
     
-    // БЫЛО: window.innerWidth - 150. СТАЛО: window.innerWidth - 200 (под размер контейнера)
-    const maxX = Math.max(0, window.innerWidth - 200); 
-    const maxY = Math.max(0, window.innerHeight - 200);
+    // БЫЛО 200, СТАЛО 400
+    const maxX = Math.max(0, window.innerWidth - 400); 
+    const maxY = Math.max(0, window.innerHeight - 400);
     
     snitch.style.left = (Math.random() * maxX) + 'px';
     snitch.style.top = (Math.random() * maxY) + 'px';
